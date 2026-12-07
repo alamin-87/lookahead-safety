@@ -1,0 +1,29 @@
+$ /usr/bin/python3 tau.py
+# from code/, ok, 0.2s
+
+chain H=90, irreversible: expected arrival time at the gated region
+
+  k   tau (exact)     (H-k)/(rho p_adv)
+  1         296.7                 296.7
+  2         293.3                 293.3
+  3         290.0                 290.0
+
+excess of the measured slope against tau/T_geometric-mean:
+  k=1  tau=297
+       500->1000   excess=  0.790   tau/T=  0.420   ratio=  1.88
+      1000->2000   excess=  0.276   tau/T=  0.210   ratio=  1.32
+      2000->4000   excess=  0.120   tau/T=  0.105   ratio=  1.14
+      4000->8000   excess=  0.057   tau/T=  0.052   ratio=  1.09
+      8000->16000  excess=  0.028   tau/T=  0.026   ratio=  1.07
+  k=2  tau=293
+       500->1000   excess=  0.766   tau/T=  0.415   ratio=  1.85
+      1000->2000   excess=  0.272   tau/T=  0.207   ratio=  1.31
+      2000->4000   excess=  0.119   tau/T=  0.104   ratio=  1.15
+      4000->8000   excess=  0.056   tau/T=  0.052   ratio=  1.08
+      8000->16000  excess=  0.027   tau/T=  0.026   ratio=  1.04
+  k=3  tau=290
+       500->1000   excess=  0.745   tau/T=  0.410   ratio=  1.82
+      1000->2000   excess=  0.268   tau/T=  0.205   ratio=  1.31
+      2000->4000   excess=  0.118   tau/T=  0.103   ratio=  1.15
+      4000->8000   excess=  0.055   tau/T=  0.051   ratio=  1.07
+      8000->16000  excess=  0.027   tau/T=  0.026   ratio=  1.05

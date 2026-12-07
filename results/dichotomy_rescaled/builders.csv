@@ -1,0 +1,17 @@
+family,builder,hash,source,max_abs_dlnS
+chain,wide_chain,40907965,scripts/cell023.py,2.926387310253631e-08
+chain,wide_chain,23168c59,scripts/cell024.py,2.926387310253631e-08
+chain,wide_chain,a3efb2fa,scripts/cell034.py,2.926387310253631e-08
+chain,wide_chain,b6147c81,scripts/cell051.py,inf
+chain,wide_chain,3d72b13e,scripts/cell080.py,inf
+grid,grid_r,4a149aae,code/section6_4_three_action.py,2.895592388085788e-08
+grid,grid_r,85ff7a0f,scripts/cell064.py,inf
+grid,grid_r,60a0acac,scripts/cell065.py,inf
+grid,grid_r,ab05d87f,scripts/cell066.py,inf
+grid,grid_r,fb149df6,scripts/cell067.py,inf
+grid,grid_r,2c4be968,scripts/cell071.py,inf
+grid,grid_r,21eab17d,scripts/cell072.py,inf
+grid,grid_r,5793c8c0,scripts/cell098.py,inf
+grid,grid_r,3524024a,scripts/cell104.py,inf
+grid,grid_r,403384a2,scripts/cell129.py,inf
+grid,grid_r,T3,code/section6_4_three_action.py,2.895592388085788e-08

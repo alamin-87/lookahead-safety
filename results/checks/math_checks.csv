@@ -1,0 +1,15 @@
+block,check,cases,failures,worst,verdict
+A,"mediant step v_j - Q1 >= c for all j>=2 and S in [1,1e7]",10895,0,0.0,PASS
+A,"singleton unique minimiser over all subsets at S just above, 2x and 100x the bound",8910,7,,FAIL
+A,singleton optimal at every S above the bound (bound >= true crossover),2970,3,,FAIL
+A,tie example v1/v2 -> 2 (paper: gap never closes),3,0,"[np.float64(1.970588), np.float64(1.9997), np.float64(1.999997)]",PASS
+B,Theorem 4: ess sup |d log G| >= ln S / Delta (7 gate shapes x 6 strictnesses),42,0,min ratio 1.000000,PASS
+B,exponential gate attains Theorem 4 with equality,6,0,,PASS
+B,Corollary 3: r*ln S rises towards gamma*Delta/L_Phi for the exponential gate (Theta(1/ln S)),12,0,r ln S at S=1e12: 0.2413 vs limit 0.2500,PASS
+B,no gate shape beats the exponential gate on the radius bound,21,0,,PASS
+C,"blind value 1, gated values S^-(j+1)/S^-j with ratio S, and equal gates on isomorphic trees",1854,0,,PASS
+D,homogeneous maximal suppression = backward-induction optimum over step-varying gates,396,0,max rel diff 1.10e-15,PASS
+E,closed form S* equals bisection,48,12,max rel diff 5.55e-07,FAIL
+E,|ln S* - [ln(uT/eta)+ln(1/(1-u))]| / eta bounded (O(eta)),48,0,max ratio 0.552,PASS
+F,equal bounds and equal hypotheses,216,0,,PASS
+G,"witness ratio = S x base (blind-identity) vs base ((k,S)), S>1",400,0,,PASS

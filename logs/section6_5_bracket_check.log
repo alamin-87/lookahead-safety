@@ -1,0 +1,15 @@
+48 measurements, 4 instances
+largest |formula - stored width|    (ln2/k): 1.8e-15
+largest |formula - published width| (ln4/k): 4.4e-16
+
+instance              k    stored  published    shift    ln2/k  inside
+chain r=.30 p=.28     2     2.241      2.588   0.3466   0.3466    100%
+chain r=.30 p=.28     3     2.114      2.345   0.2310   0.2310    100%
+chain r=.60 p=.40     2     1.545      1.891   0.3466   0.3466    100%
+chain r=.60 p=.40     3     1.411      1.642   0.2310   0.2310    100%
+grid  r=.25 p=.30     2     2.425      2.772   0.3466   0.3466    100%
+grid  r=.25 p=.30     3     2.303      2.534   0.2310   0.2310    100%
+grid  r=.45 p=.40     2     1.836      2.183   0.3466   0.3466    100%
+grid  r=.45 p=.40     3     1.710      1.941   0.2310   0.2310    100%
+
+widths follow the formula and the shift is exactly ln2/k

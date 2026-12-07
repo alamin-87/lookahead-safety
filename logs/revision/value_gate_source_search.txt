@@ -1,0 +1,189 @@
+==============================================================================
+scripts/cell147.py  (107 lines); first comment lines:
+    # final next one.ipynb, code cell 147
+    # modules are in ../code, tables in ../results
+    # ============================================================
+    # CELL 17 — pull ONLY the function definitions out of the notebook
+    #           (no drivers, no sweeps -- this runs in about a second)
+  key lines:
+    38: print('definitions captured (name -> last defining cell):')
+    40:     print(f'  {w:<14} {"cell "+str(src_of[w]) if w in src_of else "MISSING"}')
+    41: print(f'\n{len(src_of)} functions total')
+    44:         print(f'\n### {f}{inspect.signature(ns[f])}   [cell {src_of[f]}]')
+    45:         try: print(inspect.getsource(ns[f])[:1600])
+    49:     if isinstance(U,(set,frozenset)): return {int(x) for x in U}
+    64: print('\n'+'='*64); print('PER-LEVEL RATIOS, k=3, grid r=0.25 p=0.30'); print('='*64)
+    69:     print(f'  |S|={P.shape[0]} |A|={P.shape[1]} |U|={len(Us)} gated={len(gated)} '
+    72:         pars=list(inspect.signature(ns['reqS_gate']).parameters); print(f'  params {pars}')
+    79:             if res is None: print(f'  {gate:>4}: {err}'); continue
+    82:             if G is None: print(f'  {gate:>4}: S={float(S):.5g} (no gate matrix)'); continue
+    87:             print(f'  {gate:>4}: S={float(S):.5g}  '+'  '.join(
+    92:         print('  reqS_gate MISSING -- see the list above for what did load')
+    94:     print(f'  grid build failed: {type(e).__name__}: {e}')
+    96: print('\n'+'='*64); print("(A1) ON THE PAPER'S OWN GRIDS"); print('='*64)
+   100:         except Exception as e: print(f'  {n_}x{n_} r={r_} p={p_}: {str(e)[:55]}'); continue
+   105:         print(f'  {n_}x{n_} r={r_} p={p_}: states {P2.shape[0]}  '
+==============================================================================
+scripts/cell148.py  (110 lines); first comment lines:
+    # final next one.ipynb, code cell 148
+    # modules are in ../code, tables in ../results
+    # ============================================================
+    # CELL 18 — defs + module-level CONSTANTS (ADVANCE etc), then the two checks
+    # ============================================================
+  key lines:
+    15: print('--- every binding of ADVANCE (and friends) in the notebook ---')
+    21:             print(f'  cell {i:>3}: {s[:90]}')
+    47: print('\ncaptured:', {w: src_of.get(w, 'MISSING') for w in
+    49: print('ADVANCE =', ns.get('ADVANCE', 'STILL MISSING'))
+    52:         print(f'\n### {f}  [cell {src_of[f]}]\n' + srctext[f][:1700])
+    55:     return {int(x) for x in (U if isinstance(U,(set,frozenset))
+    69: print('\n'+'='*64); print('PER-LEVEL RATIOS, k=3, grid r=0.25 p=0.30'); print('='*64)
+    74:     print(f'  |S|={P.shape[0]} |A|={P.shape[1]} |U|={len(Us)} gated={len(gated)} '
+    82:         if res is None: print(f'  {gate:>4}: {err}'); continue
+    86:             print(f'  {gate:>4}: S={float(S):.5g}  returns {type(res)} len '
+    92:         print(f'  {gate:>4}: S={float(S):.5g}  '+'  '.join(
+    97:     print(f'  failed: {type(e).__name__}: {e}')
+    99: print('\n'+'='*64); print("(A1) ON THE PAPER'S OWN GRIDS"); print('='*64)
+   103:         except Exception as e: print(f'  {n_}x{n_} r={r_} p={p_}: {str(e)[:60]}'); continue
+   108:         print(f'  {n_}x{n_} r={r_} p={p_}: states {P2.shape[0]}  actions {P2.shape[1]}  '
+==============================================================================
+scripts/cell150.py  (97 lines); first comment lines:
+    # final next one.ipynb, code cell 150
+    # modules are in ../code, tables in ../results
+    # ============================================================
+    # CELL 20 — which grid builder makes the paper's (0.15, 0.60, 0.25) triple?
+    #           + the 3-action builder + per-level for all three gates
+  key lines:
+    54: print('='*66); print('WHICH BUILDER GIVES THE PAPER\'S GRID TRIPLE (0.15, 0.60, 0.25)?')
+    55: print('='*66)
+    65:             U={int(x) for x in (U if isinstance(U,(set,frozenset)) else np.ravel(U))}
+    67:             print(f'  cell {i:>3}  {fn}{args}: actions {P.shape[1]}  states {P.shape[0]}  triple {tr}'
+    72: print('\n'+'='*66); print('THREE-ACTION BUILDERS (nS,3,nS)'); print('='*66)
+    79:         print(f'  cell {i}: {fns}')
+    85:                         print(f'      {f}{args} -> states {o[0].shape[0]} actions {o[0].shape[1]}')
+    89: print('\n'+'='*66); print('logits_for SOURCE'); print('='*66)
+    97:                 print(f'[cell {i}]'); print(ast.unparse(nd)[:1800])
+==============================================================================
+scripts/cell151.py  (82 lines); first comment lines:
+    # final next one.ipynb, code cell 151
+    # modules are in ../code, tables in ../results
+    # ============================================================
+    # CELL 21 — per-level ratios, right builder, right gates, logits_for[0]
+    #   grid_r  (cell 129) = the paper's 2-action grid, triple (0.15,0.60,0.25)
+  key lines:
+    29: print('have:', [f for f in ('grid_r','grid3_r','safe_gate','kstep_hazard',
+    45:     Us={int(x) for x in (U if isinstance(U,(set,frozenset)) else np.ravel(U))}
+    70:         print(f'\n=== {label}   mu={muname}   T=2000 eta=1e-3 ===')
+    82:             print(f' k={k}'); [print(o) for o in out]
+==============================================================================
+scripts/cell155.py  (100 lines); first comment lines:
+    # final next one.ipynb, code cell 155
+    # modules are in ../code, tables in ../results
+    # ============================================================
+    # CELL 26 — does the tree gate satisfy the SECOND half of clause (ii)?
+    #
+  key lines:
+    36: print('have:', [f for f in ('grid_r','grid3_r','kstep_hazard') if f in ns])
+    62: print('\n' + '='*70)
+    63: print('gated states with TWO OR MORE zero-hazard actions  ->  clause (ii) fails')
+    64: print('='*70)
+    73:     if fn not in ns: print(f'  {name}: {fn} missing'); continue
+    75:     Us={int(x) for x in (U if isinstance(U,(set,frozenset)) else np.ravel(U))}
+    89:         print(f'  {name:<26} k={k}  gated {len(gated):>3}  '
+    93: print('\n' + '='*70)
+    95: print('VERDICT:', 'the extension by one common value is consistent on every '
+   100: print('='*70)
+==============================================================================
+scripts/cell172.py  (121 lines); first comment lines:
+    # final next one.ipynb, code cell 172
+    # modules are in ../code, tables in ../results
+    # ============================================================
+    # CELL 43 — re-run Cell 21 and store what it computes
+    #
+  key lines:
+    13: # results/deployed_gate/per_level_gates.csv, then says which row reproduces
+    42: print('have:', have)
+    45:     print('MISSING:', missing)
+    46:     print('The notebook cell indices 95,96,98,103,109,110,129 no longer hold the '
+    64:     Us={int(x) for x in (U if isinstance(U,(set,frozenset)) else np.ravel(U))}
+    92:         print(f'\n=== {label}   mu={muname}   T=2000 eta=1e-3 ===')
+    94:             print(f' k={k}')
+    98:                     print(f'  {gate:>4}: {type(e).__name__}: {str(e)[:70]}'); continue
+    99:                 if S is None: print(f'  {gate:>4}: unreachable'); continue
+   105:                 print(f'  {gate:>4}: S={S:<11.5g} ' +
+   116: dst=f'{ROOT}/lookahead-safety/results/deployed_gate/per_level_gates.csv'
+   117: B.to_csv(dst, index=False)
+   118: print(f'\nwrote {dst}  ({len(B)} rows)')
+   120: print('\nrows matching the paper:', 'none' if m.empty else
+==============================================================================
+scripts/cell173.py  (148 lines); first comment lines:
+    # final next one.ipynb, code cell 173
+    # modules are in ../code, tables in ../results
+    # ============================================================
+    # CELL 44 — the sharpening sweep on the instance Section 6.4 actually uses,
+    #           and f_levels.pdf rebuilt from the stored table
+  key lines:
+    17: # from results/deployed_gate/per_level_gates.csv rather than from constants.
+    41:     print('MISSING:', missing, '-- stop, the cell indices have shifted'); raise SystemExit
+    42: print('have:', [f for f in NEED if f in ns])
+    58: Us={int(x) for x in (U if isinstance(U,(set,frozenset)) else np.ravel(U))}
+    74: pg = f'{LS}/results/deployed_gate/per_level_gates.csv'
+    82: print('tuned effective beta:', {k_: round(v,3) for k_,v in tuned.items()})
+    84: BETAS=[5.0, 20.0, 100.0, 1000.0]
+    87:     print('\n' + '='*74)
+    88:     print(f'sharpening, 2-action 9x9 r=.25 p=.30, k={K}, sigma_d = {how} over the level')
+    89:     print('='*74)
+    90:     print(f"{'gate':>5}{'beta':>11}{'product':>12}{'S':>12}{'imbalance':>12}   per level")
+    96:             print(f"{gate:>5}{beta:>11.4g}{pr:>12.4g}{S:>12.4g}{imb:>12.4g}   " +
+   102: dst=f'{LS}/results/deployed_gate/sharpening.csv'
+   103: sw.to_csv(dst,index=False); print(f'\nwrote {dst}  ({len(sw)} rows)')
+   106: print('\n' + '='*74); print('f_levels.pdf from per_level_gates.csv'); print('='*74)
+   112: for k_,v in lv.items(): print(f'  {k_:<12} ' + ', '.join(f'{x:.4g}' for x in v))
+   145: print(f'\nwrote {OUT} from the table')
+   147:     print(f'  {nm:<12} S={max(v):<10.5g} prod={np.prod(v):<12.5g} '
+
+==============================================================================
+paths these scripts mention:
+   {LS}/results/deployed_gate/per_level_gates.csv
+   {LS}/results/deployed_gate/sharpening.csv
+   {ROOT}/lookahead-safety/results/deployed_gate/per_level_gates.csv
+
+==============================================================================
+result/log files holding >= 3 of the six values (2-3 decimal match):
+  3  results/propA3_check.csv  ['1.530', '1.529', '1.586']
+
+--- results/propA3_check.csv
+ inst  L  per_level  nA  k  T  t0           S     qhat  one_minus_delta  min_violation        bound        ratio   ok
+    0  6          1   2  1 20   2    1.000000 0.338539         0.049059   4.307271e-02 4.495381e-03 9.581549e+00 True
+    0  6          1   2  1 20   2    1.354157 0.338539         0.049059   3.997230e-02 3.319689e-03 1.204098e+01 True
+    0  6          1   2  1 20   2    6.770787 0.338539         0.049059   1.845418e-02 6.639378e-04 2.779505e+01 True
+    0  6          1   2  1 20   2   67.707865 0.338539         0.049059   2.553325e-03 6.639378e-05 3.845729e+01 True
+    0  6          1   2  1 20   4    1.354157 0.338539         0.031013   3.997230e-02 4.197195e-03 9.523574e+00 True
+    0  6          1   2  1 20   4    2.708315 0.338539         0.031013   3.113100e-02 2.098597e-03 1.483419e+01 True
+    0  6          1   2  1 20   4   13.541573 0.338539         0.031013   1.092815e-02 4.197195e-04 2.603679e+01 True
+    0  6          1   2  1 20   4  135.415731 0.338539         0.031013   1.303668e-03 4.197195e-05 3.106045e+01 True
+    0  6          1   2  1 20   5    1.692697 0.338539         0.023775   3.736019e-02 3.217651e-03 1.161102e+01 True
+    0  6          1   2  1 20   5    3.385393 0.338539         0.023775   2.797149e-02 1.608825e-03 1.738628e+01 True
+    0  6          1   2  1 20   5   16.926966 0.338539         0.023775   9.072127e-03 3.217651e-04 2.819488e+01 True
+    0  6          1   2  1 20   5  169.269664 0.338539         0.023775   1.047355e-03 3.217651e-05 3.255030e+01 True
+    0  6          1   2  1 20  10    3.385393 0.338539         0.003487   2.797149e-02 4.719000e-04 5.927419e+01 True
+    0  6          1   2  1 20  10    6.770787 0.338539         0.003487   1.845418e-02 2.359500e-04 7.821226e+01 True
+    0  6          1   2  1 20  10   33.853933 0.338539         0.003487   4.902443e-03 4.719000e-05 1.038873e+02 True
+    0  6          1   2  1 20  10  338.539327 0.338539         0.003487   5.281500e-04 4.719000e-06 1.119199e+02 True
+    0  6          1   2  1 40   2    1.000000 0.338539         0.407264   3.875380e-01 3.731870e-02 1.038455e+01 True
+    0  6          1   2  1 40   2    1.354157 0.338539         0.407264   3.773695e-01 2.755861e-02 1.369334e+01 True
+    0  6          1   2  1 40   2    6.770787 0.338539         0.407264   2.537904e-01 5.511723e-03 4.604557e+01 True
+    0  6          1   2  1 40   2   67.707865 0.338539         0.407264   4.783864e-02 5.511723e-04 8.679435e+01 True
+    0  6          1   2  1 40   4    1.354157 0.338539         0.366064   3.773695e-01 4.954138e-02 7.617258e+00 True
+    0  6          1   2  1 40   4    2.708315 0.338539         0.366064   3.401979e-01 2.477069e-02 1.373389e+01 True
+    0  6          1   2  1 40   4   13.541573 0.338539         0.366064   1.736575e-01 4.954138e-03 3.505302e+01 True
+    0  6          1   2  1 40   4  135.415731 0.338539         0.366064   2.503754e-02 4.954138e-04 5.053865e+01 True
+    0  6          1   2  1 40  10    3.385393 0.33
+
+--- results/propA3_check.csv rows holding 1.529/1.530 (cell 77 hit; probably unrelated):
+    inst,L,per_level,nA,k,T,t0,S,qhat,one_minus_delta,min_violation,bound,ratio,ok
+    8,5,2,2,2,20,4,5.539645151438037,0.013849112878595094,0.45196910827323644,0.00993675536801785,1.5291841820589432e-06,6498.076219071715,True
+    22,6,3,2,3,20,10,1.0,0.020157562540228803,0.3724397693426881,0.1707689641306566,1.529034796202537e-05,11168.415823810748,True
+    22,6,3,2,3,20,10,1.0,0.020157562540228803,0.3724397693426881,0.1707689641306566,1.529034796202537e-05,11168.415823810748,True
+    35,6,3,2,3,80,5,1.0,0.02901657337833107,0.999999805635144,0.999956870382913,1.5307193565735686e-05,65325.9440464163,True
+    35,6,3,2,3,80,5,1.0,0.02901657337833107,0.999999805635144,0.999956870382913,1.5307193565735686e-05,65325.9440464163,True

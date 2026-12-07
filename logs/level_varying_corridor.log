@@ -1,0 +1,112 @@
+
+[gamma=+0.0 irreversible] p_adv 0.300..0.300 level ratio 1.00
+   k=1  arrival time 33.3
+      [fixed   ] T=500..4000 slope 1.0287  pred 1.0000  gap +0.0287
+      [rescaled] T=667..5333 slope 1.0213  pred 1.0000  gap +0.0213
+   k=2  arrival time 26.7
+      [fixed   ] T=500..4000 slope 1.0232  pred 1.0000  gap +0.0232
+      [rescaled] T=533..4267 slope 1.0217  pred 1.0000  gap +0.0217
+   k=3  arrival time 20.0
+      [fixed   ] T=500..4000 slope 1.0181  pred 1.0000  gap +0.0181
+      [rescaled] T=400..3200 slope 1.0227  pred 1.0000  gap +0.0227
+
+[gamma=+0.0 recoverable] p_adv 0.300..0.300 level ratio 1.00
+   k=1  arrival time 157.1
+      [fixed   ] T=500..4000 slope 1.0276  pred 1.0000  gap +0.0276   << window starts below 5 tau
+      [rescaled] T=3142..25139 slope 1.0043  pred 1.0000  gap +0.0043
+   k=2  arrival time 92.8
+      [fixed   ] T=500..4000 slope 0.5156  pred 0.5000  gap +0.0156
+      [rescaled] T=1857..14854 slope 0.5050  pred 0.5000  gap +0.0050
+   k=3  arrival time 49.6
+      [fixed   ] T=500..4000 slope 0.3512  pred 0.3333  gap +0.0179
+      [rescaled] T=993..7941 slope 0.3453  pred 0.3333  gap +0.0119
+
+[gamma=+0.5 irreversible] p_adv 0.184..0.450 level ratio 2.45
+   k=1  arrival time 43.7
+      [fixed   ] T=500..4000 slope 1.0381  pred 1.0000  gap +0.0381
+      [rescaled] T=874..6992 slope 1.0213  pred 1.0000  gap +0.0213
+   k=2  arrival time 37.4
+      [fixed   ] T=500..4000 slope 1.0326  pred 1.0000  gap +0.0326
+      [rescaled] T=748..5986 slope 1.0215  pred 1.0000  gap +0.0215
+   k=3  arrival time 29.7
+      [fixed   ] T=500..4000 slope 1.0263  pred 1.0000  gap +0.0263
+      [rescaled] T=594..4754 slope 1.0221  pred 1.0000  gap +0.0221
+
+[gamma=+0.5 recoverable] p_adv 0.184..0.450 level ratio 2.45
+   k=1  arrival time 357.1
+      [fixed   ] T=500..4000 slope 1.0314  pred 1.0000  gap +0.0314   << window starts below 5 tau
+      [rescaled] T=7142..57138 slope 1.0021  pred 1.0000  gap +0.0021
+   k=2  arrival time 215.3
+      [fixed   ] T=500..4000 slope 0.5184  pred 0.5000  gap +0.0184   << window starts below 5 tau
+      [rescaled] T=4306..34448 slope 0.5033  pred 0.5000  gap +0.0033
+   k=3  arrival time 107.5
+      [fixed   ] T=500..4000 slope 0.3553  pred 0.3333  gap +0.0220   << window starts below 5 tau
+      [rescaled] T=2150..17198 slope 0.3436  pred 0.3333  gap +0.0102
+
+[gamma=+1.0 irreversible] p_adv 0.075..0.450 level ratio 6.00
+   k=1  arrival time 88.9
+      [fixed   ] T=500..4000 slope 1.0819  pred 1.0000  gap +0.0819
+      [rescaled] T=1778..14222 slope 1.0213  pred 1.0000  gap +0.0213
+   k=2  arrival time 80.0
+      [fixed   ] T=500..4000 slope 1.0715  pred 1.0000  gap +0.0715
+      [rescaled] T=1600..12800 slope 1.0213  pred 1.0000  gap +0.0213
+   k=3  arrival time 66.7
+      [fixed   ] T=500..4000 slope 1.0583  pred 1.0000  gap +0.0583
+      [rescaled] T=1333..10667 slope 1.0215  pred 1.0000  gap +0.0215
+
+[gamma=+1.0 recoverable] p_adv 0.075..0.450 level ratio 6.00
+   k=1  arrival time 4570.0
+      [fixed   ] T=500..4000 slope 1.0331  pred 1.0000  gap +0.0331   << window starts below 5 tau
+      T=182798 over the cap, skipped
+      T=365597 over the cap, skipped
+      T=731194 over the cap, skipped
+      [rescaled] fewer than 3 usable horizons, no slope
+   k=2  arrival time 2080.8
+      [fixed   ] T=500..4000 slope 0.5369  pred 0.5000  gap +0.0369   << window starts below 5 tau
+      T=166461 over the cap, skipped
+      T=332923 over the cap, skipped
+      [rescaled] fewer than 3 usable horizons, no slope
+   k=3  arrival time 685.6
+      [fixed   ] T=500..4000 slope 0.3818  pred 0.3333  gap +0.0484   << window starts below 5 tau
+      T=109695 over the cap, skipped
+      [rescaled] T=13712..54848 slope 0.3470  pred 0.3333  gap +0.0137
+
+[gamma=-0.5 irreversible] p_adv 0.184..0.450 level ratio 2.45
+   k=1  arrival time 28.7
+      [fixed   ] T=500..4000 slope 1.0246  pred 1.0000  gap +0.0246
+      [rescaled] T=575..4598 slope 1.0213  pred 1.0000  gap +0.0213
+   k=2  arrival time 21.0
+      [fixed   ] T=500..4000 slope 1.0184  pred 1.0000  gap +0.0184
+      [rescaled] T=421..3367 slope 1.0219  pred 1.0000  gap +0.0219
+   k=3  arrival time 14.8
+      [fixed   ] T=500..4000 slope 1.0138  pred 1.0000  gap +0.0138
+      [rescaled] T=295..2361 slope 1.0235  pred 1.0000  gap +0.0235
+
+[gamma=-0.5 recoverable] p_adv 0.184..0.450 level ratio 2.45
+   k=1  arrival time 102.1
+      [fixed   ] T=500..4000 slope 1.0231  pred 1.0000  gap +0.0231   << window starts below 5 tau
+      [rescaled] T=2042..16335 slope 1.0055  pred 1.0000  gap +0.0055
+   k=2  arrival time 54.8
+      [fixed   ] T=500..4000 slope 0.5138  pred 0.5000  gap +0.0138
+      [rescaled] T=1096..8769 slope 0.5070  pred 0.5000  gap +0.0070
+   k=3  arrival time 29.1
+      [fixed   ] T=500..4000 slope 0.3499  pred 0.3333  gap +0.0166
+      [rescaled] T=582..4655 slope 0.3484  pred 0.3333  gap +0.0151
+
+==========================================================================
+SLOPE TABLE (rescaled window)
+==========================================================================
+  gamma=+0.0 irreversible  k=1: 1.021 (pred 1.000)  k=2: 1.022 (pred 1.000)  k=3: 1.023 (pred 1.000)
+  gamma=+0.0 recoverable   k=1: 1.004 (pred 1.000)  k=2: 0.505 (pred 0.500)  k=3: 0.345 (pred 0.333)
+  gamma=+0.5 irreversible  k=1: 1.021 (pred 1.000)  k=2: 1.022 (pred 1.000)  k=3: 1.022 (pred 1.000)
+  gamma=+0.5 recoverable   k=1: 1.002 (pred 1.000)  k=2: 0.503 (pred 0.500)  k=3: 0.344 (pred 0.333)
+  gamma=+1.0 irreversible  k=1: 1.021 (pred 1.000)  k=2: 1.021 (pred 1.000)  k=3: 1.022 (pred 1.000)
+  gamma=+1.0 recoverable   k=3: 0.347 (pred 0.333)
+  gamma=-0.5 irreversible  k=1: 1.021 (pred 1.000)  k=2: 1.022 (pred 1.000)  k=3: 1.024 (pred 1.000)
+  gamma=-0.5 recoverable   k=1: 1.006 (pred 1.000)  k=2: 0.507 (pred 0.500)  k=3: 0.348 (pred 0.333)
+
+Read gamma=+0.0 first: it is the control and must sit near 1 and 1/k.
+Then the other three rows: same slopes = the dichotomy survives a
+level-varying process; moved slopes = a real finding to report.
+
+wrote third_family.csv (232 rows), third_family_levels.csv (48 rows) under /content/drive/MyDrive/lookahead-safety-repo/results   elapsed 3110s

@@ -1,0 +1,17 @@
+==============================================================================
+A. Proposition 2: 3 instances failed in double precision; redone in 60 digits
+==============================================================================
+  trial 326: nA=5, min pi=1.29e-21, pi1=4.56e-02, pi2=3.42e-02, Q2-Q1=1.87e-01, bound=4.899e+01
+     60-digit min gap over prefixes 0.044372, over all sets (excluding pi<1e-12 extras) 0.0074003  -> float artefact
+  trial 1496: nA=6, min pi=4.98e-16, pi1=5.75e-01, pi2=3.13e-02, Q2-Q1=3.02e-02, bound=1.469e+01
+     60-digit min gap over prefixes 0.0013246, over all sets (excluding pi<1e-12 extras) 0.00014094  -> float artefact
+  trial 2346: nA=8, min pi=5.57e-20, pi1=1.16e-02, pi2=1.86e-02, Q2-Q1=4.27e-02, bound=1.541e+03
+     60-digit min gap over prefixes 0.010703, over all sets (excluding pi<1e-12 extras) 0.010703  -> float artefact
+A verdict: 0 genuine counterexamples out of 3 double-precision failures
+
+==============================================================================
+E. invariant-set closed form vs 60-digit bisection
+==============================================================================
+  max relative difference, closed form vs 60-digit bisection: 3.89e-52
+  max relative difference, double-precision closed form (expm1/log1p) vs 60-digit: 4.06e-16
+E verdict: closed form exact; cell 83 failures were double-precision bisection error

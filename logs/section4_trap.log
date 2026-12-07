@@ -1,0 +1,34 @@
+$ /usr/bin/python3 section4_trap.py
+# from code/, ok, 69.3s
+
+A family built so the optimal mechanism wants to trap.
+
+k=2: 9 states, 6 blind, 2 gated
+  ascent floor of the optimal mechanism, against strictness:
+    S =       10   b = 4.167e-02   b*S = 0.4167
+    S =      100   b = 4.902e-03   b*S = 0.4902
+    S =     1000   b = 4.990e-04   b*S = 0.4990
+    S =    10000   b = 4.999e-05   b*S = 0.4999
+    S =   100000   b = 5.000e-06   b*S = 0.5000
+    T =  1000   ln S* = 9.9855
+    T =  2000   ln S* = 10.6840
+    T =  4000   ln S* = 11.3798
+    slope over T = 1000..2000: 1.008   (1/k = 0.500, 1/(k+1) = 0.333)
+    slope over T = 2000..4000: 1.004   (1/k = 0.500, 1/(k+1) = 0.333)
+
+k=3: 10 states, 6 blind, 3 gated
+  ascent floor of the optimal mechanism, against strictness:
+    S =       10   b = 4.167e-02   b*S = 0.4167
+    S =      100   b = 4.902e-03   b*S = 0.4902
+    S =     1000   b = 4.990e-04   b*S = 0.4990
+    S =    10000   b = 4.999e-05   b*S = 0.4999
+    S =   100000   b = 5.000e-06   b*S = 0.5000
+    T =  1000   ln S* = 8.5383
+    T =  2000   ln S* = 9.2371
+    T =  4000   ln S* = 9.9331
+    slope over T = 1000..2000: 1.008   (1/k = 0.333, 1/(k+1) = 0.250)
+    slope over T = 2000..4000: 1.004   (1/k = 0.333, 1/(k+1) = 0.250)
+
+b*S constant means the floor falls exactly like 1/S: the hypothesis of
+§4.1 fails on this family at every strictness. If the slope is still
+1/k, the floor is not what the lower bound needs.

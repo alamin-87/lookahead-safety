@@ -1,0 +1,10 @@
+$ /usr/bin/python3 section6_4_normalised_gate.py
+# from code/, ok, 91.9s
+
+lobby chain  W=6 H=10 r=0.3  eta=0.001
+
+ k     optimal    normalised   exponential   theory
+---------------------------------------------------
+ 1       1.009         1.009         1.009      1.000
+ 2       0.508         0.508         0.612      0.500
+ 3       0.350         0.350         0.379      0.333

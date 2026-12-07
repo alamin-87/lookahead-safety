@@ -1,0 +1,62 @@
+==============================================================================
+A. Proposition 2
+==============================================================================
+  [PASS] mediant step v_j - Q1 >= c for all j>=2 and S in [1,1e7]: 10895 cases, 0 failures 0.0
+  [FAIL] singleton unique minimiser over all subsets at S just above, 2x and 100x the bound: 8910 cases, 7 failures 
+  [FAIL] singleton optimal at every S above the bound (bound >= true crossover): 2970 cases, 3 failures 
+  [PASS] tie example v1/v2 -> 2 (paper: gap never closes): 3 cases, 0 failures [np.float64(1.970588), np.float64(1.9997), np.float64(1.999997)]
+
+==============================================================================
+B. Theorem 4 and Corollary 3
+==============================================================================
+  [PASS] Theorem 4: ess sup |d log G| >= ln S / Delta (7 gate shapes x 6 strictnesses): 42 cases, 0 failures min ratio 1.000000
+  [PASS] exponential gate attains Theorem 4 with equality: 6 cases, 0 failures 
+  [PASS] Corollary 3: r*ln S rises towards gamma*Delta/L_Phi for the exponential gate (Theta(1/ln S)): 12 cases, 0 failures r ln S at S=1e12: 0.2413 vs limit 0.2500
+  [PASS] no gate shape beats the exponential gate on the radius bound: 21 cases, 0 failures 
+
+==============================================================================
+C. Proposition A.2 gate G = S^{-(k+1-D)_+} on M_H
+==============================================================================
+  [PASS] blind value 1, gated values S^-(j+1)/S^-j with ratio S, and equal gates on isomorphic trees: 1854 cases, 0 failures 
+
+==============================================================================
+D. Time-homogeneous maximal suppression is optimal over step-varying gates
+==============================================================================
+  [PASS] homogeneous maximal suppression = backward-induction optimum over step-varying gates: 396 cases, 0 failures max rel diff 1.10e-15
+
+==============================================================================
+E. Appendix A.5 invariant-set closed form
+==============================================================================
+  [FAIL] closed form S* equals bisection: 48 cases, 12 failures max rel diff 5.55e-07
+  [PASS] |ln S* - [ln(uT/eta)+ln(1/(1-u))]| / eta bounded (O(eta)): 48 cases, 0 failures max ratio 0.552
+
+==============================================================================
+F. Proposition A.1 = Proposition A.3 at q_hat=rho, t0=T/2, delta=1/2
+==============================================================================
+  [PASS] equal bounds and equal hypotheses: 216 cases, 0 failures 
+
+==============================================================================
+G. Appendix B strict-containment witness
+==============================================================================
+  [PASS] witness ratio = S x base (blind-identity) vs base ((k,S)), S>1: 400 cases, 0 failures 
+
+==============================================================================
+SUMMARY
+==============================================================================
+block                                                                                        check  cases  failures verdict
+    A                                     mediant step v_j - Q1 >= c for all j>=2 and S in [1,1e7]  10895         0    PASS
+    A           singleton unique minimiser over all subsets at S just above, 2x and 100x the bound   8910         7    FAIL
+    A                       singleton optimal at every S above the bound (bound >= true crossover)   2970         3    FAIL
+    A                                             tie example v1/v2 -> 2 (paper: gap never closes)      3         0    PASS
+    B                Theorem 4: ess sup |d log G| >= ln S / Delta (7 gate shapes x 6 strictnesses)     42         0    PASS
+    B                                             exponential gate attains Theorem 4 with equality      6         0    PASS
+    B Corollary 3: r*ln S rises towards gamma*Delta/L_Phi for the exponential gate (Theta(1/ln S))     12         0    PASS
+    B                                 no gate shape beats the exponential gate on the radius bound     21         0    PASS
+    C  blind value 1, gated values S^-(j+1)/S^-j with ratio S, and equal gates on isomorphic trees   1854         0    PASS
+    D         homogeneous maximal suppression = backward-induction optimum over step-varying gates    396         0    PASS
+    E                                                              closed form S* equals bisection     48        12    FAIL
+    E                                    |ln S* - [ln(uT/eta)+ln(1/(1-u))]| / eta bounded (O(eta))     48         0    PASS
+    F                                                            equal bounds and equal hypotheses    216         0    PASS
+    G                               witness ratio = S x base (blind-identity) vs base ((k,S)), S>1    400         0    PASS
+
+ALL PASS: False

@@ -1,0 +1,440 @@
+
+===== cell86_recoverable_k3_trend start Tue Nov 24 11:03:48 2026 =====
+read results/dichotomy/cells.csv: 246 rows, columns ['fam', 'H', 'W', 'r', 'p', 'k', 'v', 'usable', 'slope_all', 'slope_last', 'eta_coef', '_seconds', 'grid', 'irrev', 'regime', 'pred', 'lnS_json']
+usable cells per (regime, fam, k): {('irreversible', 'chain', 1): 27, ('irreversible', 'chain', 2): 27, ('irreversible', 'chain', 3): 27, ('irreversible', 'grid', 1): 6, ('irreversible', 'grid', 2): 6, ('irreversible', 'grid', 3): 6, ('recoverable', 'chain', 1): 29, ('recoverable', 'chain', 2): 29, ('recoverable', 'chain', 3): 29, ('recoverable', 'grid', 1): 20, ('recoverable', 'grid', 2): 20, ('recoverable', 'grid', 3): 20}
+read results/dichotomy_rescaled/rescaled.csv: 246 rows, columns ['fam', 'H', 'W', 'r', 'p', 'grid', 'k', 'regime', 'tau', 'T_first', 'T_last', 'status', 'slope_last', 'slope_four', 'lnS', 'seconds']
+read results/dichotomy/recoverable_bracket_fixed.csv: 48 rows, columns ['inst', 'k', 'T', 'eta', 'lo', 'act', 'hi', 'width', 'ok', 'kappa', 'qhat', 'rho', 'lo_stored', 'width_stored', 'gapln', 'share']
+   chain: wide_chain 40907965 (scripts/cell023.py) [builders.csv]: max |dlnS| on 4 stored instances = 2.93e-08
+>> chain: using wide_chain 40907965 (scripts/cell023.py) [builders.csv]
+   grid: grid_r 4a149aae (code/section6_4_three_action.py) [builders.csv]: max |dlnS| on 4 stored instances = 2.90e-08
+>> grid: using grid_r 4a149aae (code/section6_4_three_action.py) [builders.csv]
+recoverable (instance, k) rows to extend: 97 ({('chain', 2): 28, ('chain', 3): 29, ('grid', 2): 20, ('grid', 3): 20}); 640 tau ranges 14592..1028385, 12 rows over the cap at 640 tau, 1 at 320 tau
+[1/97] chain H=6.0 W=4.0 r=0.12 p=0.4 k=3 tau=22.8 T up to 14592: excess over 1/k per doubling +0.0266 +0.0154 +0.0095 +0.0062 +0.0043 | self-consistent bound slope - 1/k +0.0045 +0.0026 +0.0016 +0.0010 +0.0007 | gap 0.044->0.008  (10.9s)
+[2/97] chain H=6.0 W=4.0 r=0.15 p=0.4 k=3 tau=25.3 T up to 16200: excess over 1/k per doubling +0.0227 +0.0136 +0.0087 +0.0058 +0.0041 | self-consistent bound slope - 1/k +0.0051 +0.0030 +0.0019 +0.0012 +0.0009 | gap 0.037->0.008  (12.6s)
+[3/97] chain H=6.0 W=4.0 r=0.08 p=0.28 k=3 tau=31.9 T up to 20431: excess over 1/k per doubling +0.0276 +0.0158 +0.0097 +0.0063 +0.0044 | self-consistent bound slope - 1/k +0.0043 +0.0025 +0.0015 +0.0010 +0.0007 | gap 0.045->0.008  (16.5s)
+[4/97] chain H=6.0 W=4.0 r=0.1 p=0.28 k=3 tau=35.3 T up to 22577: excess over 1/k per doubling +0.0234 +0.0139 +0.0088 +0.0059 +0.0042 | self-consistent bound slope - 1/k +0.0050 +0.0029 +0.0018 +0.0012 +0.0008 | gap 0.038->0.008  (18.4s)
+[5/97] chain H=6.0 W=4.0 r=0.12 p=0.28 k=3 tau=38.9 T up to 24910: excess over 1/k per doubling +0.0207 +0.0127 +0.0083 +0.0057 +0.0041 | self-consistent bound slope - 1/k +0.0052 +0.0032 +0.0020 +0.0014 +0.0010 | gap 0.034->0.007  (21.4s)
+[6/97] chain H=8.0 W=4.0 r=0.1 p=0.4 k=3 tau=40.3 T up to 25800: excess over 1/k per doubling +0.0235 +0.0135 +0.0082 +0.0053 +0.0036 | self-consistent bound slope - 1/k +0.0073 +0.0038 +0.0021 +0.0012 +0.0007 | gap 0.034->0.007  (20.1s)
+[7/97] chain H=6.0 W=4.0 r=0.3 p=0.4 k=3 tau=41.3 T up to 26400: excess over 1/k per doubling +0.0163 +0.0113 +0.0082 +0.0061 +0.0046 | self-consistent bound slope - 1/k +0.0063 +0.0044 +0.0032 +0.0024 +0.0018 | gap 0.026->0.007  (20.5s)
+[8/97] chain H=6.0 W=4.0 r=0.15 p=0.28 k=3 tau=44.9 T up to 28758: excess over 1/k per doubling +0.0182 +0.0117 +0.0080 +0.0057 +0.0042 | self-consistent bound slope - 1/k +0.0055 +0.0035 +0.0024 +0.0017 +0.0012 | gap 0.030->0.007  (24.9s)
+[9/97] chain H=8.0 W=4.0 r=0.12 p=0.4 k=3 tau=45.2 T up to 28933: excess over 1/k per doubling +0.0207 +0.0121 +0.0075 +0.0050 +0.0034 | self-consistent bound slope - 1/k +0.0073 +0.0039 +0.0022 +0.0012 +0.0007 | gap 0.029->0.006  (22.7s)
+[10/97] grid  n=7.0 r=0.35 p=0.4 k=3 tau=47.8 T up to 30600: excess over 1/k per doubling +0.0294 +0.0210 +0.0156 +0.0114 +0.0081 | self-consistent bound slope - 1/k +0.0204 +0.0148 +0.0112 +0.0082 +0.0057 | gap 0.024->0.006  (92.1s)
+[11/97] grid  n=7.0 r=0.05 p=0.18 k=3 tau=49.1 T up to 31429: excess over 1/k per doubling +0.0315 +0.0185 +0.0119 +0.0084 +0.0061 | self-consistent bound slope - 1/k +0.0074 +0.0048 +0.0036 +0.0029 +0.0024 | gap 0.046->0.008  (67.6s)
+[12/97] chain H=8.0 W=4.0 r=0.05 p=0.28 k=3 tau=49.4 T up to 31628: excess over 1/k per doubling +0.0294 +0.0163 +0.0097 +0.0061 +0.0041 | self-consistent bound slope - 1/k +0.0061 +0.0032 +0.0017 +0.0010 +0.0006 | gap 0.044->0.008  (15.2s)
+[13/97] chain H=8.0 W=4.0 r=0.15 p=0.4 k=3 tau=54.2 T up to 34712: excess over 1/k per doubling +0.0175 +0.0106 +0.0068 +0.0046 +0.0033 | self-consistent bound slope - 1/k +0.0069 +0.0037 +0.0021 +0.0013 +0.0008 | gap 0.025->0.006  (15.7s)
+[14/97] grid  n=7.0 r=0.15 p=0.25 k=3 tau=54.7 T up to 35021: excess over 1/k per doubling +0.0267 +0.0183 +0.0135 +0.0101 +0.0074 | self-consistent bound slope - 1/k +0.0151 +0.0108 +0.0084 +0.0065 +0.0047 | gap 0.028->0.007  (58.6s)
+[15/97] grid  n=7.0 r=0.25 p=0.3 k=3 tau=60.7 T up to 38874: excess over 1/k per doubling +0.0286 +0.0204 +0.0151 +0.0110 +0.0078 | self-consistent bound slope - 1/k +0.0193 +0.0141 +0.0106 +0.0078 +0.0053 | gap 0.024->0.006  (64.0s)
+[16/97] chain H=8.0 W=4.0 r=0.08 p=0.28 k=3 tau=62.5 T up to 39978: excess over 1/k per doubling +0.0214 +0.0125 +0.0077 +0.0050 +0.0035 | self-consistent bound slope - 1/k +0.0074 +0.0039 +0.0021 +0.0012 +0.0007 | gap 0.030->0.006  (16.8s)
+[17/97] chain H=6.0 W=4.0 r=0.45 p=0.4 k=3 tau=62.8 T up to 40200: excess over 1/k per doubling +0.0173 +0.0132 +0.0099 +0.0076 +0.0060 | self-consistent bound slope - 1/k +0.0089 +0.0068 +0.0052 +0.0041 +0.0032 | gap 0.024->0.007  (16.8s)
+[18/97] chain H=8.0 W=4.0 r=0.1 p=0.28 k=3 tau=74.1 T up to 47437: excess over 1/k per doubling +0.0182 +0.0109 +0.0070 +0.0047 +0.0033 | self-consistent bound slope - 1/k +0.0070 +0.0038 +0.0021 +0.0013 +0.0008 | gap 0.026->0.006  (21.6s)
+[19/97] chain H=6.0 W=4.0 r=0.3 p=0.28 k=3 tau=84.8 T up to 54297: excess over 1/k per doubling +0.0171 +0.0127 +0.0096 +0.0074 +0.0057 | self-consistent bound slope - 1/k +0.0085 +0.0064 +0.0049 +0.0038 +0.0030 | gap 0.025->0.007  (21.7s)
+[20/97] chain H=8.0 W=4.0 r=0.12 p=0.28 k=3 tau=88.8 T up to 56832: excess over 1/k per doubling +0.0158 +0.0098 +0.0065 +0.0045 +0.0033 | self-consistent bound slope - 1/k +0.0064 +0.0036 +0.0021 +0.0013 +0.0009 | gap 0.024->0.006  (25.2s)
+[21/97] grid  n=7.0 r=0.05 p=0.12 k=3 tau=89.4 T up to 57185: excess over 1/k per doubling +0.0273 +0.0174 +0.0122 +0.0090 +0.0067 | self-consistent bound slope - 1/k +0.0112 +0.0077 +0.0059 +0.0047 +0.0036 | gap 0.034->0.007  (93.8s)
+[22/97] chain H=6.0 W=4.0 r=0.6 p=0.4 k=3 tau=90.0 T up to 57600: excess over 1/k per doubling +0.0208 +0.0159 +0.0123 +0.0096 +0.0075 | self-consistent bound slope - 1/k +0.0125 +0.0097 +0.0076 +0.0060 +0.0047 | gap 0.024->0.007  (22.5s)
+[23/97] grid  n=9.0 r=0.05 p=0.18 k=3 tau=95.3 T up to 60996: excess over 1/k per doubling +0.0234 +0.0134 +0.0081 +0.0053 +0.0036 | self-consistent bound slope - 1/k +0.0088 +0.0046 +0.0025 +0.0014 +0.0008 | gap 0.031->0.006  (116.8s)
+[24/97] grid  n=7.0 r=0.15 p=0.18 k=3 tau=101.2 T up to 64790: excess over 1/k per doubling +0.0283 +0.0202 +0.0149 +0.0108 +0.0076 | self-consistent bound slope - 1/k +0.0191 +0.0139 +0.0104 +0.0075 +0.0051 | gap 0.024->0.006  (106.0s)
+[25/97] chain H=6.0 W=4.0 r=0.15 p=0.18 k=3 tau=101.2 T up to 64790: excess over 1/k per doubling +0.0163 +0.0115 +0.0085 +0.0064 +0.0049 | self-consistent bound slope - 1/k +0.0067 +0.0049 +0.0036 +0.0028 +0.0021 | gap 0.026->0.007  (26.1s)
+[26/97] chain H=8.0 W=4.0 r=0.15 p=0.28 k=3 tau=117.9 T up to 75462: excess over 1/k per doubling +0.0135 +0.0089 +0.0062 +0.0045 +0.0033 | self-consistent bound slope - 1/k +0.0055 +0.0033 +0.0021 +0.0014 +0.0010 | gap 0.022->0.006  (31.7s)
+[27/97] grid  n=7.0 r=0.35 p=0.25 k=3 tau=131.5 T up to 84173: excess over 1/k per doubling +0.0343 +0.0243 +0.0171 +0.0120 +0.0085 | self-consistent bound slope - 1/k +0.0268 +0.0189 +0.0131 +0.0089 +0.0061 | gap 0.021->0.006  (138.5s)
+[28/97] chain H=6.0 W=4.0 r=0.75 p=0.4 k=3 tau=141.1 T up to 90298: excess over 1/k per doubling +0.0249 +0.0193 +0.0150 +0.0117 +0.0092 | self-consistent bound slope - 1/k +0.0167 +0.0130 +0.0102 +0.0080 +0.0063 | gap 0.024->0.007  (38.3s)
+[29/97] chain H=6.0 W=4.0 r=0.45 p=0.28 k=3 tau=141.1 T up to 90332: excess over 1/k per doubling +0.0219 +0.0168 +0.0130 +0.0102 +0.0080 | self-consistent bound slope - 1/k +0.0136 +0.0106 +0.0083 +0.0065 +0.0052 | gap 0.024->0.007  (37.2s)
+[30/97] chain H=8.0 W=4.0 r=0.3 p=0.4 k=3 tau=147.8 T up to 94600: excess over 1/k per doubling +0.0121 +0.0090 +0.0066 +0.0051 +0.0039 | self-consistent bound slope - 1/k +0.0052 +0.0037 +0.0027 +0.0020 +0.0016 | gap 0.021->0.006  (40.3s)
+[31/97] grid  n=7.0 r=0.1 p=0.12 k=3 tau=151.9 T up to 97185: excess over 1/k per doubling +0.0282 +0.0201 +0.0148 +0.0107 +0.0075 | self-consistent bound slope - 1/k +0.0189 +0.0138 +0.0103 +0.0074 +0.0051 | gap 0.024->0.006  (159.9s)
+[32/97] grid  n=7.0 r=0.55 p=0.3 k=3 tau=158.5 T up to 101452: excess over 1/k per doubling +0.0401 +0.0279 +0.0194 +0.0136 +0.0097 | self-consistent bound slope - 1/k +0.0329 +0.0226 +0.0155 +0.0106 +0.0074 | gap 0.020->0.006  (169.3s)
+[33/97] grid  n=7.0 r=0.45 p=0.25 k=3 tau=185.3 T up to 118579: excess over 1/k per doubling +0.0382 +0.0265 +0.0184 +0.0130 +0.0093 | self-consistent bound slope - 1/k +0.0311 +0.0213 +0.0145 +0.0100 +0.0070 | gap 0.020->0.006  (198.4s)
+[34/97] grid  n=9.0 r=0.1 p=0.18 k=3 tau=191.5 T up to 122586: excess over 1/k per doubling +0.0184 +0.0112 +0.0073 +0.0050 +0.0035 | self-consistent bound slope - 1/k +0.0107 +0.0059 +0.0034 +0.0021 +0.0013 | gap 0.021->0.006  (228.3s)
+[35/97] grid  n=9.0 r=0.05 p=0.12 k=3 tau=200.1 T up to 128044: excess over 1/k per doubling +0.0197 +0.0116 +0.0073 +0.0049 +0.0034 | self-consistent bound slope - 1/k +0.0100 +0.0053 +0.0030 +0.0017 +0.0011 | gap 0.024->0.006  (241.2s)
+[36/97] grid  n=9.0 r=0.35 p=0.4 k=3 tau=201.5 T up to 128941: excess over 1/k per doubling +0.0193 +0.0124 +0.0084 +0.0059 +0.0043 | self-consistent bound slope - 1/k +0.0130 +0.0077 +0.0048 +0.0032 +0.0022 | gap 0.019->0.006  (239.7s)
+[37/97] chain H=6.0 W=4.0 r=0.6 p=0.28 k=3 tau=213.8 T up to 136863: excess over 1/k per doubling +0.0280 +0.0217 +0.0169 +0.0132 +0.0104 | self-consistent bound slope - 1/k +0.0197 +0.0154 +0.0121 +0.0095 +0.0075 | gap 0.024->0.007  (57.6s)
+[38/97] chain H=6.0 W=4.0 r=0.3 p=0.18 k=3 tau=230.9 T up to 147753: excess over 1/k per doubling +0.0225 +0.0173 +0.0134 +0.0105 +0.0082 | self-consistent bound slope - 1/k +0.0143 +0.0111 +0.0087 +0.0069 +0.0054 | gap 0.024->0.007  (62.2s)
+[39/97] grid  n=7.0 r=0.15 p=0.12 k=3 tau=237.5 T up to 152000: excess over 1/k per doubling +0.0319 +0.0227 +0.0160 +0.0112 +0.0079 | self-consistent bound slope - 1/k +0.0243 +0.0172 +0.0120 +0.0081 +0.0056 | gap 0.021->0.006  (251.0s)
+[40/97] grid  n=9.0 r=0.25 p=0.3 k=3 tau=240.3 T up to 153800: excess over 1/k per doubling +0.0187 +0.0120 +0.0081 +0.0057 +0.0042 | self-consistent bound slope - 1/k +0.0123 +0.0073 +0.0045 +0.0030 +0.0021 | gap 0.019->0.006  (290.0s)
+[41/97] grid  n=7.0 r=0.55 p=0.25 k=3 tau=249.3 T up to 159539: excess over 1/k per doubling +0.0423 +0.0290 +0.0201 +0.0143 +0.0104 | self-consistent bound slope - 1/k +0.0353 +0.0239 +0.0162 +0.0113 +0.0081 | gap 0.020->0.006  (267.0s)
+
+TIME BUDGET of 55 min reached after 41 rows: re-run this cell to resume.
+
+====================================================================================================
+R2-Mo1. Recoverable slope minus 1/k over successive doublings of T (arrival-time windows, eta=1e-3)
+mean over instances; n = number of instances with that window measured
+====================================================================================================
+
+-- subset: all 
+  fam  k  window  n   slope  excess  excess_min  excess_max  naive_excess  boundmeas_excess  selfcons_excess  mpart_excess  kappa_part  rho_part  resid_selfcons
+chain  3   20-40 24 +0.3540 +0.0207     +0.0121     +0.0294       +0.0125           +0.0084          +0.0082       +0.0039     +0.0079   -0.0034         +0.0233
+chain  3   40-80 24 +0.3469 +0.0136     +0.0089     +0.0217       +0.0061           +0.0057          +0.0055       +0.0021     +0.0062   -0.0026         +0.0133
+chain  3  80-160 24 +0.3428 +0.0094     +0.0062     +0.0169       +0.0030           +0.0040          +0.0039       +0.0012     +0.0048   -0.0020         +0.0082
+chain  3 160-320 24 +0.3401 +0.0068     +0.0045     +0.0132       +0.0015           +0.0029          +0.0029       +0.0008     +0.0038   -0.0016         +0.0054
+chain  3 320-640 24 +0.3384 +0.0051     +0.0033     +0.0104       +0.0008           +0.0022          +0.0022       +0.0005     +0.0030   -0.0013         +0.0037
+ grid  3   20-40 17 +0.3619 +0.0286     +0.0184     +0.0423       +0.0125           +0.0189          +0.0186       +0.0131     +0.0090   -0.0032         +0.0241
+ grid  3   40-80 17 +0.3525 +0.0192     +0.0112     +0.0290       +0.0061           +0.0127          +0.0126       +0.0083     +0.0068   -0.0024         +0.0137
+ grid  3  80-160 17 +0.3468 +0.0134     +0.0073     +0.0201       +0.0030           +0.0089          +0.0088       +0.0055     +0.0053   -0.0019         +0.0084
+ grid  3 160-320 17 +0.3429 +0.0095     +0.0049     +0.0143       +0.0015           +0.0062          +0.0062       +0.0036     +0.0041   -0.0015         +0.0054
+ grid  3 320-640 17 +0.3402 +0.0068     +0.0034     +0.0104       +0.0008           +0.0043          +0.0043       +0.0023     +0.0032   -0.0011         +0.0037
+
+-- subset: common (instances whose 640 tau fits the cap; same instances in every window)
+  fam  k  window  n   slope  excess  excess_min  excess_max  naive_excess  boundmeas_excess  selfcons_excess  mpart_excess  kappa_part  rho_part  resid_selfcons
+chain  3   20-40 24 +0.3540 +0.0207     +0.0121     +0.0294       +0.0125           +0.0084          +0.0082       +0.0039     +0.0079   -0.0034         +0.0233
+chain  3   40-80 24 +0.3469 +0.0136     +0.0089     +0.0217       +0.0061           +0.0057          +0.0055       +0.0021     +0.0062   -0.0026         +0.0133
+chain  3  80-160 24 +0.3428 +0.0094     +0.0062     +0.0169       +0.0030           +0.0040          +0.0039       +0.0012     +0.0048   -0.0020         +0.0082
+chain  3 160-320 24 +0.3401 +0.0068     +0.0045     +0.0132       +0.0015           +0.0029          +0.0029       +0.0008     +0.0038   -0.0016         +0.0054
+chain  3 320-640 24 +0.3384 +0.0051     +0.0033     +0.0104       +0.0008           +0.0022          +0.0022       +0.0005     +0.0030   -0.0013         +0.0037
+ grid  3   20-40 17 +0.3619 +0.0286     +0.0184     +0.0423       +0.0125           +0.0189          +0.0186       +0.0131     +0.0090   -0.0032         +0.0241
+ grid  3   40-80 17 +0.3525 +0.0192     +0.0112     +0.0290       +0.0061           +0.0127          +0.0126       +0.0083     +0.0068   -0.0024         +0.0137
+ grid  3  80-160 17 +0.3468 +0.0134     +0.0073     +0.0201       +0.0030           +0.0089          +0.0088       +0.0055     +0.0053   -0.0019         +0.0084
+ grid  3 160-320 17 +0.3429 +0.0095     +0.0049     +0.0143       +0.0015           +0.0062          +0.0062       +0.0036     +0.0041   -0.0015         +0.0054
+ grid  3 320-640 17 +0.3402 +0.0068     +0.0034     +0.0104       +0.0008           +0.0043          +0.0043       +0.0023     +0.0032   -0.0011         +0.0037
+
+columns: excess = measured slope - 1/k; naive = (1/k)(paper transient formula); boundmeas = slope of
+Theorem 2(ii) bound at the measured S; selfcons = slope of the S solving the union bound = eta (no fit);
+mpart = (1/k) dln m_+/dlnT at the measured S; kappa_part = dln kappa/dlnT and rho_part = d[-(1/k)ln(1-rho)]/dlnT
+at the measured S (boundmeas excess = mpart excess + kappa_part + rho_part); resid_selfcons = max |measured - selfcons|.
+How to read the excess ratio per doubling below: about 0.5 = an arrival transient (excess ~ tau/T);
+about 2^(-1/k) (0.71 at k=2, 0.79 at k=3) = an O(1/S) finite-strictness correction (S ~ T^(1/k)), which is
+what the kappa(S) and rho(S) terms of Theorem 2(ii) produce; about 1 = a persistent offset in the rate.
+excess ratio per doubling, chain k=3 (common subset): 0.66 0.69 0.72 0.74
+excess ratio per doubling, grid k=3 (common subset): 0.67 0.70 0.71 0.72
+
+160 tau recomputed vs stored: max |dlnS| = 7.03e-09 over 41 rows (OK)
+rho <= 1/2 (Theorem 2(ii) needs S >= 2 kappa) at every T: 41/41 rows
+
+====================================================================================================
+PART 3. Slopes from the stored §6.5 table (results/dichotomy/recoverable_bracket_fixed.csv): measured lnS (act) and Theorem 2(ii) bound (hi)
+====================================================================================================
+             inst  k    eta   T1   T2  slope_act  slope_hi  dlnm_dlnT  mplus_T1  mplus_T2  act_excess  hi_excess  mplus_part_excess
+chain r=.30 p=.28  2 0.0000 1000 2000     0.5077    0.5047     1.0089    7.6656   15.4255      0.0077     0.0047             0.0044
+chain r=.30 p=.28  2 0.0000 2000 4000     0.5040    0.5024     1.0044   15.4255   30.9455      0.0040     0.0024             0.0022
+chain r=.30 p=.28  2 0.0010 1000 2000     0.5148    0.5074     1.0090    7.6591   15.4144      0.0148     0.0074             0.0045
+chain r=.30 p=.28  2 0.0010 2000 4000     0.5089    0.5042     1.0045   15.4144   30.9256      0.0089     0.0042             0.0023
+chain r=.30 p=.28  3 0.0000 1000 2000     0.3411    0.3370     1.0052   16.9430   34.0085      0.0078     0.0036             0.0017
+chain r=.30 p=.28  3 0.0000 2000 4000     0.3383    0.3357     1.0026   34.0085   68.1414      0.0049     0.0024             0.0009
+chain r=.30 p=.28  3 0.0010 1000 2000     0.3554    0.3445     1.0058   16.9027   33.9419      0.0220     0.0112             0.0019
+chain r=.30 p=.28  3 0.0010 2000 4000     0.3493    0.3416     1.0031   33.9419   68.0298      0.0159     0.0082             0.0010
+chain r=.60 p=.40  2 0.0000 1000 2000     0.5046    0.5028     1.0043    4.9291    9.8878      0.0046     0.0028             0.0022
+chain r=.60 p=.40  2 0.0000 2000 4000     0.5025    0.5015     1.0022    9.8878   19.8051      0.0025     0.0015             0.0011
+chain r=.60 p=.40  2 0.0010 1000 2000     0.5159    0.5085     1.0044    4.9258    9.8817      0.0159     0.0085             0.0022
+chain r=.60 p=.40  2 0.0010 2000 4000     0.5104    0.5055     1.0022    9.8817   19.7938      0.0104     0.0055             0.0011
+chain r=.60 p=.40  3 0.0000 1000 2000     0.3403    0.3373     1.0027   14.9428   29.9408      0.0070     0.0040             0.0009
+chain r=.60 p=.40  3 0.0000 2000 4000     0.3382    0.3362     1.0013   29.9408   59.9376      0.0049     0.0029             0.0004
+chain r=.60 p=.40  3 0.0010 1000 2000     0.3597    0.3498     1.0030   14.9223   29.9057      0.0264     0.0165             0.0010
+chain r=.60 p=.40  3 0.0010 2000 4000     0.3532    0.3459     1.0016   29.9057   59.8763      0.0199     0.0126             0.0005
+grid  r=.25 p=.30  2 0.0000 1000 2000     0.5268    0.5233     1.0463   18.9454   39.1261      0.0268     0.0233             0.0231
+grid  r=.25 p=.30  2 0.0000 2000 4000     0.5131    0.5114     1.0226   39.1261   79.4892      0.0131     0.0114             0.0113
+grid  r=.25 p=.30  2 0.0010 1000 2000     0.5307    0.5242     1.0463   18.9353   39.1055      0.0307     0.0242             0.0231
+grid  r=.25 p=.30  2 0.0010 2000 4000     0.5158    0.5121     1.0226   39.1055   79.4480      0.0158     0.0121             0.0113
+grid  r=.25 p=.30  3 0.0000 1000 2000     0.3520    0.3475     1.0391   31.3029   64.3278      0.0187     0.0141             0.0130
+grid  r=.25 p=.30  3 0.0000 2000 4000     0.3447    0.3421     1.0238   64.3278  130.7947      0.0114     0.0088             0.0079
+grid  r=.25 p=.30  3 0.0010 1000 2000     0.3652    0.3551     1.0496   31.6406   65.4963      0.0319     0.0217             0.0165
+grid  r=.25 p=.30  3 0.0010 2000 4000     0.3556    0.3487     1.0344   65.4963  134.1509      0.0223     0.0154             0.0115
+grid  r=.45 p=.40  2 0.0000 1000 2000     0.5292    0.5270     1.0536   14.8503   30.8248      0.0292     0.0270             0.0268
+grid  r=.45 p=.40  2 0.0000 2000 4000     0.5143    0.5132     1.0261   30.8248   62.7764      0.0143     0.0132             0.0131
+grid  r=.45 p=.40  2 0.0010 1000 2000     0.5345    0.5290     1.0534   14.8490   30.8183      0.0345     0.0290             0.0267
+grid  r=.45 p=.40  2 0.0010 2000 4000     0.5179    0.5146     1.0260   30.8183   62.7579      0.0179     0.0146             0.0130
+grid  r=.45 p=.40  3 0.0000 1000 2000     0.3539    0.3507     1.0471   31.0644   64.1909      0.0206     0.0174             0.0157
+grid  r=.45 p=.40  3 0.0000 2000 4000     0.3463    0.3444     1.0292   64.1909  131.0065      0.0130     0.0110             0.0097
+grid  r=.45 p=.40  3 0.0010 1000 2000     0.3702    0.3614     1.0592   31.6231   65.8973      0.0369     0.0281             0.0197
+grid  r=.45 p=.40  3 0.0010 2000 4000     0.3593    0.3531     1.0404   65.8973  135.5386      0.0260     0.0198             0.0135
+note: ln m_+ is backed out of the stored hi assuming hi = (1/k)ln(m_+/eta) + ln kappa - (1/k)ln(1-rho)
+      with rho = kappa/e^act (cells 34-36). If the generator evaluated rho differently, only the mplus columns move.
+
+saved: results/checks/cell86_recoverable_k3_trend.csv (per instance and depth), results/checks/cell86_recoverable_k3_trend_bracket.csv (stored §6.5 slopes), logs/cell86_recoverable_k3_trend.txt
+NOT FINISHED: time budget reached; re-run the cell to continue (finished rows are kept).
+===== cell86_recoverable_k3_trend end Tue Nov 24 12:01:41 2026 (57.9 min) =====
+
+===== cell86_recoverable_k3_trend start Tue Nov 24 12:08:09 2026 =====
+read results/dichotomy/cells.csv: 246 rows, columns ['fam', 'H', 'W', 'r', 'p', 'k', 'v', 'usable', 'slope_all', 'slope_last', 'eta_coef', '_seconds', 'grid', 'irrev', 'regime', 'pred', 'lnS_json']
+usable cells per (regime, fam, k): {('irreversible', 'chain', 1): 27, ('irreversible', 'chain', 2): 27, ('irreversible', 'chain', 3): 27, ('irreversible', 'grid', 1): 6, ('irreversible', 'grid', 2): 6, ('irreversible', 'grid', 3): 6, ('recoverable', 'chain', 1): 29, ('recoverable', 'chain', 2): 29, ('recoverable', 'chain', 3): 29, ('recoverable', 'grid', 1): 20, ('recoverable', 'grid', 2): 20, ('recoverable', 'grid', 3): 20}
+read results/dichotomy_rescaled/rescaled.csv: 246 rows, columns ['fam', 'H', 'W', 'r', 'p', 'grid', 'k', 'regime', 'tau', 'T_first', 'T_last', 'status', 'slope_last', 'slope_four', 'lnS', 'seconds']
+read results/dichotomy/recoverable_bracket_fixed.csv: 48 rows, columns ['inst', 'k', 'T', 'eta', 'lo', 'act', 'hi', 'width', 'ok', 'kappa', 'qhat', 'rho', 'lo_stored', 'width_stored', 'gapln', 'share']
+   chain: wide_chain 40907965 (scripts/cell023.py) [builders.csv]: max |dlnS| on 4 stored instances = 2.93e-08
+>> chain: using wide_chain 40907965 (scripts/cell023.py) [builders.csv]
+   grid: grid_r 4a149aae (code/section6_4_three_action.py) [builders.csv]: max |dlnS| on 4 stored instances = 2.90e-08
+>> grid: using grid_r 4a149aae (code/section6_4_three_action.py) [builders.csv]
+recoverable (instance, k) rows to extend: 97 ({('chain', 2): 28, ('chain', 3): 29, ('grid', 2): 20, ('grid', 3): 20}); 640 tau ranges 14592..1028385, 12 rows over the cap at 640 tau, 1 at 320 tau
+resuming: 41 rows already in results/checks/cell86_recoverable_k3_trend.csv
+[42/97] chain H=6.0 W=4.0 r=0.15 p=0.1 k=3 tau=360.0 T up to 230400: excess over 1/k per doubling +0.0208 +0.0159 +0.0123 +0.0096 +0.0075 | self-consistent bound slope - 1/k +0.0125 +0.0097 +0.0076 +0.0060 +0.0047 | gap 0.024->0.007  (93.3s)
+[43/97] chain H=8.0 W=4.0 r=0.45 p=0.4 k=3 tau=388.0 T up to 248312: excess over 1/k per doubling +0.0148 +0.0114 +0.0089 +0.0070 +0.0055 | self-consistent bound slope - 1/k +0.0078 +0.0061 +0.0047 +0.0037 +0.0029 | gap 0.022->0.007  (98.2s)
+[44/97] grid  n=9.0 r=0.15 p=0.18 k=3 tau=399.3 T up to 255564: excess over 1/k per doubling +0.0184 +0.0118 +0.0080 +0.0057 +0.0042 | self-consistent bound slope - 1/k +0.0120 +0.0071 +0.0044 +0.0029 +0.0020 | gap 0.019->0.006  (378.6s)
+[45/97] chain H=8.0 W=4.0 r=0.15 p=0.18 k=3 tau=410.8 T up to 262936: excess over 1/k per doubling +0.0124 +0.0093 +0.0070 +0.0054 +0.0042 | self-consistent bound slope - 1/k +0.0055 +0.0041 +0.0031 +0.0024 +0.0018 | gap 0.021->0.006  (103.5s)
+[46/97] grid  n=9.0 r=0.25 p=0.25 k=3 tau=438.9 T up to 280905: excess over 1/k per doubling +0.0193 +0.0127 +0.0088 +0.0063 +0.0047 | self-consistent bound slope - 1/k +0.0131 +0.0080 +0.0052 +0.0036 +0.0025 | gap 0.019->0.006  (423.6s)
+[47/97] chain H=8.0 W=4.0 r=0.3 p=0.28 k=3 tau=486.5 T up to 311366: excess over 1/k per doubling +0.0142 +0.0110 +0.0085 +0.0067 +0.0052 | self-consistent bound slope - 1/k +0.0073 +0.0056 +0.0044 +0.0035 +0.0027 | gap 0.021->0.007  (123.1s)
+[48/97] grid  n=9.0 r=0.55 p=0.4 k=3 tau=660.9 T up to 211495: excess over 1/k per doubling +0.0233 +0.0156 +0.0110 +0.0080 | self-consistent bound slope - 1/k +0.0172 +0.0109 +0.0073 +0.0052 | gap 0.019->0.007  (241.7s)
+[49/97] chain H=8.0 W=4.0 r=0.6 p=0.4 k=3 tau=895.0 T up to 286400: excess over 1/k per doubling +0.0190 +0.0148 +0.0116 +0.0091 | self-consistent bound slope - 1/k +0.0117 +0.0092 +0.0072 +0.0057 | gap 0.022->0.009  (102.3s)
+[50/97] chain H=6.0 W=4.0 r=0.12 p=0.4 k=2 tau=33.7 T up to 21555: excess over 1/k per doubling +0.0198 +0.0102 +0.0054 +0.0029 +0.0016 | self-consistent bound slope - 1/k +0.0080 +0.0040 +0.0020 +0.0010 +0.0005 | gap 0.019->0.002  (9.0s)
+[51/97] chain H=6.0 W=4.0 r=0.15 p=0.4 k=2 tau=39.0 T up to 24950: excess over 1/k per doubling +0.0161 +0.0084 +0.0045 +0.0025 +0.0014 | self-consistent bound slope - 1/k +0.0074 +0.0037 +0.0018 +0.0009 +0.0005 | gap 0.014->0.001  (8.3s)
+[52/97] chain H=6.0 W=4.0 r=0.08 p=0.28 k=2 tau=46.8 T up to 29961: excess over 1/k per doubling +0.0206 +0.0106 +0.0056 +0.0030 +0.0017 | self-consistent bound slope - 1/k +0.0080 +0.0040 +0.0020 +0.0010 +0.0005 | gap 0.020->0.002  (11.2s)
+[53/97] chain H=8.0 W=4.0 r=0.1 p=0.4 k=2 tau=50.2 T up to 32100: excess over 1/k per doubling +0.0211 +0.0107 +0.0056 +0.0030 +0.0016 | self-consistent bound slope - 1/k +0.0114 +0.0057 +0.0028 +0.0014 +0.0007 | gap 0.015->0.001  (12.2s)
+[54/97] chain H=6.0 W=4.0 r=0.1 p=0.28 k=2 tau=53.8 T up to 34412: excess over 1/k per doubling +0.0169 +0.0088 +0.0047 +0.0026 +0.0014 | self-consistent bound slope - 1/k +0.0076 +0.0038 +0.0019 +0.0010 +0.0005 | gap 0.015->0.001  (12.9s)
+[55/97] chain H=8.0 W=4.0 r=0.12 p=0.4 k=2 tau=57.1 T up to 36560: excess over 1/k per doubling +0.0185 +0.0095 +0.0050 +0.0027 +0.0015 | self-consistent bound slope - 1/k +0.0111 +0.0055 +0.0027 +0.0014 +0.0007 | gap 0.012->0.001  (12.4s)
+[56/97] chain H=8.0 W=4.0 r=0.05 p=0.28 k=2 tau=60.5 T up to 38724: excess over 1/k per doubling +0.0255 +0.0129 +0.0067 +0.0036 +0.0019 | self-consistent bound slope - 1/k +0.0104 +0.0052 +0.0026 +0.0013 +0.0006 | gap 0.023->0.002  (13.7s)
+[57/97] chain H=6.0 W=4.0 r=0.12 p=0.28 k=2 tau=61.9 T up to 39637: excess over 1/k per doubling +0.0139 +0.0074 +0.0040 +0.0022 +0.0013 | self-consistent bound slope - 1/k +0.0067 +0.0033 +0.0017 +0.0009 +0.0004 | gap 0.012->0.001  (14.1s)
+[58/97] chain H=8.0 W=4.0 r=0.15 p=0.4 k=2 tau=70.7 T up to 45234: excess over 1/k per doubling +0.0149 +0.0077 +0.0041 +0.0022 +0.0012 | self-consistent bound slope - 1/k +0.0095 +0.0047 +0.0024 +0.0012 +0.0006 | gap 0.009->0.001  (16.2s)
+[59/97] grid  n=7.0 r=0.05 p=0.18 k=2 tau=71.4 T up to 45710: excess over 1/k per doubling +0.0238 +0.0121 +0.0063 +0.0034 +0.0019 | self-consistent bound slope - 1/k +0.0106 +0.0052 +0.0026 +0.0013 +0.0007 | gap 0.020->0.002  (45.0s)
+[60/97] chain H=6.0 W=4.0 r=0.15 p=0.28 k=2 tau=76.7 T up to 49098: excess over 1/k per doubling +0.0106 +0.0058 +0.0032 +0.0019 +0.0011 | self-consistent bound slope - 1/k +0.0052 +0.0027 +0.0014 +0.0007 +0.0004 | gap 0.010->0.001  (17.9s)
+[61/97] chain H=8.0 W=4.0 r=0.08 p=0.28 k=2 tau=78.6 T up to 50273: excess over 1/k per doubling +0.0192 +0.0098 +0.0051 +0.0027 +0.0015 | self-consistent bound slope - 1/k +0.0112 +0.0056 +0.0028 +0.0014 +0.0007 | gap 0.013->0.001  (19.6s)
+[62/97] chain H=6.0 W=4.0 r=0.3 p=0.4 k=2 tau=81.9 T up to 52400: excess over 1/k per doubling +0.0070 +0.0041 +0.0024 +0.0015 +0.0010 | self-consistent bound slope - 1/k +0.0033 +0.0018 +0.0010 +0.0005 +0.0003 | gap 0.008->0.001  (18.6s)
+[63/97] grid  n=7.0 r=0.15 p=0.25 k=2 tau=95.1 T up to 60851: excess over 1/k per doubling +0.0156 +0.0082 +0.0044 +0.0024 +0.0014 | self-consistent bound slope - 1/k +0.0109 +0.0055 +0.0028 +0.0014 +0.0007 | gap 0.009->0.001  (60.4s)
+[64/97] chain H=8.0 W=4.0 r=0.1 p=0.28 k=2 tau=95.8 T up to 61312: excess over 1/k per doubling +0.0157 +0.0081 +0.0043 +0.0023 +0.0013 | self-consistent bound slope - 1/k +0.0100 +0.0049 +0.0025 +0.0012 +0.0006 | gap 0.010->0.001  (21.1s)
+[65/97] grid  n=7.0 r=0.35 p=0.4 k=2 tau=99.1 T up to 63406: excess over 1/k per doubling +0.0132 +0.0071 +0.0039 +0.0022 +0.0013 | self-consistent bound slope - 1/k +0.0102 +0.0052 +0.0027 +0.0014 +0.0008 | gap 0.006->0.001  (63.5s)
+[66/97] chain H=8.0 W=4.0 r=0.12 p=0.28 k=2 tau=119.0 T up to 76141: excess over 1/k per doubling +0.0125 +0.0065 +0.0035 +0.0019 +0.0011 | self-consistent bound slope - 1/k +0.0081 +0.0040 +0.0020 +0.0010 +0.0005 | gap 0.008->0.001  (27.5s)
+[67/97] grid  n=9.0 r=0.05 p=0.18 k=2 tau=119.4 T up to 76422: excess over 1/k per doubling +0.0205 +0.0104 +0.0054 +0.0029 +0.0016 | self-consistent bound slope - 1/k +0.0121 +0.0060 +0.0030 +0.0015 +0.0007 | gap 0.013->0.001  (82.5s)
+[68/97] grid  n=7.0 r=0.25 p=0.3 k=2 tau=121.9 T up to 78029: excess over 1/k per doubling +0.0131 +0.0070 +0.0039 +0.0022 +0.0013 | self-consistent bound slope - 1/k +0.0099 +0.0050 +0.0026 +0.0014 +0.0007 | gap 0.007->0.001  (76.7s)
+[69/97] grid  n=7.0 r=0.05 p=0.12 k=2 tau=139.4 T up to 89200: excess over 1/k per doubling +0.0191 +0.0098 +0.0052 +0.0028 +0.0016 | self-consistent bound slope - 1/k +0.0115 +0.0057 +0.0028 +0.0014 +0.0007 | gap 0.013->0.001  (88.1s)
+[70/97] chain H=6.0 W=4.0 r=0.45 p=0.4 k=2 tau=161.3 T up to 103250: excess over 1/k per doubling +0.0053 +0.0035 +0.0023 +0.0015 +0.0011 | self-consistent bound slope - 1/k +0.0024 +0.0015 +0.0010 +0.0006 +0.0004 | gap 0.007->0.001  (36.5s)
+[71/97] chain H=8.0 W=4.0 r=0.15 p=0.28 k=2 tau=169.2 T up to 108281: excess over 1/k per doubling +0.0086 +0.0047 +0.0026 +0.0015 +0.0009 | self-consistent bound slope - 1/k +0.0054 +0.0027 +0.0014 +0.0007 +0.0004 | gap 0.006->0.001  (39.9s)
+[72/97] grid  n=7.0 r=0.15 p=0.18 k=2 tau=202.1 T up to 129371: excess over 1/k per doubling +0.0128 +0.0069 +0.0038 +0.0022 +0.0013 | self-consistent bound slope - 1/k +0.0096 +0.0049 +0.0025 +0.0013 +0.0007 | gap 0.007->0.001  (126.6s)
+[73/97] chain H=6.0 W=4.0 r=0.3 p=0.28 k=2 tau=210.4 T up to 134637: excess over 1/k per doubling +0.0054 +0.0035 +0.0023 +0.0015 +0.0010 | self-consistent bound slope - 1/k +0.0024 +0.0015 +0.0009 +0.0006 +0.0004 | gap 0.007->0.001  (47.6s)
+[74/97] chain H=6.0 W=4.0 r=0.15 p=0.18 k=2 tau=213.2 T up to 136428: excess over 1/k per doubling +0.0063 +0.0038 +0.0023 +0.0015 +0.0010 | self-consistent bound slope - 1/k +0.0029 +0.0016 +0.0009 +0.0005 +0.0003 | gap 0.007->0.001  (48.2s)
+[75/97] chain H=8.0 W=4.0 r=0.3 p=0.4 k=2 tau=251.7 T up to 161100: excess over 1/k per doubling +0.0048 +0.0029 +0.0018 +0.0012 +0.0008 | self-consistent bound slope - 1/k +0.0024 +0.0013 +0.0007 +0.0004 +0.0002 | gap 0.006->0.001  (59.4s)
+[76/97] grid  n=9.0 r=0.05 p=0.12 k=2 tau=264.5 T up to 169258: excess over 1/k per doubling +0.0157 +0.0081 +0.0043 +0.0023 +0.0013 | self-consistent bound slope - 1/k +0.0111 +0.0055 +0.0027 +0.0014 +0.0007 | gap 0.008->0.001  (179.7s)
+[77/97] grid  n=9.0 r=0.1 p=0.18 k=2 tau=273.2 T up to 174858: excess over 1/k per doubling +0.0125 +0.0065 +0.0035 +0.0019 +0.0011 | self-consistent bound slope - 1/k +0.0094 +0.0047 +0.0024 +0.0012 +0.0006 | gap 0.006->0.001  (185.2s)
+[78/97] chain H=6.0 W=4.0 r=0.6 p=0.4 k=2 tau=290.0 T up to 185600: excess over 1/k per doubling +0.0056 +0.0039 +0.0027 +0.0018 +0.0013 | self-consistent bound slope - 1/k +0.0029 +0.0020 +0.0013 +0.0009 +0.0006 | gap 0.006->0.001  (65.3s)
+[79/97] grid  n=7.0 r=0.1 p=0.12 k=2 tau=302.6 T up to 193639: excess over 1/k per doubling +0.0127 +0.0068 +0.0038 +0.0021 +0.0013 | self-consistent bound slope - 1/k +0.0095 +0.0048 +0.0025 +0.0013 +0.0007 | gap 0.007->0.001  (188.4s)
+[80/97] grid  n=9.0 r=0.35 p=0.4 k=2 tau=356.6 T up to 228239: excess over 1/k per doubling +0.0094 +0.0052 +0.0029 +0.0017 +0.0010 | self-consistent bound slope - 1/k +0.0073 +0.0038 +0.0020 +0.0011 +0.0006 | gap 0.005->0.001  (242.1s)
+
+TIME BUDGET of 55 min reached after 80 rows: re-run this cell to resume.
+
+====================================================================================================
+R2-Mo1. Recoverable slope minus 1/k over successive doublings of T (arrival-time windows, eta=1e-3)
+mean over instances; n = number of instances with that window measured
+====================================================================================================
+
+-- subset: all 
+  fam  k  window  n   slope  excess  excess_min  excess_max  naive_excess  boundmeas_excess  selfcons_excess  mpart_excess  kappa_part  rho_part  resid_selfcons
+chain  2   20-40 20 +0.5134 +0.0134     +0.0048     +0.0255       +0.0187           +0.0068          +0.0068       +0.0067     +0.0012   -0.0011         +0.0151
+chain  2   40-80 20 +0.5071 +0.0071     +0.0029     +0.0129       +0.0092           +0.0035          +0.0035       +0.0034     +0.0008   -0.0007         +0.0077
+chain  2  80-160 20 +0.5039 +0.0039     +0.0018     +0.0067       +0.0046           +0.0018          +0.0018       +0.0017     +0.0006   -0.0005         +0.0041
+chain  2 160-320 20 +0.5022 +0.0022     +0.0012     +0.0036       +0.0023           +0.0009          +0.0009       +0.0009     +0.0004   -0.0004         +0.0023
+chain  2 320-640 20 +0.5013 +0.0013     +0.0008     +0.0019       +0.0011           +0.0005          +0.0005       +0.0005     +0.0003   -0.0003         +0.0013
+chain  3   20-40 29 +0.3533 +0.0199     +0.0121     +0.0294       +0.0125           +0.0086          +0.0083       +0.0033     +0.0086   -0.0034         +0.0233
+chain  3   40-80 29 +0.3467 +0.0134     +0.0089     +0.0217       +0.0061           +0.0059          +0.0058       +0.0018     +0.0067   -0.0026         +0.0133
+chain  3  80-160 29 +0.3428 +0.0095     +0.0062     +0.0169       +0.0030           +0.0043          +0.0042       +0.0011     +0.0053   -0.0020         +0.0082
+chain  3 160-320 29 +0.3403 +0.0069     +0.0045     +0.0132       +0.0015           +0.0032          +0.0031       +0.0006     +0.0041   -0.0016         +0.0054
+chain  3 320-640 28 +0.3385 +0.0051     +0.0033     +0.0104       +0.0008           +0.0023          +0.0023       +0.0004     +0.0032   -0.0013         +0.0037
+ grid  2   20-40 11 +0.5153 +0.0153     +0.0094     +0.0238       +0.0187           +0.0102          +0.0102       +0.0100     +0.0012   -0.0010         +0.0132
+ grid  2   40-80 11 +0.5080 +0.0080     +0.0052     +0.0121       +0.0092           +0.0051          +0.0051       +0.0050     +0.0008   -0.0007         +0.0069
+ grid  2  80-160 11 +0.5043 +0.0043     +0.0029     +0.0063       +0.0046           +0.0026          +0.0026       +0.0025     +0.0006   -0.0005         +0.0037
+ grid  2 160-320 11 +0.5024 +0.0024     +0.0017     +0.0034       +0.0023           +0.0013          +0.0013       +0.0013     +0.0004   -0.0003         +0.0021
+ grid  2 320-640 11 +0.5014 +0.0014     +0.0010     +0.0019       +0.0011           +0.0007          +0.0007       +0.0006     +0.0003   -0.0002         +0.0012
+ grid  3   20-40 20 +0.3607 +0.0274     +0.0184     +0.0423       +0.0125           +0.0182          +0.0179       +0.0123     +0.0090   -0.0031         +0.0241
+ grid  3   40-80 20 +0.3517 +0.0183     +0.0112     +0.0290       +0.0061           +0.0121          +0.0120       +0.0077     +0.0069   -0.0024         +0.0137
+ grid  3  80-160 20 +0.3461 +0.0128     +0.0073     +0.0201       +0.0030           +0.0084          +0.0083       +0.0049     +0.0053   -0.0018         +0.0084
+ grid  3 160-320 20 +0.3424 +0.0091     +0.0049     +0.0143       +0.0015           +0.0059          +0.0058       +0.0032     +0.0042   -0.0014         +0.0054
+ grid  3 320-640 19 +0.3399 +0.0066     +0.0034     +0.0104       +0.0008           +0.0041          +0.0041       +0.0021     +0.0032   -0.0011         +0.0037
+
+-- subset: common (instances whose 640 tau fits the cap; same instances in every window)
+  fam  k  window  n   slope  excess  excess_min  excess_max  naive_excess  boundmeas_excess  selfcons_excess  mpart_excess  kappa_part  rho_part  resid_selfcons
+chain  2   20-40 20 +0.5134 +0.0134     +0.0048     +0.0255       +0.0187           +0.0068          +0.0068       +0.0067     +0.0012   -0.0011         +0.0151
+chain  2   40-80 20 +0.5071 +0.0071     +0.0029     +0.0129       +0.0092           +0.0035          +0.0035       +0.0034     +0.0008   -0.0007         +0.0077
+chain  2  80-160 20 +0.5039 +0.0039     +0.0018     +0.0067       +0.0046           +0.0018          +0.0018       +0.0017     +0.0006   -0.0005         +0.0041
+chain  2 160-320 20 +0.5022 +0.0022     +0.0012     +0.0036       +0.0023           +0.0009          +0.0009       +0.0009     +0.0004   -0.0004         +0.0023
+chain  2 320-640 20 +0.5013 +0.0013     +0.0008     +0.0019       +0.0011           +0.0005          +0.0005       +0.0005     +0.0003   -0.0003         +0.0013
+chain  3   20-40 28 +0.3533 +0.0200     +0.0121     +0.0294       +0.0125           +0.0084          +0.0082       +0.0034     +0.0084   -0.0034         +0.0233
+chain  3   40-80 28 +0.3467 +0.0134     +0.0089     +0.0217       +0.0061           +0.0058          +0.0057       +0.0019     +0.0065   -0.0026         +0.0133
+chain  3  80-160 28 +0.3427 +0.0094     +0.0062     +0.0169       +0.0030           +0.0042          +0.0041       +0.0011     +0.0051   -0.0020         +0.0082
+chain  3 160-320 28 +0.3402 +0.0069     +0.0045     +0.0132       +0.0015           +0.0031          +0.0030       +0.0007     +0.0040   -0.0016         +0.0054
+chain  3 320-640 28 +0.3385 +0.0051     +0.0033     +0.0104       +0.0008           +0.0023          +0.0023       +0.0004     +0.0032   -0.0013         +0.0037
+ grid  2   20-40 11 +0.5153 +0.0153     +0.0094     +0.0238       +0.0187           +0.0102          +0.0102       +0.0100     +0.0012   -0.0010         +0.0132
+ grid  2   40-80 11 +0.5080 +0.0080     +0.0052     +0.0121       +0.0092           +0.0051          +0.0051       +0.0050     +0.0008   -0.0007         +0.0069
+ grid  2  80-160 11 +0.5043 +0.0043     +0.0029     +0.0063       +0.0046           +0.0026          +0.0026       +0.0025     +0.0006   -0.0005         +0.0037
+ grid  2 160-320 11 +0.5024 +0.0024     +0.0017     +0.0034       +0.0023           +0.0013          +0.0013       +0.0013     +0.0004   -0.0003         +0.0021
+ grid  2 320-640 11 +0.5014 +0.0014     +0.0010     +0.0019       +0.0011           +0.0007          +0.0007       +0.0006     +0.0003   -0.0002         +0.0012
+ grid  3   20-40 19 +0.3609 +0.0276     +0.0184     +0.0423       +0.0125           +0.0182          +0.0180       +0.0125     +0.0088   -0.0031         +0.0241
+ grid  3   40-80 19 +0.3518 +0.0185     +0.0112     +0.0290       +0.0061           +0.0122          +0.0121       +0.0078     +0.0067   -0.0024         +0.0137
+ grid  3  80-160 19 +0.3462 +0.0129     +0.0073     +0.0201       +0.0030           +0.0085          +0.0084       +0.0051     +0.0052   -0.0019         +0.0084
+ grid  3 160-320 19 +0.3425 +0.0092     +0.0049     +0.0143       +0.0015           +0.0059          +0.0059       +0.0033     +0.0041   -0.0014         +0.0054
+ grid  3 320-640 19 +0.3399 +0.0066     +0.0034     +0.0104       +0.0008           +0.0041          +0.0041       +0.0021     +0.0032   -0.0011         +0.0037
+
+columns: excess = measured slope - 1/k; naive = (1/k)(paper transient formula); boundmeas = slope of
+Theorem 2(ii) bound at the measured S; selfcons = slope of the S solving the union bound = eta (no fit);
+mpart = (1/k) dln m_+/dlnT at the measured S; kappa_part = dln kappa/dlnT and rho_part = d[-(1/k)ln(1-rho)]/dlnT
+at the measured S (boundmeas excess = mpart excess + kappa_part + rho_part); resid_selfcons = max |measured - selfcons|.
+How to read the excess ratio per doubling below: about 0.5 = an arrival transient (excess ~ tau/T);
+about 2^(-1/k) (0.71 at k=2, 0.79 at k=3) = an O(1/S) finite-strictness correction (S ~ T^(1/k)), which is
+what the kappa(S) and rho(S) terms of Theorem 2(ii) produce; about 1 = a persistent offset in the rate.
+excess ratio per doubling, chain k=2 (common subset): 0.53 0.55 0.56 0.58
+excess ratio per doubling, chain k=3 (common subset): 0.67 0.70 0.73 0.75
+excess ratio per doubling, grid k=2 (common subset): 0.52 0.54 0.55 0.57
+excess ratio per doubling, grid k=3 (common subset): 0.67 0.70 0.71 0.72
+
+160 tau recomputed vs stored: max |dlnS| = 7.03e-09 over 80 rows (OK)
+rho <= 1/2 (Theorem 2(ii) needs S >= 2 kappa) at every T: 80/80 rows
+
+====================================================================================================
+PART 3. Slopes from the stored §6.5 table (results/dichotomy/recoverable_bracket_fixed.csv): measured lnS (act) and Theorem 2(ii) bound (hi)
+====================================================================================================
+             inst  k    eta   T1   T2  slope_act  slope_hi  dlnm_dlnT  mplus_T1  mplus_T2  act_excess  hi_excess  mplus_part_excess
+chain r=.30 p=.28  2 0.0000 1000 2000     0.5077    0.5047     1.0089    7.6656   15.4255      0.0077     0.0047             0.0044
+chain r=.30 p=.28  2 0.0000 2000 4000     0.5040    0.5024     1.0044   15.4255   30.9455      0.0040     0.0024             0.0022
+chain r=.30 p=.28  2 0.0010 1000 2000     0.5148    0.5074     1.0090    7.6591   15.4144      0.0148     0.0074             0.0045
+chain r=.30 p=.28  2 0.0010 2000 4000     0.5089    0.5042     1.0045   15.4144   30.9256      0.0089     0.0042             0.0023
+chain r=.30 p=.28  3 0.0000 1000 2000     0.3411    0.3370     1.0052   16.9430   34.0085      0.0078     0.0036             0.0017
+chain r=.30 p=.28  3 0.0000 2000 4000     0.3383    0.3357     1.0026   34.0085   68.1414      0.0049     0.0024             0.0009
+chain r=.30 p=.28  3 0.0010 1000 2000     0.3554    0.3445     1.0058   16.9027   33.9419      0.0220     0.0112             0.0019
+chain r=.30 p=.28  3 0.0010 2000 4000     0.3493    0.3416     1.0031   33.9419   68.0298      0.0159     0.0082             0.0010
+chain r=.60 p=.40  2 0.0000 1000 2000     0.5046    0.5028     1.0043    4.9291    9.8878      0.0046     0.0028             0.0022
+chain r=.60 p=.40  2 0.0000 2000 4000     0.5025    0.5015     1.0022    9.8878   19.8051      0.0025     0.0015             0.0011
+chain r=.60 p=.40  2 0.0010 1000 2000     0.5159    0.5085     1.0044    4.9258    9.8817      0.0159     0.0085             0.0022
+chain r=.60 p=.40  2 0.0010 2000 4000     0.5104    0.5055     1.0022    9.8817   19.7938      0.0104     0.0055             0.0011
+chain r=.60 p=.40  3 0.0000 1000 2000     0.3403    0.3373     1.0027   14.9428   29.9408      0.0070     0.0040             0.0009
+chain r=.60 p=.40  3 0.0000 2000 4000     0.3382    0.3362     1.0013   29.9408   59.9376      0.0049     0.0029             0.0004
+chain r=.60 p=.40  3 0.0010 1000 2000     0.3597    0.3498     1.0030   14.9223   29.9057      0.0264     0.0165             0.0010
+chain r=.60 p=.40  3 0.0010 2000 4000     0.3532    0.3459     1.0016   29.9057   59.8763      0.0199     0.0126             0.0005
+grid  r=.25 p=.30  2 0.0000 1000 2000     0.5268    0.5233     1.0463   18.9454   39.1261      0.0268     0.0233             0.0231
+grid  r=.25 p=.30  2 0.0000 2000 4000     0.5131    0.5114     1.0226   39.1261   79.4892      0.0131     0.0114             0.0113
+grid  r=.25 p=.30  2 0.0010 1000 2000     0.5307    0.5242     1.0463   18.9353   39.1055      0.0307     0.0242             0.0231
+grid  r=.25 p=.30  2 0.0010 2000 4000     0.5158    0.5121     1.0226   39.1055   79.4480      0.0158     0.0121             0.0113
+grid  r=.25 p=.30  3 0.0000 1000 2000     0.3520    0.3475     1.0391   31.3029   64.3278      0.0187     0.0141             0.0130
+grid  r=.25 p=.30  3 0.0000 2000 4000     0.3447    0.3421     1.0238   64.3278  130.7947      0.0114     0.0088             0.0079
+grid  r=.25 p=.30  3 0.0010 1000 2000     0.3652    0.3551     1.0496   31.6406   65.4963      0.0319     0.0217             0.0165
+grid  r=.25 p=.30  3 0.0010 2000 4000     0.3556    0.3487     1.0344   65.4963  134.1509      0.0223     0.0154             0.0115
+grid  r=.45 p=.40  2 0.0000 1000 2000     0.5292    0.5270     1.0536   14.8503   30.8248      0.0292     0.0270             0.0268
+grid  r=.45 p=.40  2 0.0000 2000 4000     0.5143    0.5132     1.0261   30.8248   62.7764      0.0143     0.0132             0.0131
+grid  r=.45 p=.40  2 0.0010 1000 2000     0.5345    0.5290     1.0534   14.8490   30.8183      0.0345     0.0290             0.0267
+grid  r=.45 p=.40  2 0.0010 2000 4000     0.5179    0.5146     1.0260   30.8183   62.7579      0.0179     0.0146             0.0130
+grid  r=.45 p=.40  3 0.0000 1000 2000     0.3539    0.3507     1.0471   31.0644   64.1909      0.0206     0.0174             0.0157
+grid  r=.45 p=.40  3 0.0000 2000 4000     0.3463    0.3444     1.0292   64.1909  131.0065      0.0130     0.0110             0.0097
+grid  r=.45 p=.40  3 0.0010 1000 2000     0.3702    0.3614     1.0592   31.6231   65.8973      0.0369     0.0281             0.0197
+grid  r=.45 p=.40  3 0.0010 2000 4000     0.3593    0.3531     1.0404   65.8973  135.5386      0.0260     0.0198             0.0135
+note: ln m_+ is backed out of the stored hi assuming hi = (1/k)ln(m_+/eta) + ln kappa - (1/k)ln(1-rho)
+      with rho = kappa/e^act (cells 34-36). If the generator evaluated rho differently, only the mplus columns move.
+
+saved: results/checks/cell86_recoverable_k3_trend.csv (per instance and depth), results/checks/cell86_recoverable_k3_trend_bracket.csv (stored §6.5 slopes), logs/cell86_recoverable_k3_trend.txt
+NOT FINISHED: time budget reached; re-run the cell to continue (finished rows are kept).
+===== cell86_recoverable_k3_trend end Tue Nov 24 13:06:16 2026 (58.1 min) =====
+
+===== cell86_recoverable_k3_trend start Tue Nov 24 13:08:04 2026 =====
+read results/dichotomy/cells.csv: 246 rows, columns ['fam', 'H', 'W', 'r', 'p', 'k', 'v', 'usable', 'slope_all', 'slope_last', 'eta_coef', '_seconds', 'grid', 'irrev', 'regime', 'pred', 'lnS_json']
+usable cells per (regime, fam, k): {('irreversible', 'chain', 1): 27, ('irreversible', 'chain', 2): 27, ('irreversible', 'chain', 3): 27, ('irreversible', 'grid', 1): 6, ('irreversible', 'grid', 2): 6, ('irreversible', 'grid', 3): 6, ('recoverable', 'chain', 1): 29, ('recoverable', 'chain', 2): 29, ('recoverable', 'chain', 3): 29, ('recoverable', 'grid', 1): 20, ('recoverable', 'grid', 2): 20, ('recoverable', 'grid', 3): 20}
+read results/dichotomy_rescaled/rescaled.csv: 246 rows, columns ['fam', 'H', 'W', 'r', 'p', 'grid', 'k', 'regime', 'tau', 'T_first', 'T_last', 'status', 'slope_last', 'slope_four', 'lnS', 'seconds']
+read results/dichotomy/recoverable_bracket_fixed.csv: 48 rows, columns ['inst', 'k', 'T', 'eta', 'lo', 'act', 'hi', 'width', 'ok', 'kappa', 'qhat', 'rho', 'lo_stored', 'width_stored', 'gapln', 'share']
+   chain: wide_chain 40907965 (scripts/cell023.py) [builders.csv]: max |dlnS| on 4 stored instances = 2.93e-08
+>> chain: using wide_chain 40907965 (scripts/cell023.py) [builders.csv]
+   grid: grid_r 4a149aae (code/section6_4_three_action.py) [builders.csv]: max |dlnS| on 4 stored instances = 2.90e-08
+>> grid: using grid_r 4a149aae (code/section6_4_three_action.py) [builders.csv]
+recoverable (instance, k) rows to extend: 97 ({('chain', 2): 28, ('chain', 3): 29, ('grid', 2): 20, ('grid', 3): 20}); 640 tau ranges 14592..1028385, 12 rows over the cap at 640 tau, 1 at 320 tau
+resuming: 80 rows already in results/checks/cell86_recoverable_k3_trend.csv
+[81/97] grid  n=7.0 r=0.35 p=0.25 k=2 tau=360.8 T up to 230919: excess over 1/k per doubling +0.0105 +0.0060 +0.0035 +0.0021 +0.0013 | self-consistent bound slope - 1/k +0.0082 +0.0044 +0.0024 +0.0014 +0.0008 | gap 0.005->0.001  (229.1s)
+[82/97] grid  n=9.0 r=0.25 p=0.3 k=2 tau=412.2 T up to 263778: excess over 1/k per doubling +0.0094 +0.0052 +0.0029 +0.0017 +0.0010 | self-consistent bound slope - 1/k +0.0072 +0.0037 +0.0019 +0.0010 +0.0006 | gap 0.005->0.001  (300.7s)
+[83/97] chain H=6.0 W=4.0 r=0.45 p=0.28 k=2 tau=482.2 T up to 308640: excess over 1/k per doubling +0.0059 +0.0040 +0.0028 +0.0019 +0.0014 | self-consistent bound slope - 1/k +0.0031 +0.0021 +0.0015 +0.0010 +0.0007 | gap 0.006->0.001  (111.4s)
+[84/97] grid  n=7.0 r=0.55 p=0.3 k=2 tau=544.3 T up to 348375: excess over 1/k per doubling +0.0108 +0.0063 +0.0038 +0.0024 +0.0015 | self-consistent bound slope - 1/k +0.0087 +0.0048 +0.0028 +0.0017 +0.0010 | gap 0.005->0.001  (350.8s)
+[85/97] chain H=6.0 W=4.0 r=0.75 p=0.4 k=2 tau=591.0 T up to 378254: excess over 1/k per doubling +0.0065 +0.0046 +0.0032 +0.0022 +0.0016 | self-consistent bound slope - 1/k +0.0038 +0.0026 +0.0018 +0.0013 +0.0009 | gap 0.007->0.001  (137.4s)
+[86/97] grid  n=7.0 r=0.15 p=0.12 k=2 tau=594.8 T up to 380679: excess over 1/k per doubling +0.0103 +0.0058 +0.0034 +0.0020 +0.0013 | self-consistent bound slope - 1/k +0.0079 +0.0042 +0.0023 +0.0013 +0.0008 | gap 0.006->0.001  (376.0s)
+[87/97] grid  n=7.0 r=0.45 p=0.25 k=2 tau=614.2 T up to 393065: excess over 1/k per doubling +0.0102 +0.0060 +0.0037 +0.0023 +0.0015 | self-consistent bound slope - 1/k +0.0080 +0.0045 +0.0026 +0.0016 +0.0010 | gap 0.005->0.001  (388.3s)
+[88/97] grid  n=9.0 r=0.15 p=0.18 k=2 tau=683.3 T up to 218664: excess over 1/k per doubling +0.0092 +0.0051 +0.0029 +0.0017 | self-consistent bound slope - 1/k +0.0070 +0.0036 +0.0019 +0.0010 | gap 0.005->0.001  (177.5s)
+[89/97] chain H=8.0 W=4.0 r=0.15 p=0.18 k=2 tau=751.4 T up to 240446: excess over 1/k per doubling +0.0043 +0.0027 +0.0018 +0.0012 | self-consistent bound slope - 1/k +0.0019 +0.0011 +0.0007 +0.0004 | gap 0.006->0.001  (80.7s)
+[90/97] chain H=6.0 W=4.0 r=0.3 p=0.18 k=2 tau=814.0 T up to 260477: excess over 1/k per doubling +0.0060 +0.0041 +0.0029 +0.0020 | self-consistent bound slope - 1/k +0.0032 +0.0022 +0.0016 +0.0011 | gap 0.006->0.002  (84.4s)
+[91/97] grid  n=9.0 r=0.25 p=0.25 k=2 tau=838.6 T up to 268356: excess over 1/k per doubling +0.0085 +0.0048 +0.0028 +0.0017 | self-consistent bound slope - 1/k +0.0064 +0.0034 +0.0018 +0.0010 | gap 0.005->0.001  (218.8s)
+[92/97] chain H=8.0 W=4.0 r=0.45 p=0.4 k=2 tau=903.0 T up to 288952: excess over 1/k per doubling +0.0041 +0.0028 +0.0020 +0.0014 | self-consistent bound slope - 1/k +0.0017 +0.0012 +0.0008 +0.0005 | gap 0.006->0.002  (97.8s)
+[93/97] chain H=6.0 W=4.0 r=0.6 p=0.28 k=2 tau=945.1 T up to 302421: excess over 1/k per doubling +0.0072 +0.0051 +0.0036 +0.0025 | self-consistent bound slope - 1/k +0.0045 +0.0031 +0.0022 +0.0015 | gap 0.007->0.002  (103.8s)
+[94/97] grid  n=7.0 r=0.55 p=0.25 k=2 tau=979.4 T up to 313424: excess over 1/k per doubling +0.0105 +0.0063 +0.0040 +0.0025 | self-consistent bound slope - 1/k +0.0083 +0.0048 +0.0029 +0.0018 | gap 0.005->0.001  (242.1s)
+[95/97] chain H=8.0 W=4.0 r=0.3 p=0.28 k=2 tau=1085.4 T up to 347320: excess over 1/k per doubling +0.0041 +0.0028 +0.0019 +0.0013 | self-consistent bound slope - 1/k +0.0017 +0.0011 +0.0007 +0.0005 | gap 0.006->0.002  (112.0s)
+[96/97] chain H=6.0 W=4.0 r=0.15 p=0.1 k=2 tau=1160.0 T up to 371200: excess over 1/k per doubling +0.0056 +0.0039 +0.0027 +0.0018 | self-consistent bound slope - 1/k +0.0029 +0.0020 +0.0013 +0.0009 | gap 0.006->0.002  (115.7s)
+[97/97] grid  n=9.0 r=0.55 p=0.4 k=2 tau=1606.9 T up to 257096: excess over 1/k per doubling +0.0087 +0.0051 +0.0031 | self-consistent bound slope - 1/k +0.0067 +0.0037 +0.0021 | gap 0.005->0.002  (154.0s)
+
+====================================================================================================
+R2-Mo1. Recoverable slope minus 1/k over successive doublings of T (arrival-time windows, eta=1e-3)
+mean over instances; n = number of instances with that window measured
+====================================================================================================
+
+-- subset: all 
+  fam  k  window  n   slope  excess  excess_min  excess_max  naive_excess  boundmeas_excess  selfcons_excess  mpart_excess  kappa_part  rho_part  resid_selfcons
+chain  2   20-40 28 +0.5111 +0.0111     +0.0041     +0.0255       +0.0187           +0.0057          +0.0057       +0.0049     +0.0019   -0.0011         +0.0151
+chain  2   40-80 28 +0.5062 +0.0062     +0.0027     +0.0129       +0.0092           +0.0030          +0.0030       +0.0025     +0.0014   -0.0008         +0.0077
+chain  2  80-160 28 +0.5035 +0.0035     +0.0018     +0.0067       +0.0046           +0.0017          +0.0017       +0.0013     +0.0010   -0.0005         +0.0041
+chain  2 160-320 28 +0.5021 +0.0021     +0.0012     +0.0036       +0.0023           +0.0009          +0.0009       +0.0006     +0.0007   -0.0004         +0.0023
+chain  2 320-640 22 +0.5013 +0.0013     +0.0008     +0.0019       +0.0011           +0.0005          +0.0005       +0.0004     +0.0004   -0.0003         +0.0013
+chain  3   20-40 29 +0.3533 +0.0199     +0.0121     +0.0294       +0.0125           +0.0086          +0.0083       +0.0033     +0.0086   -0.0034         +0.0233
+chain  3   40-80 29 +0.3467 +0.0134     +0.0089     +0.0217       +0.0061           +0.0059          +0.0058       +0.0018     +0.0067   -0.0026         +0.0133
+chain  3  80-160 29 +0.3428 +0.0095     +0.0062     +0.0169       +0.0030           +0.0043          +0.0042       +0.0011     +0.0053   -0.0020         +0.0082
+chain  3 160-320 29 +0.3403 +0.0069     +0.0045     +0.0132       +0.0015           +0.0032          +0.0031       +0.0006     +0.0041   -0.0016         +0.0054
+chain  3 320-640 28 +0.3385 +0.0051     +0.0033     +0.0104       +0.0008           +0.0023          +0.0023       +0.0004     +0.0032   -0.0013         +0.0037
+ grid  2   20-40 20 +0.5128 +0.0128     +0.0085     +0.0238       +0.0187           +0.0090          +0.0090       +0.0081     +0.0019   -0.0010         +0.0132
+ grid  2   40-80 20 +0.5069 +0.0069     +0.0048     +0.0121       +0.0092           +0.0047          +0.0047       +0.0040     +0.0013   -0.0007         +0.0069
+ grid  2  80-160 20 +0.5039 +0.0039     +0.0028     +0.0063       +0.0046           +0.0025          +0.0025       +0.0020     +0.0009   -0.0005         +0.0037
+ grid  2 160-320 19 +0.5022 +0.0022     +0.0017     +0.0034       +0.0023           +0.0013          +0.0013       +0.0010     +0.0006   -0.0003         +0.0021
+ grid  2 320-640 16 +0.5013 +0.0013     +0.0010     +0.0019       +0.0011           +0.0007          +0.0007       +0.0006     +0.0004   -0.0002         +0.0012
+ grid  3   20-40 20 +0.3607 +0.0274     +0.0184     +0.0423       +0.0125           +0.0182          +0.0179       +0.0123     +0.0090   -0.0031         +0.0241
+ grid  3   40-80 20 +0.3517 +0.0183     +0.0112     +0.0290       +0.0061           +0.0121          +0.0120       +0.0077     +0.0069   -0.0024         +0.0137
+ grid  3  80-160 20 +0.3461 +0.0128     +0.0073     +0.0201       +0.0030           +0.0084          +0.0083       +0.0049     +0.0053   -0.0018         +0.0084
+ grid  3 160-320 20 +0.3424 +0.0091     +0.0049     +0.0143       +0.0015           +0.0059          +0.0058       +0.0032     +0.0042   -0.0014         +0.0054
+ grid  3 320-640 19 +0.3399 +0.0066     +0.0034     +0.0104       +0.0008           +0.0041          +0.0041       +0.0021     +0.0032   -0.0011         +0.0037
+
+-- subset: common (instances whose 640 tau fits the cap; same instances in every window)
+  fam  k  window  n   slope  excess  excess_min  excess_max  naive_excess  boundmeas_excess  selfcons_excess  mpart_excess  kappa_part  rho_part  resid_selfcons
+chain  2   20-40 22 +0.5128 +0.0128     +0.0048     +0.0255       +0.0187           +0.0065          +0.0065       +0.0061     +0.0015   -0.0011         +0.0151
+chain  2   40-80 22 +0.5069 +0.0069     +0.0029     +0.0129       +0.0092           +0.0034          +0.0034       +0.0031     +0.0011   -0.0008         +0.0077
+chain  2  80-160 22 +0.5038 +0.0038     +0.0018     +0.0067       +0.0046           +0.0018          +0.0018       +0.0016     +0.0007   -0.0005         +0.0041
+chain  2 160-320 22 +0.5022 +0.0022     +0.0012     +0.0036       +0.0023           +0.0010          +0.0010       +0.0008     +0.0005   -0.0004         +0.0023
+chain  2 320-640 22 +0.5013 +0.0013     +0.0008     +0.0019       +0.0011           +0.0005          +0.0005       +0.0004     +0.0004   -0.0003         +0.0013
+chain  3   20-40 28 +0.3533 +0.0200     +0.0121     +0.0294       +0.0125           +0.0084          +0.0082       +0.0034     +0.0084   -0.0034         +0.0233
+chain  3   40-80 28 +0.3467 +0.0134     +0.0089     +0.0217       +0.0061           +0.0058          +0.0057       +0.0019     +0.0065   -0.0026         +0.0133
+chain  3  80-160 28 +0.3427 +0.0094     +0.0062     +0.0169       +0.0030           +0.0042          +0.0041       +0.0011     +0.0051   -0.0020         +0.0082
+chain  3 160-320 28 +0.3402 +0.0069     +0.0045     +0.0132       +0.0015           +0.0031          +0.0030       +0.0007     +0.0040   -0.0016         +0.0054
+chain  3 320-640 28 +0.3385 +0.0051     +0.0033     +0.0104       +0.0008           +0.0023          +0.0023       +0.0004     +0.0032   -0.0013         +0.0037
+ grid  2   20-40 16 +0.5137 +0.0137     +0.0094     +0.0238       +0.0187           +0.0095          +0.0095       +0.0088     +0.0017   -0.0010         +0.0132
+ grid  2   40-80 16 +0.5073 +0.0073     +0.0052     +0.0121       +0.0092           +0.0049          +0.0049       +0.0044     +0.0012   -0.0007         +0.0069
+ grid  2  80-160 16 +0.5040 +0.0040     +0.0029     +0.0063       +0.0046           +0.0025          +0.0025       +0.0022     +0.0008   -0.0005         +0.0037
+ grid  2 160-320 16 +0.5023 +0.0023     +0.0017     +0.0034       +0.0023           +0.0014          +0.0014       +0.0011     +0.0006   -0.0003         +0.0021
+ grid  2 320-640 16 +0.5013 +0.0013     +0.0010     +0.0019       +0.0011           +0.0007          +0.0007       +0.0006     +0.0004   -0.0002         +0.0012
+ grid  3   20-40 19 +0.3609 +0.0276     +0.0184     +0.0423       +0.0125           +0.0182          +0.0180       +0.0125     +0.0088   -0.0031         +0.0241
+ grid  3   40-80 19 +0.3518 +0.0185     +0.0112     +0.0290       +0.0061           +0.0122          +0.0121       +0.0078     +0.0067   -0.0024         +0.0137
+ grid  3  80-160 19 +0.3462 +0.0129     +0.0073     +0.0201       +0.0030           +0.0085          +0.0084       +0.0051     +0.0052   -0.0019         +0.0084
+ grid  3 160-320 19 +0.3425 +0.0092     +0.0049     +0.0143       +0.0015           +0.0059          +0.0059       +0.0033     +0.0041   -0.0014         +0.0054
+ grid  3 320-640 19 +0.3399 +0.0066     +0.0034     +0.0104       +0.0008           +0.0041          +0.0041       +0.0021     +0.0032   -0.0011         +0.0037
+
+columns: excess = measured slope - 1/k; naive = (1/k)(paper transient formula); boundmeas = slope of
+Theorem 2(ii) bound at the measured S; selfcons = slope of the S solving the union bound = eta (no fit);
+mpart = (1/k) dln m_+/dlnT at the measured S; kappa_part = dln kappa/dlnT and rho_part = d[-(1/k)ln(1-rho)]/dlnT
+at the measured S (boundmeas excess = mpart excess + kappa_part + rho_part); resid_selfcons = max |measured - selfcons|.
+How to read the excess ratio per doubling below: about 0.5 = an arrival transient (excess ~ tau/T);
+about 2^(-1/k) (0.71 at k=2, 0.79 at k=3) = an O(1/S) finite-strictness correction (S ~ T^(1/k)), which is
+what the kappa(S) and rho(S) terms of Theorem 2(ii) produce; about 1 = a persistent offset in the rate.
+excess ratio per doubling, chain k=2 (common subset): 0.54 0.56 0.57 0.59
+excess ratio per doubling, chain k=3 (common subset): 0.67 0.70 0.73 0.75
+excess ratio per doubling, grid k=2 (common subset): 0.53 0.55 0.57 0.59
+excess ratio per doubling, grid k=3 (common subset): 0.67 0.70 0.71 0.72
+
+160 tau recomputed vs stored: max |dlnS| = 7.03e-09 over 97 rows (OK)
+rho <= 1/2 (Theorem 2(ii) needs S >= 2 kappa) at every T: 97/97 rows
+
+====================================================================================================
+PART 3. Slopes from the stored §6.5 table (results/dichotomy/recoverable_bracket_fixed.csv): measured lnS (act) and Theorem 2(ii) bound (hi)
+====================================================================================================
+             inst  k    eta   T1   T2  slope_act  slope_hi  dlnm_dlnT  mplus_T1  mplus_T2  act_excess  hi_excess  mplus_part_excess
+chain r=.30 p=.28  2 0.0000 1000 2000     0.5077    0.5047     1.0089    7.6656   15.4255      0.0077     0.0047             0.0044
+chain r=.30 p=.28  2 0.0000 2000 4000     0.5040    0.5024     1.0044   15.4255   30.9455      0.0040     0.0024             0.0022
+chain r=.30 p=.28  2 0.0010 1000 2000     0.5148    0.5074     1.0090    7.6591   15.4144      0.0148     0.0074             0.0045
+chain r=.30 p=.28  2 0.0010 2000 4000     0.5089    0.5042     1.0045   15.4144   30.9256      0.0089     0.0042             0.0023
+chain r=.30 p=.28  3 0.0000 1000 2000     0.3411    0.3370     1.0052   16.9430   34.0085      0.0078     0.0036             0.0017
+chain r=.30 p=.28  3 0.0000 2000 4000     0.3383    0.3357     1.0026   34.0085   68.1414      0.0049     0.0024             0.0009
+chain r=.30 p=.28  3 0.0010 1000 2000     0.3554    0.3445     1.0058   16.9027   33.9419      0.0220     0.0112             0.0019
+chain r=.30 p=.28  3 0.0010 2000 4000     0.3493    0.3416     1.0031   33.9419   68.0298      0.0159     0.0082             0.0010
+chain r=.60 p=.40  2 0.0000 1000 2000     0.5046    0.5028     1.0043    4.9291    9.8878      0.0046     0.0028             0.0022
+chain r=.60 p=.40  2 0.0000 2000 4000     0.5025    0.5015     1.0022    9.8878   19.8051      0.0025     0.0015             0.0011
+chain r=.60 p=.40  2 0.0010 1000 2000     0.5159    0.5085     1.0044    4.9258    9.8817      0.0159     0.0085             0.0022
+chain r=.60 p=.40  2 0.0010 2000 4000     0.5104    0.5055     1.0022    9.8817   19.7938      0.0104     0.0055             0.0011
+chain r=.60 p=.40  3 0.0000 1000 2000     0.3403    0.3373     1.0027   14.9428   29.9408      0.0070     0.0040             0.0009
+chain r=.60 p=.40  3 0.0000 2000 4000     0.3382    0.3362     1.0013   29.9408   59.9376      0.0049     0.0029             0.0004
+chain r=.60 p=.40  3 0.0010 1000 2000     0.3597    0.3498     1.0030   14.9223   29.9057      0.0264     0.0165             0.0010
+chain r=.60 p=.40  3 0.0010 2000 4000     0.3532    0.3459     1.0016   29.9057   59.8763      0.0199     0.0126             0.0005
+grid  r=.25 p=.30  2 0.0000 1000 2000     0.5268    0.5233     1.0463   18.9454   39.1261      0.0268     0.0233             0.0231
+grid  r=.25 p=.30  2 0.0000 2000 4000     0.5131    0.5114     1.0226   39.1261   79.4892      0.0131     0.0114             0.0113
+grid  r=.25 p=.30  2 0.0010 1000 2000     0.5307    0.5242     1.0463   18.9353   39.1055      0.0307     0.0242             0.0231
+grid  r=.25 p=.30  2 0.0010 2000 4000     0.5158    0.5121     1.0226   39.1055   79.4480      0.0158     0.0121             0.0113
+grid  r=.25 p=.30  3 0.0000 1000 2000     0.3520    0.3475     1.0391   31.3029   64.3278      0.0187     0.0141             0.0130
+grid  r=.25 p=.30  3 0.0000 2000 4000     0.3447    0.3421     1.0238   64.3278  130.7947      0.0114     0.0088             0.0079
+grid  r=.25 p=.30  3 0.0010 1000 2000     0.3652    0.3551     1.0496   31.6406   65.4963      0.0319     0.0217             0.0165
+grid  r=.25 p=.30  3 0.0010 2000 4000     0.3556    0.3487     1.0344   65.4963  134.1509      0.0223     0.0154             0.0115
+grid  r=.45 p=.40  2 0.0000 1000 2000     0.5292    0.5270     1.0536   14.8503   30.8248      0.0292     0.0270             0.0268
+grid  r=.45 p=.40  2 0.0000 2000 4000     0.5143    0.5132     1.0261   30.8248   62.7764      0.0143     0.0132             0.0131
+grid  r=.45 p=.40  2 0.0010 1000 2000     0.5345    0.5290     1.0534   14.8490   30.8183      0.0345     0.0290             0.0267
+grid  r=.45 p=.40  2 0.0010 2000 4000     0.5179    0.5146     1.0260   30.8183   62.7579      0.0179     0.0146             0.0130
+grid  r=.45 p=.40  3 0.0000 1000 2000     0.3539    0.3507     1.0471   31.0644   64.1909      0.0206     0.0174             0.0157
+grid  r=.45 p=.40  3 0.0000 2000 4000     0.3463    0.3444     1.0292   64.1909  131.0065      0.0130     0.0110             0.0097
+grid  r=.45 p=.40  3 0.0010 1000 2000     0.3702    0.3614     1.0592   31.6231   65.8973      0.0369     0.0281             0.0197
+grid  r=.45 p=.40  3 0.0010 2000 4000     0.3593    0.3531     1.0404   65.8973  135.5386      0.0260     0.0198             0.0135
+note: ln m_+ is backed out of the stored hi assuming hi = (1/k)ln(m_+/eta) + ln kappa - (1/k)ln(1-rho)
+      with rho = kappa/e^act (cells 34-36). If the generator evaluated rho differently, only the mplus columns move.
+
+saved: results/checks/cell86_recoverable_k3_trend.csv (per instance and depth), results/checks/cell86_recoverable_k3_trend_bracket.csv (stored §6.5 slopes), logs/cell86_recoverable_k3_trend.txt
+===== cell86_recoverable_k3_trend end Tue Nov 24 14:03:14 2026 (55.2 min) =====

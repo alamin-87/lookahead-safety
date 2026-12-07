@@ -1,0 +1,34 @@
+==============================================================================
+Cell 79 v2: value-aware gate, k=1, Q at 400 (stored) / per-horizon / frozen 1000 / frozen 2000
+==============================================================================
+7x7 r=0.25 p=0.3: tau=214.5, Ts=(4290, 8579, 17158, 34316); max gated Q-spread stored 3.921e-02, 1000 5.872e-03, 2000 2.473e-04
+  T=  4290  lnS stored=13.9479  horizon=-  frozen1000=14.1056  frozen2000=-   per-horizon Q-spread 1.751e-07
+  T=  8579  lnS stored=14.9262  horizon=-  frozen1000=15.0973  frozen2000=-   per-horizon Q-spread 2.217e-13
+  T= 17158  lnS stored=15.8969  horizon=-  frozen1000=16.0812  frozen2000=-   per-horizon Q-spread 4.441e-15
+  T= 34316  lnS stored=16.8650  horizon=-  frozen1000=17.0621  frozen2000=-   per-horizon Q-spread 4.441e-15
+  -> slopes: csv 1.3966, stored-rerun 1.3966, per-horizon -, frozen1000 1.4152, frozen2000 -  (81.6 s)
+7x7 r=0.45 p=0.4: tau=316.9, Ts=(6338, 12675, 25351, 50702); max gated Q-spread stored 1.168e-01, 1000 4.274e-02, 2000 7.993e-03
+  T=  6338  lnS stored=13.5133  horizon=-  frozen1000=13.7215  frozen2000=13.7234   per-horizon Q-spread 5.548e-06
+  T= 12675  lnS stored=14.5079  horizon=-  frozen1000=14.7361  frozen2000=14.7382   per-horizon Q-spread 1.349e-10
+  T= 25351  lnS stored=15.5008  horizon=-  frozen1000=15.7485  frozen2000=15.7508   per-horizon Q-spread 8.549e-15
+  T= 50702  lnS stored=16.4946  horizon=-  frozen1000=16.7618  frozen2000=16.7643   per-horizon Q-spread 8.549e-15
+  -> slopes: csv 1.4338, stored-rerun 1.4338, per-horizon -, frozen1000 1.4619, frozen2000 1.4621  (153.4 s)
+9x9 r=0.25 p=0.3: tau=670.8, Ts=(13415, 26830, 53661, 107321); max gated Q-spread stored 8.621e-02, 1000 4.633e-02, 2000 1.658e-02
+  T= 13415  lnS stored=12.1656  horizon=-  frozen1000=12.8501  frozen2000=12.9850   per-horizon Q-spread 1.358e-07
+  T= 26830  lnS stored=12.9581  horizon=-  frozen1000=13.7063  frozen2000=13.8535   per-horizon Q-spread 1.465e-13
+  T= 53661  lnS stored=13.7476  horizon=-  frozen1000=14.5593  frozen2000=14.7184   per-horizon Q-spread 1.232e-14
+  T=107321  lnS stored=14.5364  horizon=-  frozen1000=15.4116  frozen2000=15.5828   per-horizon Q-spread 1.232e-14
+  -> slopes: csv 1.1380, stored-rerun 1.1380, per-horizon -, frozen1000 1.2297, frozen2000 1.2470  (241.0 s)
+
+ n    r   p  slope_value_gate_csv  slope_stored_rerun slope_Q_per_horizon  slope_Q_frozen_1000  slope_Q_frozen_2000  per_horizon_Q_spread_max
+ 7 0.25 0.3              1.396600            1.396600                None             1.415184                  NaN              1.751203e-07
+ 7 0.45 0.4              1.433847            1.433847                None             1.461857             1.462109              5.548046e-06
+ 9 0.25 0.3              1.138023            1.138023                None             1.229721             1.246990              1.358307e-07
+mean slope_value_gate_csv: 1.3228
+mean slope_stored_rerun: 1.3228
+mean slope_Q_frozen_1000: 1.3689
+mean slope_Q_frozen_2000: 1.3545
+paper says: per-horizon vs frozen = 1.530/1.529, 1.566/1.564, 1.586/1.444; stored mean 1.323
+
+saved to /content/drive/MyDrive/lookahead-safety-repo/logs/cell79_frozen_q_rerun.txt
+and /content/drive/MyDrive/lookahead-safety-repo/results/checks/value_gate_frozen_q.csv

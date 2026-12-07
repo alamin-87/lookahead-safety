@@ -1,0 +1,45 @@
+instance  0: L=6 per_level=1 nA=2  checks so far 140  fails 0  min ratio 7.404
+instance  1: L=7 per_level=2 nA=2  checks so far 280  fails 0  min ratio 7.398
+instance  2: L=7 per_level=3 nA=2  checks so far 420  fails 0  min ratio 7.398
+instance  3: L=4 per_level=1 nA=3  checks so far 560  fails 0  min ratio 7.390
+instance  4: L=6 per_level=1 nA=3  checks so far 700  fails 0  min ratio 7.390
+instance  5: L=5 per_level=3 nA=2  checks so far 840  fails 0  min ratio 7.389
+instance  6: L=7 per_level=2 nA=3  checks so far 980  fails 0  min ratio 7.389
+instance  7: L=4 per_level=1 nA=2  checks so far 1120  fails 0  min ratio 7.380
+instance  8: L=5 per_level=2 nA=2  checks so far 1260  fails 0  min ratio 6.601
+instance  9: L=4 per_level=3 nA=2  checks so far 1400  fails 0  min ratio 6.601
+instance 10: L=4 per_level=2 nA=2  checks so far 1540  fails 0  min ratio 6.601
+instance 11: L=6 per_level=3 nA=3  checks so far 1680  fails 0  min ratio 6.601
+instance 12: L=5 per_level=2 nA=2  checks so far 1820  fails 0  min ratio 6.601
+instance 13: L=6 per_level=3 nA=2  checks so far 1960  fails 0  min ratio 6.601
+instance 14: L=6 per_level=1 nA=2  checks so far 2100  fails 0  min ratio 6.601
+instance 15: L=5 per_level=2 nA=2  checks so far 2240  fails 0  min ratio 6.601
+instance 16: L=6 per_level=1 nA=2  checks so far 2380  fails 0  min ratio 6.601
+instance 17: L=6 per_level=2 nA=3  checks so far 2520  fails 0  min ratio 6.601
+instance 18: L=4 per_level=2 nA=2  checks so far 2660  fails 0  min ratio 6.601
+instance 19: L=6 per_level=2 nA=3  checks so far 2800  fails 0  min ratio 6.601
+instance 20: L=6 per_level=2 nA=2  checks so far 2940  fails 0  min ratio 6.601
+instance 21: L=5 per_level=1 nA=3  checks so far 3080  fails 0  min ratio 6.601
+instance 22: L=6 per_level=3 nA=2  checks so far 3220  fails 0  min ratio 6.601
+instance 23: L=7 per_level=2 nA=3  checks so far 3360  fails 0  min ratio 6.601
+instance 24: L=4 per_level=1 nA=3  checks so far 3500  fails 0  min ratio 6.601
+instance 25: L=6 per_level=1 nA=2  checks so far 3640  fails 0  min ratio 6.601
+instance 26: L=4 per_level=1 nA=3  checks so far 3780  fails 0  min ratio 6.601
+instance 27: L=4 per_level=2 nA=2  checks so far 3920  fails 0  min ratio 6.601
+instance 28: L=4 per_level=2 nA=3  checks so far 4060  fails 0  min ratio 6.601
+instance 29: L=6 per_level=1 nA=2  checks so far 4200  fails 0  min ratio 6.601
+instance 30: L=4 per_level=1 nA=3  checks so far 4340  fails 0  min ratio 6.601
+instance 31: L=5 per_level=2 nA=2  checks so far 4480  fails 0  min ratio 6.601
+instance 32: L=7 per_level=3 nA=2  checks so far 4620  fails 0  min ratio 6.601
+instance 33: L=5 per_level=3 nA=3  checks so far 4760  fails 0  min ratio 6.601
+instance 34: L=4 per_level=2 nA=3  checks so far 4900  fails 0  min ratio 6.601
+instance 35: L=6 per_level=3 nA=2  checks so far 5040  fails 0  min ratio 6.601
+instance 36: L=6 per_level=1 nA=3  checks so far 5180  fails 0  min ratio 6.601
+instance 37: L=5 per_level=2 nA=2  checks so far 5320  fails 0  min ratio 6.601
+instance 38: L=6 per_level=2 nA=3  checks so far 5460  fails 0  min ratio 6.601
+instance 39: L=5 per_level=1 nA=2  checks so far 5600  fails 0  min ratio 6.601
+
+======================================================================
+PROPOSITION A.3 CHECK: 5600 checks on 40 random monotone MDPs, 0 failures, smallest violation/bound ratio 6.601
+thresholds (1-delta) e^-2 k^-k at delta=0: k=1: 0.1353, k=2: 0.03383, k=3: 0.005012
+elapsed 77s

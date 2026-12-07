@@ -1,0 +1,16 @@
+$ /usr/bin/python3 section6_4_grid_gate.py
+# from code/, timed out at 900s, 900.1s
+
+grid family, the reference grid in this file (OURS, not yours).
+For the paper, call run(your_builder) from your own notebook.
+horizons [1000, 2000], eta=0.001
+
+  calling reference_grid(n=7, r=0.25)
+
+  n=7, r=0.25, k=2: optimal 0.516, normalised 0.516, plain 0.568
+  n=7, r=0.25, k=3: optimal 0.353, normalised 0.353, plain 0.443
+  n=7, r=0.45, k=2: optimal 0.549, normalised 0.551, plain 0.742
+  n=7, r=0.45, k=3: optimal 0.373, normalised 0.380, plain 0.686
+  n=9, r=0.25, k=2: optimal 0.527, normalised 0.527, plain 0.580
+
+--- timed out, output above is partial ---

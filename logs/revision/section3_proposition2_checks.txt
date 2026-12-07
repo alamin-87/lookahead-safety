@@ -1,0 +1,91 @@
+==============================================================================
+A. Section 3 empirical tightness (thmA.py, verbatim)
+==============================================================================
+A1. bound holds in 72/72 configurations
+A2. slack table (thmA.py second block):
+ k      r    T    eta  lnS_actual  bound  slack
+ 2 0.2000  400 0.0010      7.1517 4.5170 2.6347
+ 2 0.2000 1600 0.0010      7.8523 5.2072 2.6451
+ 2 0.5000  400 0.0010      6.5871 4.8606 1.7265
+ 2 0.5000 1600 0.0010      7.2841 5.5532 1.7309
+ 3 0.2000  400 0.0010      5.2856 2.7733 2.5123
+ 3 0.2000 1600 0.0010      5.7610 3.2358 2.5252
+ 3 0.5000  400 0.0010      4.6092 3.0037 1.6055
+ 3 0.5000 1600 0.0010      5.0793 3.4674 1.6119
+ 4 0.2000  400 0.0010      4.3424 1.8966 2.4458
+ 4 0.2000 1600 0.0010      4.7071 2.2461 2.4611
+ 4 0.5000  400 0.0010      3.6111 2.0707 1.5404
+ 4 0.5000 1600 0.0010      3.9694 2.4208 1.5487
+A2. mean slack by T : {400: 2.0775, 1600: 2.0871}
+A2. min/max slack by T: {400: {'min': 1.5404, 'max': 2.6347}, 1600: {'min': 1.5487, 'max': 2.6451}}
+A2. per (k,r) change T=400 -> 1600:
+T         400    1600  change
+k r                          
+2 0.2  2.6347  2.6451  0.0104
+  0.5  1.7265  1.7309  0.0045
+3 0.2  2.5123  2.5252  0.0129
+  0.5  1.6055  1.6119  0.0064
+4 0.2  2.4458  2.4611  0.0153
+  0.5  1.5404  1.5487  0.0083
+paper says: slack 2.635 -> 2.645 as T quadruples, constant to within 0.01
+
+==============================================================================
+B. Proposition 2: explicit S-dagger bound / true crossover, 20 instances
+==============================================================================
+ nA  rep   S_cross    S_bound   ratio  bound_valid
+  3    0  109.9219   156.3465  1.4223         True
+  3    1   12.4570    33.0543  2.6535         True
+  3    2    1.0000     5.5381  5.5381         True
+  3    3    3.2255    19.1363  5.9328         True
+  3    4    1.0000     2.0838  2.0838         True
+  4    0 7675.4353 10014.6695  1.3048         True
+  4    1    8.7528    81.0318  9.2578         True
+  4    2    2.3798    49.5386 20.8163         True
+  4    3    9.6645    21.1954  2.1931         True
+  4    4    5.5487    31.4806  5.6735         True
+  6    0 1927.4860  2438.9478  1.2654         True
+  6    1    9.3246    25.7228  2.7586         True
+  6    2    5.7522    35.1515  6.1109         True
+  6    3   11.8210   127.6614 10.7995         True
+  6    4   62.5305   127.5992  2.0406         True
+ 10    0   27.0855    72.0249  2.6592         True
+ 10    1   68.4944   124.0380  1.8109         True
+ 10    2   35.4563    66.2706  1.8691         True
+ 10    3   15.3124    43.5840  2.8463         True
+ 10    4   60.9618  2192.3053 35.9620         True
+B. bound >= true crossover on 20/20 instances
+B. ratio bound/crossover: min 1.265, max 35.962
+B. per nA: {3: {'min': 1.422, 'max': 5.933}, 4: {'min': 1.305, 'max': 20.816}, 6: {'min': 1.265, 'max': 10.8}, 10: {'min': 1.811, 'max': 35.962}}
+paper says: factors from 1.07 to 27.6 (seed and distribution of the original run unknown;
+            this run: Q ~ U(0,1) sorted, pi ~ Dirichlet(1), seed 20261118)
+
+==============================================================================
+C. Where do 1.530/1.529, 1.566/1.564, 1.586/1.444 come from? (search only)
+==============================================================================
+files containing >= 2 of the target numbers: 2
+  4  logs/cell75_open_items.txt  ['1.323', '1.530', '1.566', '1.586']
+  2  results/propA3_check.csv  ['1.529', '1.530']
+value_gate.csv columns: ['n', 'r', 'p', 'k', 'v', 'states', 'qgate', 'opt', '_seconds']
+ n    r   p  k  v  states    qgate      opt  _seconds
+ 7 0.25 0.3  1  1      49 1.396600 1.002941   258.489
+ 7 0.25 0.3  2  1      49 1.023740 0.503884   125.510
+ 7 0.25 0.3  3  1      49 0.755876 0.348471    62.245
+ 7 0.45 0.4  1  1      49 1.433847 1.002148   326.692
+ 7 0.45 0.4  2  1      49 1.157143 0.503807   156.716
+ 7 0.45 0.4  3  1      49 0.920027 0.350456    63.945
+ 9 0.25 0.3  1  1      81 1.138023 1.002101   836.546
+ 9 0.25 0.3  2  1      81 0.735236 0.502925   510.349
+ 9 0.25 0.3  3  1      81 0.636171 0.341460   295.421
+scripts/cell098.py: 148 lines; lines mentioning value / T / freeze / horizon:
+    84: def q_values(P,U,pi,k,T=400):
+    97:     Q = q_values(P,U,pi,k)
+   120: sd = pathlib.Path(BASE)/'results'/'e1_value_gate'; n_rm = 0
+   128: rq = Runner('e1_value_gate')
+   148: V.to_csv(f'{BASE}/results/deployed_gate/value_gate.csv', index=False)
+  freeze-Q candidate: scripts/cell147.py
+  freeze-Q candidate: scripts/cell148.py
+  freeze-Q candidate: scripts/cell150.py
+  freeze-Q candidate: scripts/cell151.py
+  freeze-Q candidate: scripts/cell155.py
+  freeze-Q candidate: scripts/cell172.py
+  freeze-Q candidate: scripts/cell173.py

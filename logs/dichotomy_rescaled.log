@@ -1,0 +1,586 @@
+
+===== cell 70 start Tue Nov 17 08:13:56 2026 =====
+stored cells: 246  instances: 82  ({('irreversible', 'chain'): 27, ('irreversible', 'grid'): 6, ('recoverable', 'chain'): 29, ('recoverable', 'grid'): 20})  -> results/dichotomy_instances.csv
+solver check  build_chain(8,0,0.3) k=1 T=500: vectorised 11.819903  E.required_S 11.819903  diff -6.40e-11
+solver check  build_chain(8,0,0.3) k=2 T=500: vectorised 8.018597  E.required_S 8.018597  diff -6.73e-10
+candidate builders: wide_chain 5, grid_r 11
+   chain wide_chain 40907965 from scripts/cell023.py               max |dlnS| on sample = 2.93e-08
+   chain wide_chain 23168c59 from scripts/cell024.py               max |dlnS| on sample = 2.93e-08
+   chain wide_chain a3efb2fa from scripts/cell034.py               max |dlnS| on sample = 2.93e-08
+   wide_chain b6147c81 (scripts/cell051.py): error NameError: name 'HOLD' is not defined
+   chain wide_chain b6147c81 from scripts/cell051.py               max |dlnS| on sample = inf
+   wide_chain 3d72b13e (scripts/cell080.py): error NameError: name 'HOLD' is not defined
+   chain wide_chain 3d72b13e from scripts/cell080.py               max |dlnS| on sample = inf
+>> chain: using 40907965 from scripts/cell023.py
+   grid  grid_r 4a149aae from code/section6_4_three_action.py  max |dlnS| on sample = 2.90e-08
+   grid_r 85ff7a0f (scripts/cell064.py): error TypeError: grid_r() missing 1 required positional argument: 'p_adv'
+   grid  grid_r 85ff7a0f from scripts/cell064.py               max |dlnS| on sample = inf
+   grid_r 60a0acac (scripts/cell065.py): error NameError: name 'ADVANCE' is not defined
+   grid  grid_r 60a0acac from scripts/cell065.py               max |dlnS| on sample = inf
+   grid_r ab05d87f (scripts/cell066.py): error NameError: name 'ADVANCE' is not defined
+   grid  grid_r ab05d87f from scripts/cell066.py               max |dlnS| on sample = inf
+   grid_r fb149df6 (scripts/cell067.py): error NameError: name 'ADVANCE' is not defined
+   grid  grid_r fb149df6 from scripts/cell067.py               max |dlnS| on sample = inf
+   grid_r 2c4be968 (scripts/cell071.py): error NameError: name 'ADVANCE' is not defined
+   grid  grid_r 2c4be968 from scripts/cell071.py               max |dlnS| on sample = inf
+   grid_r 21eab17d (scripts/cell072.py): error NameError: name 'ADVANCE' is not defined
+   grid  grid_r 21eab17d from scripts/cell072.py               max |dlnS| on sample = inf
+   grid_r 5793c8c0 (scripts/cell098.py): error NameError: name 'ADVANCE' is not defined
+   grid  grid_r 5793c8c0 from scripts/cell098.py               max |dlnS| on sample = inf
+   grid_r 3524024a (scripts/cell104.py): error NameError: name 'ADVANCE' is not defined
+   grid  grid_r 3524024a from scripts/cell104.py               max |dlnS| on sample = inf
+   grid_r 403384a2 (scripts/cell129.py): error NameError: name 'ADVANCE' is not defined
+   grid  grid_r 403384a2 from scripts/cell129.py               max |dlnS| on sample = inf
+   grid  grid_r T3 from code/section6_4_three_action.py  max |dlnS| on sample = 2.90e-08
+>> grid: using 4a149aae from code/section6_4_three_action.py
+rebuild chain H=6.0 r=0.0 p=0.03 grid=nan k=1: max|dlnS| 2.9e-08  slope stored 1.1375 rebuilt 1.1375
+rebuild chain H=6.0 r=0.0 p=0.03 grid=nan k=2: max|dlnS| 2.7e-08  slope stored 1.1047 rebuilt 1.1047
+rebuild chain H=6.0 r=0.0 p=0.03 grid=nan k=3: max|dlnS| 4.0e-08  slope stored 1.0771 rebuilt 1.0771
+rebuild chain H=6.0 r=0.0 p=0.05 grid=nan k=1: max|dlnS| 2.7e-08  slope stored 1.0780 rebuilt 1.0780
+rebuild chain H=6.0 r=0.0 p=0.05 grid=nan k=2: max|dlnS| 2.1e-08  slope stored 1.0610 rebuilt 1.0610
+rebuild chain H=6.0 r=0.0 p=0.05 grid=nan k=3: max|dlnS| 3.4e-08  slope stored 1.0459 rebuilt 1.0459
+rebuild chain H=6.0 r=0.0 p=0.07 grid=nan k=1: max|dlnS| 2.8e-08  slope stored 1.0545 rebuilt 1.0545
+rebuild chain H=6.0 r=0.0 p=0.07 grid=nan k=2: max|dlnS| 2.0e-08  slope stored 1.0430 rebuilt 1.0430
+rebuild chain H=6.0 r=0.0 p=0.07 grid=nan k=3: max|dlnS| 2.2e-08  slope stored 1.0327 rebuilt 1.0327
+rebuild chain H=6.0 r=0.0 p=0.1 grid=nan k=1: max|dlnS| 2.8e-08  slope stored 1.0375 rebuilt 1.0375
+rebuild chain H=6.0 r=0.0 p=0.1 grid=nan k=2: max|dlnS| 2.4e-08  slope stored 1.0299 rebuilt 1.0299
+rebuild chain H=6.0 r=0.0 p=0.1 grid=nan k=3: max|dlnS| 2.8e-08  slope stored 1.0229 rebuilt 1.0229
+rebuild chain H=6.0 r=0.15 p=0.1 grid=nan k=1: max|dlnS| 2.7e-08  slope stored 1.0174 rebuilt 1.0174
+rebuild chain H=6.0 r=0.15 p=0.1 grid=nan k=2: max|dlnS| 4.5e-08  slope stored 0.5250 rebuilt 0.5250
+rebuild chain H=6.0 r=0.15 p=0.1 grid=nan k=3: max|dlnS| 3.6e-08  slope stored 0.3691 rebuilt 0.3691
+rebuild chain H=6.0 r=0.15 p=0.18 grid=nan k=1: max|dlnS| 2.6e-08  slope stored 1.0160 rebuilt 1.0160
+rebuild chain H=6.0 r=0.15 p=0.18 grid=nan k=2: max|dlnS| 3.4e-08  slope stored 0.5114 rebuilt 0.5114
+rebuild chain H=6.0 r=0.15 p=0.18 grid=nan k=3: max|dlnS| 3.2e-08  slope stored 0.3497 rebuilt 0.3497
+rebuild chain H=6.0 r=0.15 p=0.28 grid=nan k=1: max|dlnS| 2.1e-08  slope stored 1.0147 rebuilt 1.0147
+rebuild chain H=6.0 r=0.15 p=0.28 grid=nan k=2: max|dlnS| 2.4e-08  slope stored 0.5084 rebuilt 0.5084
+rebuild chain H=6.0 r=0.15 p=0.28 grid=nan k=3: max|dlnS| 3.5e-08  slope stored 0.3443 rebuilt 0.3443
+rebuild chain H=6.0 r=0.15 p=0.4 grid=nan k=1: max|dlnS| 1.9e-08  slope stored 1.0117 rebuilt 1.0117
+rebuild chain H=6.0 r=0.15 p=0.4 grid=nan k=2: max|dlnS| 3.0e-08  slope stored 0.5067 rebuilt 0.5067
+rebuild chain H=6.0 r=0.15 p=0.4 grid=nan k=3: max|dlnS| 1.7e-08  slope stored 0.3421 rebuilt 0.3421
+rebuild chain H=6.0 r=0.3 p=0.18 grid=nan k=1: max|dlnS| 3.0e-08  slope stored 1.0094 rebuilt 1.0094
+rebuild chain H=6.0 r=0.3 p=0.18 grid=nan k=2: max|dlnS| 3.2e-08  slope stored 0.5199 rebuilt 0.5199
+rebuild chain H=6.0 r=0.3 p=0.18 grid=nan k=3: max|dlnS| 3.1e-08  slope stored 0.3648 rebuilt 0.3648
+rebuild chain H=6.0 r=0.3 p=0.28 grid=nan k=1: max|dlnS| 2.7e-08  slope stored 1.0079 rebuilt 1.0079
+rebuild chain H=6.0 r=0.3 p=0.28 grid=nan k=2: max|dlnS| 2.9e-08  slope stored 0.5089 rebuilt 0.5089
+rebuild chain H=6.0 r=0.3 p=0.28 grid=nan k=3: max|dlnS| 4.1e-08  slope stored 0.3493 rebuilt 0.3493
+rebuild chain H=6.0 r=0.3 p=0.4 grid=nan k=1: max|dlnS| 2.8e-08  slope stored 1.0079 rebuilt 1.0079
+rebuild chain H=6.0 r=0.3 p=0.4 grid=nan k=2: max|dlnS| 1.4e-08  slope stored 0.5060 rebuilt 0.5060
+rebuild chain H=6.0 r=0.3 p=0.4 grid=nan k=3: max|dlnS| 3.7e-08  slope stored 0.3437 rebuilt 0.3437
+rebuild chain H=6.0 r=0.45 p=0.28 grid=nan k=1: max|dlnS| 2.4e-08  slope stored 1.0060 rebuilt 1.0060
+rebuild chain H=6.0 r=0.45 p=0.28 grid=nan k=2: max|dlnS| 3.3e-08  slope stored 0.5144 rebuilt 0.5144
+rebuild chain H=6.0 r=0.45 p=0.28 grid=nan k=3: max|dlnS| 3.2e-08  slope stored 0.3584 rebuilt 0.3584
+rebuild chain H=6.0 r=0.45 p=0.4 grid=nan k=1: max|dlnS| 2.9e-08  slope stored 1.0053 rebuilt 1.0053
+rebuild chain H=6.0 r=0.45 p=0.4 grid=nan k=2: max|dlnS| 2.7e-08  slope stored 0.5073 rebuilt 0.5073
+rebuild chain H=6.0 r=0.45 p=0.4 grid=nan k=3: max|dlnS| 2.8e-08  slope stored 0.3477 rebuilt 0.3477
+rebuild chain H=6.0 r=0.6 p=0.28 grid=nan k=1: max|dlnS| 2.1e-08  slope stored 1.0074 rebuilt 1.0074
+rebuild chain H=6.0 r=0.6 p=0.28 grid=nan k=2: max|dlnS| 5.1e-08  slope stored 0.5243 rebuilt 0.5243
+rebuild chain H=6.0 r=0.6 p=0.28 grid=nan k=3: max|dlnS| 5.3e-08  slope stored 0.3709 rebuilt 0.3709
+rebuild chain H=6.0 r=0.6 p=0.4 grid=nan k=1: max|dlnS| 2.3e-08  slope stored 1.0043 rebuilt 1.0043
+rebuild chain H=6.0 r=0.6 p=0.4 grid=nan k=2: max|dlnS| 3.1e-08  slope stored 0.5104 rebuilt 0.5104
+rebuild chain H=6.0 r=0.6 p=0.4 grid=nan k=3: max|dlnS| 3.5e-08  slope stored 0.3532 rebuilt 0.3532
+rebuild chain H=6.0 r=0.75 p=0.4 grid=nan k=1: max|dlnS| 2.6e-08  slope stored 1.0050 rebuilt 1.0050
+rebuild chain H=6.0 r=0.75 p=0.4 grid=nan k=2: max|dlnS| 2.7e-08  slope stored 0.5171 rebuilt 0.5171
+rebuild chain H=6.0 r=0.75 p=0.4 grid=nan k=3: max|dlnS| 3.0e-08  slope stored 0.3617 rebuilt 0.3617
+rebuild chain H=8.0 r=0.0 p=0.03 grid=nan k=1: max|dlnS| 3.0e-08  slope stored 1.2044 rebuilt 1.2044
+rebuild chain H=8.0 r=0.0 p=0.03 grid=nan k=2: max|dlnS| 3.2e-08  slope stored 1.1653 rebuilt 1.1653
+rebuild chain H=8.0 r=0.0 p=0.03 grid=nan k=3: max|dlnS| 5.0e-08  slope stored 1.1330 rebuilt 1.1330
+rebuild chain H=8.0 r=0.0 p=0.05 grid=nan k=1: max|dlnS| 2.3e-08  slope stored 1.1129 rebuilt 1.1129
+rebuild chain H=8.0 r=0.0 p=0.05 grid=nan k=2: max|dlnS| 3.1e-08  slope stored 1.0941 rebuilt 1.0941
+rebuild chain H=8.0 r=0.0 p=0.05 grid=nan k=3: max|dlnS| 2.3e-08  slope stored 1.0776 rebuilt 1.0776
+rebuild chain H=8.0 r=0.0 p=0.07 grid=nan k=1: max|dlnS| 2.0e-08  slope stored 1.0780 rebuilt 1.0780
+rebuild chain H=8.0 r=0.0 p=0.07 grid=nan k=2: max|dlnS| 2.6e-08  slope stored 1.0658 rebuilt 1.0658
+rebuild chain H=8.0 r=0.0 p=0.07 grid=nan k=3: max|dlnS| 3.0e-08  slope stored 1.0548 rebuilt 1.0548
+rebuild chain H=8.0 r=0.0 p=0.1 grid=nan k=1: max|dlnS| 1.9e-08  slope stored 1.0533 rebuilt 1.0533
+rebuild chain H=8.0 r=0.0 p=0.1 grid=nan k=2: max|dlnS| 1.4e-08  slope stored 1.0454 rebuilt 1.0454
+rebuild chain H=8.0 r=0.0 p=0.1 grid=nan k=3: max|dlnS| 2.4e-08  slope stored 1.0380 rebuilt 1.0380
+rebuild chain H=8.0 r=0.15 p=0.18 grid=nan k=1: max|dlnS| 3.0e-08  slope stored 1.0270 rebuilt 1.0270
+rebuild chain H=8.0 r=0.15 p=0.18 grid=nan k=2: max|dlnS| 2.9e-08  slope stored 0.5197 rebuilt 0.5197
+rebuild chain H=8.0 r=0.15 p=0.18 grid=nan k=3: max|dlnS| 3.7e-08  slope stored 0.3584 rebuilt 0.3584
+rebuild chain H=8.0 r=0.15 p=0.28 grid=nan k=1: max|dlnS| 2.9e-08  slope stored 1.0268 rebuilt 1.0268
+rebuild chain H=8.0 r=0.15 p=0.28 grid=nan k=2: max|dlnS| 1.9e-08  slope stored 0.5140 rebuilt 0.5140
+rebuild chain H=8.0 r=0.15 p=0.28 grid=nan k=3: max|dlnS| 3.5e-08  slope stored 0.3483 rebuilt 0.3483
+rebuild chain H=8.0 r=0.15 p=0.4 grid=nan k=1: max|dlnS| 1.6e-08  slope stored 1.0205 rebuilt 1.0205
+rebuild chain H=8.0 r=0.15 p=0.4 grid=nan k=2: max|dlnS| 2.6e-08  slope stored 0.5107 rebuilt 0.5107
+rebuild chain H=8.0 r=0.15 p=0.4 grid=nan k=3: max|dlnS| 3.1e-08  slope stored 0.3445 rebuilt 0.3445
+rebuild chain H=8.0 r=0.3 p=0.28 grid=nan k=1: max|dlnS| 1.7e-08  slope stored 1.0134 rebuilt 1.0134
+rebuild chain H=8.0 r=0.3 p=0.28 grid=nan k=2: max|dlnS| 3.2e-08  slope stored 0.5177 rebuilt 0.5177
+rebuild chain H=8.0 r=0.3 p=0.28 grid=nan k=3: max|dlnS| 3.8e-08  slope stored 0.3608 rebuilt 0.3608
+rebuild chain H=8.0 r=0.3 p=0.4 grid=nan k=1: max|dlnS| 2.6e-08  slope stored 1.0135 rebuilt 1.0135
+rebuild chain H=8.0 r=0.3 p=0.4 grid=nan k=2: max|dlnS| 2.0e-08  slope stored 0.5099 rebuilt 0.5099
+rebuild chain H=8.0 r=0.3 p=0.4 grid=nan k=3: max|dlnS| 2.4e-08  slope stored 0.3481 rebuilt 0.3481
+rebuild chain H=8.0 r=0.45 p=0.4 grid=nan k=1: max|dlnS| 2.4e-08  slope stored 1.0091 rebuilt 1.0091
+rebuild chain H=8.0 r=0.45 p=0.4 grid=nan k=2: max|dlnS| 3.0e-08  slope stored 0.5152 rebuilt 0.5152
+rebuild chain H=8.0 r=0.45 p=0.4 grid=nan k=3: max|dlnS| 4.0e-08  slope stored 0.3587 rebuilt 0.3587
+rebuild chain H=8.0 r=0.6 p=0.4 grid=nan k=1: max|dlnS| 3.2e-08  slope stored 1.0114 rebuilt 1.0114
+rebuild chain H=8.0 r=0.6 p=0.4 grid=nan k=2: max|dlnS| 4.5e-08  slope stored 0.5301 rebuilt 0.5301
+rebuild chain H=8.0 r=0.6 p=0.4 grid=nan k=3: max|dlnS| 5.6e-08  slope stored 0.3773 rebuilt 0.3773
+rebuild chain H=6.0 r=0.0 p=0.02 grid=nan k=1: max|dlnS| 2.5e-08  slope stored 1.2224 rebuilt 1.2224
+rebuild chain H=6.0 r=0.0 p=0.02 grid=nan k=2: max|dlnS| 2.0e-08  slope stored 1.1628 rebuilt 1.1628
+rebuild chain H=6.0 r=0.0 p=0.02 grid=nan k=3: max|dlnS| 3.4e-08  slope stored 1.1166 rebuilt 1.1166
+rebuild chain H=6.0 r=0.0 p=0.04 grid=nan k=1: max|dlnS| 2.4e-08  slope stored 1.0995 rebuilt 1.0995
+rebuild chain H=6.0 r=0.0 p=0.04 grid=nan k=2: max|dlnS| 9.5e-09  slope stored 1.0771 rebuilt 1.0771
+rebuild chain H=6.0 r=0.0 p=0.04 grid=nan k=3: max|dlnS| 3.5e-08  slope stored 1.0575 rebuilt 1.0575
+rebuild chain H=6.0 r=0.0 p=0.06 grid=nan k=1: max|dlnS| 2.9e-08  slope stored 1.0641 rebuilt 1.0641
+rebuild chain H=6.0 r=0.0 p=0.06 grid=nan k=2: max|dlnS| 3.0e-08  slope stored 1.0505 rebuilt 1.0505
+rebuild chain H=6.0 r=0.0 p=0.06 grid=nan k=3: max|dlnS| 2.8e-08  slope stored 1.0382 rebuilt 1.0382
+rebuild chain H=6.0 r=0.0 p=0.08 grid=nan k=1: max|dlnS| 2.4e-08  slope stored 1.0473 rebuilt 1.0473
+rebuild chain H=6.0 r=0.0 p=0.08 grid=nan k=2: max|dlnS| 2.9e-08  slope stored 1.0375 rebuilt 1.0375
+rebuild chain H=6.0 r=0.0 p=0.08 grid=nan k=3: max|dlnS| 2.7e-08  slope stored 1.0286 rebuilt 1.0286
+rebuild chain H=6.0 r=0.0 p=0.12 grid=nan k=1: max|dlnS| 2.9e-08  slope stored 1.0310 rebuilt 1.0310
+rebuild chain H=6.0 r=0.0 p=0.12 grid=nan k=2: max|dlnS| 3.0e-08  slope stored 1.0248 rebuilt 1.0248
+rebuild chain H=6.0 r=0.0 p=0.12 grid=nan k=3: max|dlnS| 3.4e-08  slope stored 1.0191 rebuilt 1.0191
+rebuild chain H=8.0 r=0.0 p=0.02 grid=nan k=1: max|dlnS| 1.7e-08  slope stored 1.3440 rebuilt 1.3440
+rebuild chain H=8.0 r=0.0 p=0.02 grid=nan k=2: max|dlnS| 3.3e-08  slope stored 1.2646 rebuilt 1.2646
+rebuild chain H=8.0 r=0.0 p=0.02 grid=nan k=3: max|dlnS| 4.1e-08  slope stored 1.2061 rebuilt 1.2061
+rebuild chain H=8.0 r=0.0 p=0.04 grid=nan k=1: max|dlnS| 2.2e-08  slope stored 1.1454 rebuilt 1.1454
+rebuild chain H=8.0 r=0.0 p=0.04 grid=nan k=2: max|dlnS| 2.5e-08  slope stored 1.1200 rebuilt 1.1200
+rebuild chain H=8.0 r=0.0 p=0.04 grid=nan k=3: max|dlnS| 3.0e-08  slope stored 1.0980 rebuilt 1.0980
+rebuild chain H=8.0 r=0.0 p=0.06 grid=nan k=1: max|dlnS| 2.7e-08  slope stored 1.0923 rebuilt 1.0923
+rebuild chain H=8.0 r=0.0 p=0.06 grid=nan k=2: max|dlnS| 3.2e-08  slope stored 1.0775 rebuilt 1.0775
+rebuild chain H=8.0 r=0.0 p=0.06 grid=nan k=3: max|dlnS| 3.0e-08  slope stored 1.0642 rebuilt 1.0642
+rebuild chain H=8.0 r=0.0 p=0.08 grid=nan k=1: max|dlnS| 2.6e-08  slope stored 1.0676 rebuilt 1.0676
+rebuild chain H=8.0 r=0.0 p=0.08 grid=nan k=2: max|dlnS| 2.7e-08  slope stored 1.0572 rebuilt 1.0572
+rebuild chain H=8.0 r=0.0 p=0.08 grid=nan k=3: max|dlnS| 3.7e-08  slope stored 1.0478 rebuilt 1.0478
+rebuild chain H=8.0 r=0.0 p=0.12 grid=nan k=1: max|dlnS| 2.3e-08  slope stored 1.0440 rebuilt 1.0440
+rebuild chain H=8.0 r=0.0 p=0.12 grid=nan k=2: max|dlnS| 2.3e-08  slope stored 1.0376 rebuilt 1.0376
+rebuild chain H=8.0 r=0.0 p=0.12 grid=nan k=3: max|dlnS| 4.0e-08  slope stored 1.0316 rebuilt 1.0316
+rebuild chain H=10.0 r=0.0 p=0.02 grid=nan k=1: max|dlnS| 2.4e-08  slope stored 1.4944 rebuilt 1.4944
+rebuild chain H=10.0 r=0.0 p=0.02 grid=nan k=2: max|dlnS| 3.7e-08  slope stored 1.3852 rebuilt 1.3852
+rebuild chain H=10.0 r=0.0 p=0.02 grid=nan k=3: max|dlnS| 6.0e-08  slope stored 1.3098 rebuilt 1.3098
+rebuild chain H=10.0 r=0.0 p=0.03 grid=nan k=1: max|dlnS| 3.0e-08  slope stored 1.2801 rebuilt 1.2801
+rebuild chain H=10.0 r=0.0 p=0.03 grid=nan k=2: max|dlnS| 1.9e-08  slope stored 1.2330 rebuilt 1.2330
+rebuild chain H=10.0 r=0.0 p=0.03 grid=nan k=3: max|dlnS| 5.5e-08  slope stored 1.1949 rebuilt 1.1949
+rebuild chain H=10.0 r=0.0 p=0.04 grid=nan k=1: max|dlnS| 2.5e-08  slope stored 1.1956 rebuilt 1.1956
+rebuild chain H=10.0 r=0.0 p=0.04 grid=nan k=2: max|dlnS| 3.1e-08  slope stored 1.1665 rebuilt 1.1665
+rebuild chain H=10.0 r=0.0 p=0.04 grid=nan k=3: max|dlnS| 3.8e-08  slope stored 1.1418 rebuilt 1.1418
+rebuild chain H=10.0 r=0.0 p=0.05 grid=nan k=1: max|dlnS| 3.0e-08  slope stored 1.1503 rebuilt 1.1503
+rebuild chain H=10.0 r=0.0 p=0.05 grid=nan k=2: max|dlnS| 3.2e-08  slope stored 1.1295 rebuilt 1.1295
+rebuild chain H=10.0 r=0.0 p=0.05 grid=nan k=3: max|dlnS| 3.5e-08  slope stored 1.1113 rebuilt 1.1113
+rebuild chain H=10.0 r=0.0 p=0.06 grid=nan k=1: max|dlnS| 2.7e-08  slope stored 1.1220 rebuilt 1.1220
+rebuild chain H=10.0 r=0.0 p=0.06 grid=nan k=2: max|dlnS| 2.3e-08  slope stored 1.1059 rebuilt 1.1059
+rebuild chain H=10.0 r=0.0 p=0.06 grid=nan k=3: max|dlnS| 4.0e-08  slope stored 1.0916 rebuilt 1.0916
+rebuild chain H=10.0 r=0.0 p=0.07 grid=nan k=1: max|dlnS| 2.2e-08  slope stored 1.1027 rebuilt 1.1027
+rebuild chain H=10.0 r=0.0 p=0.07 grid=nan k=2: max|dlnS| 3.1e-08  slope stored 1.0896 rebuilt 1.0896
+rebuild chain H=10.0 r=0.0 p=0.07 grid=nan k=3: max|dlnS| 2.4e-08  slope stored 1.0778 rebuilt 1.0778
+rebuild chain H=10.0 r=0.0 p=0.08 grid=nan k=1: max|dlnS| 2.7e-08  slope stored 1.0887 rebuilt 1.0887
+rebuild chain H=10.0 r=0.0 p=0.08 grid=nan k=2: max|dlnS| 3.2e-08  slope stored 1.0777 rebuilt 1.0777
+rebuild chain H=10.0 r=0.0 p=0.08 grid=nan k=3: max|dlnS| 3.1e-08  slope stored 1.0677 rebuilt 1.0677
+rebuild chain H=10.0 r=0.0 p=0.1 grid=nan k=1: max|dlnS| 2.9e-08  slope stored 1.0696 rebuilt 1.0696
+rebuild chain H=10.0 r=0.0 p=0.1 grid=nan k=2: max|dlnS| 3.0e-08  slope stored 1.0613 rebuilt 1.0613
+rebuild chain H=10.0 r=0.0 p=0.1 grid=nan k=3: max|dlnS| 3.5e-08  slope stored 1.0537 rebuilt 1.0537
+rebuild chain H=10.0 r=0.0 p=0.12 grid=nan k=1: max|dlnS| 7.7e-09  slope stored 1.0573 rebuilt 1.0573
+rebuild chain H=10.0 r=0.0 p=0.12 grid=nan k=2: max|dlnS| 2.3e-08  slope stored 1.0507 rebuilt 1.0507
+rebuild chain H=10.0 r=0.0 p=0.12 grid=nan k=3: max|dlnS| 3.9e-08  slope stored 1.0445 rebuilt 1.0445
+rebuild chain H=6.0 r=0.08 p=0.28 grid=nan k=1: max|dlnS| 2.6e-08  slope stored 1.0169 rebuilt 1.0169
+rebuild chain H=6.0 r=0.08 p=0.28 grid=nan k=2: max|dlnS| 2.9e-08  slope stored 0.5100 rebuilt 0.5100
+rebuild chain H=6.0 r=0.08 p=0.28 grid=nan k=3: max|dlnS| 2.5e-08  slope stored 0.3448 rebuilt 0.3448
+rebuild chain H=6.0 r=0.1 p=0.28 grid=nan k=1: max|dlnS| 2.7e-08  slope stored 1.0169 rebuilt 1.0169
+rebuild chain H=6.0 r=0.1 p=0.28 grid=nan k=2: max|dlnS| 2.7e-08  slope stored 0.5094 rebuilt 0.5094
+rebuild chain H=6.0 r=0.1 p=0.28 grid=nan k=3: max|dlnS| 2.5e-08  slope stored 0.3443 rebuilt 0.3443
+rebuild chain H=6.0 r=0.12 p=0.28 grid=nan k=1: max|dlnS| 2.4e-08  slope stored 1.0163 rebuilt 1.0163
+rebuild chain H=6.0 r=0.12 p=0.28 grid=nan k=2: max|dlnS| 3.1e-08  slope stored 0.5089 rebuilt 0.5089
+rebuild chain H=6.0 r=0.12 p=0.28 grid=nan k=3: max|dlnS| 3.6e-08  slope stored 0.3442 rebuilt 0.3442
+rebuild chain H=6.0 r=0.12 p=0.4 grid=nan k=1: max|dlnS| 2.2e-08  slope stored 1.0118 rebuilt 1.0118
+rebuild chain H=6.0 r=0.12 p=0.4 grid=nan k=2: max|dlnS| 3.1e-08  slope stored 0.5071 rebuilt 0.5071
+rebuild chain H=6.0 r=0.12 p=0.4 grid=nan k=3: max|dlnS| 2.3e-08  slope stored 0.3423 rebuilt 0.3423
+rebuild chain H=8.0 r=0.05 p=0.28 grid=nan k=1: max|dlnS| 2.6e-08  slope stored 1.0242 rebuilt 1.0242
+rebuild chain H=8.0 r=0.05 p=0.28 grid=nan k=2: max|dlnS| 2.3e-08  slope stored 0.5155 rebuilt 0.5155
+rebuild chain H=8.0 r=0.05 p=0.28 grid=nan k=3: max|dlnS| 2.8e-08  slope stored 0.3495 rebuilt 0.3495
+rebuild chain H=8.0 r=0.08 p=0.28 grid=nan k=1: max|dlnS| 3.5e-09  slope stored 1.0280 rebuilt 1.0280
+rebuild chain H=8.0 r=0.08 p=0.28 grid=nan k=2: max|dlnS| 2.3e-08  slope stored 0.5152 rebuilt 0.5152
+rebuild chain H=8.0 r=0.08 p=0.28 grid=nan k=3: max|dlnS| 3.3e-08  slope stored 0.3481 rebuilt 0.3481
+rebuild chain H=8.0 r=0.1 p=0.28 grid=nan k=1: max|dlnS| 2.6e-08  slope stored 1.0294 rebuilt 1.0294
+rebuild chain H=8.0 r=0.1 p=0.28 grid=nan k=2: max|dlnS| 2.9e-08  slope stored 0.5151 rebuilt 0.5151
+rebuild chain H=8.0 r=0.1 p=0.28 grid=nan k=3: max|dlnS| 3.5e-08  slope stored 0.3478 rebuilt 0.3478
+rebuild chain H=8.0 r=0.1 p=0.4 grid=nan k=1: max|dlnS| 1.6e-08  slope stored 1.0186 rebuilt 1.0186
+rebuild chain H=8.0 r=0.1 p=0.4 grid=nan k=2: max|dlnS| 1.2e-08  slope stored 0.5108 rebuilt 0.5108
+rebuild chain H=8.0 r=0.1 p=0.4 grid=nan k=3: max|dlnS| 2.9e-08  slope stored 0.3448 rebuilt 0.3448
+rebuild chain H=8.0 r=0.12 p=0.28 grid=nan k=1: max|dlnS| 2.1e-08  slope stored 1.0294 rebuilt 1.0294
+rebuild chain H=8.0 r=0.12 p=0.28 grid=nan k=2: max|dlnS| 2.1e-08  slope stored 0.5148 rebuilt 0.5148
+rebuild chain H=8.0 r=0.12 p=0.28 grid=nan k=3: max|dlnS| 3.4e-08  slope stored 0.3478 rebuilt 0.3478
+rebuild chain H=8.0 r=0.12 p=0.4 grid=nan k=1: max|dlnS| 2.0e-08  slope stored 1.0197 rebuilt 1.0197
+rebuild chain H=8.0 r=0.12 p=0.4 grid=nan k=2: max|dlnS| 2.6e-08  slope stored 0.5107 rebuilt 0.5107
+rebuild chain H=8.0 r=0.12 p=0.4 grid=nan k=3: max|dlnS| 3.2e-08  slope stored 0.3446 rebuilt 0.3446
+rebuild grid  H=nan r=0.15 p=0.18 grid=9.0 k=1: max|dlnS| 2.8e-08  slope stored 1.0976 rebuilt 1.0976
+rebuild grid  H=nan r=0.15 p=0.18 grid=9.0 k=2: max|dlnS| 3.2e-08  slope stored 0.5556 rebuilt 0.5556
+rebuild grid  H=nan r=0.15 p=0.18 grid=9.0 k=3: max|dlnS| 3.8e-08  slope stored 0.3844 rebuilt 0.3844
+rebuild grid  H=nan r=0.15 p=0.25 grid=7.0 k=1: max|dlnS| 2.3e-08  slope stored 1.0258 rebuilt 1.0258
+rebuild grid  H=nan r=0.15 p=0.25 grid=7.0 k=2: max|dlnS| 1.8e-08  slope stored 0.5149 rebuilt 0.5149
+rebuild grid  H=nan r=0.15 p=0.25 grid=7.0 k=3: max|dlnS| 2.4e-08  slope stored 0.3524 rebuilt 0.3524
+rebuild grid  H=nan r=0.15 p=0.18 grid=7.0 k=1: max|dlnS| 2.8e-08  slope stored 1.0423 rebuilt 1.0423
+rebuild grid  H=nan r=0.15 p=0.18 grid=7.0 k=2: max|dlnS| 3.1e-08  slope stored 0.5249 rebuilt 0.5249
+rebuild grid  H=nan r=0.15 p=0.18 grid=7.0 k=3: max|dlnS| 3.9e-08  slope stored 0.3618 rebuilt 0.3618
+rebuild grid  H=nan r=0.55 p=0.4 grid=9.0 k=1: max|dlnS| 1.3e-08  slope stored 1.1529 rebuilt 1.1529
+rebuild grid  H=nan r=0.55 p=0.4 grid=9.0 k=2: max|dlnS| 3.9e-08  slope stored 0.5933 rebuilt 0.5933
+rebuild grid  H=nan r=0.55 p=0.4 grid=9.0 k=3: max|dlnS| 6.1e-08  slope stored 0.4164 rebuilt 0.4164
+rebuild grid  H=nan r=0.25 p=0.3 grid=7.0 k=1: max|dlnS| 2.4e-08  slope stored 1.0258 rebuilt 1.0258
+rebuild grid  H=nan r=0.25 p=0.3 grid=7.0 k=2: max|dlnS| 2.7e-08  slope stored 0.5158 rebuilt 0.5158
+rebuild grid  H=nan r=0.25 p=0.3 grid=7.0 k=3: max|dlnS| 2.8e-08  slope stored 0.3556 rebuilt 0.3556
+rebuild grid  H=nan r=0.25 p=0.25 grid=9.0 k=1: max|dlnS| 3.0e-08  slope stored 1.0985 rebuilt 1.0985
+rebuild grid  H=nan r=0.25 p=0.25 grid=9.0 k=2: max|dlnS| 1.6e-08  slope stored 0.5587 rebuilt 0.5587
+rebuild grid  H=nan r=0.25 p=0.25 grid=9.0 k=3: max|dlnS| 4.0e-08  slope stored 0.3889 rebuilt 0.3889
+rebuild grid  H=nan r=0.55 p=0.3 grid=7.0 k=1: max|dlnS| 2.9e-08  slope stored 1.0724 rebuilt 1.0724
+rebuild grid  H=nan r=0.55 p=0.3 grid=7.0 k=2: max|dlnS| 3.1e-08  slope stored 0.5474 rebuilt 0.5474
+rebuild grid  H=nan r=0.55 p=0.3 grid=7.0 k=3: max|dlnS| 4.8e-08  slope stored 0.3849 rebuilt 0.3849
+rebuild grid  H=nan r=0.25 p=0.3 grid=9.0 k=1: max|dlnS| 2.9e-08  slope stored 1.0596 rebuilt 1.0596
+rebuild grid  H=nan r=0.25 p=0.3 grid=9.0 k=2: max|dlnS| 3.4e-08  slope stored 0.5353 rebuilt 0.5353
+rebuild grid  H=nan r=0.25 p=0.3 grid=9.0 k=3: max|dlnS| 2.3e-08  slope stored 0.3691 rebuilt 0.3691
+rebuild grid  H=nan r=0.35 p=0.25 grid=7.0 k=1: max|dlnS| 2.0e-08  slope stored 1.0501 rebuilt 1.0501
+rebuild grid  H=nan r=0.35 p=0.25 grid=7.0 k=2: max|dlnS| 3.0e-08  slope stored 0.5328 rebuilt 0.5328
+rebuild grid  H=nan r=0.35 p=0.25 grid=7.0 k=3: max|dlnS| 4.4e-08  slope stored 0.3729 rebuilt 0.3729
+rebuild grid  H=nan r=0.55 p=0.25 grid=7.0 k=1: max|dlnS| 2.5e-08  slope stored 1.1060 rebuilt 1.1060
+rebuild grid  H=nan r=0.55 p=0.25 grid=7.0 k=2: max|dlnS| 3.6e-08  slope stored 0.5715 rebuilt 0.5715
+rebuild grid  H=nan r=0.55 p=0.25 grid=7.0 k=3: max|dlnS| 4.6e-08  slope stored 0.4043 rebuilt 0.4043
+rebuild grid  H=nan r=0.15 p=0.12 grid=7.0 k=1: max|dlnS| 2.5e-08  slope stored 1.0865 rebuilt 1.0865
+rebuild grid  H=nan r=0.15 p=0.12 grid=7.0 k=2: max|dlnS| 2.2e-08  slope stored 0.5527 rebuilt 0.5527
+rebuild grid  H=nan r=0.15 p=0.12 grid=7.0 k=3: max|dlnS| 4.2e-08  slope stored 0.3846 rebuilt 0.3846
+rebuild grid  H=nan r=0.05 p=0.18 grid=9.0 k=1: max|dlnS| 2.5e-08  slope stored 1.0446 rebuilt 1.0446
+rebuild grid  H=nan r=0.05 p=0.18 grid=9.0 k=2: max|dlnS| 2.2e-08  slope stored 0.5244 rebuilt 0.5244
+rebuild grid  H=nan r=0.05 p=0.18 grid=9.0 k=3: max|dlnS| 3.5e-08  slope stored 0.3558 rebuilt 0.3558
+rebuild grid  H=nan r=0.05 p=0.12 grid=9.0 k=1: max|dlnS| 1.9e-08  slope stored 1.0823 rebuilt 1.0823
+rebuild grid  H=nan r=0.05 p=0.12 grid=9.0 k=2: max|dlnS| 3.0e-08  slope stored 0.5417 rebuilt 0.5417
+rebuild grid  H=nan r=0.05 p=0.12 grid=9.0 k=3: max|dlnS| 2.9e-08  slope stored 0.3683 rebuilt 0.3683
+rebuild grid  H=nan r=0.05 p=0.12 grid=7.0 k=1: max|dlnS| 1.1e-08  slope stored 1.0484 rebuilt 1.0484
+rebuild grid  H=nan r=0.05 p=0.12 grid=7.0 k=2: max|dlnS| 2.1e-08  slope stored 0.5265 rebuilt 0.5265
+rebuild grid  H=nan r=0.05 p=0.12 grid=7.0 k=3: max|dlnS| 3.2e-08  slope stored 0.3585 rebuilt 0.3585
+rebuild grid  H=nan r=0.35 p=0.4 grid=9.0 k=1: max|dlnS| 2.5e-08  slope stored 1.0506 rebuilt 1.0506
+rebuild grid  H=nan r=0.35 p=0.4 grid=9.0 k=2: max|dlnS| 3.1e-08  slope stored 0.5306 rebuilt 0.5306
+rebuild grid  H=nan r=0.35 p=0.4 grid=9.0 k=3: max|dlnS| 2.9e-08  slope stored 0.3656 rebuilt 0.3656
+rebuild grid  H=nan r=0.1 p=0.12 grid=7.0 k=1: max|dlnS| 2.6e-08  slope stored 1.0640 rebuilt 1.0640
+rebuild grid  H=nan r=0.1 p=0.12 grid=7.0 k=2: max|dlnS| 3.2e-08  slope stored 0.5365 rebuilt 0.5365
+rebuild grid  H=nan r=0.1 p=0.12 grid=7.0 k=3: max|dlnS| 3.2e-08  slope stored 0.3691 rebuilt 0.3691
+rebuild grid  H=nan r=0.45 p=0.25 grid=7.0 k=1: max|dlnS| 3.0e-08  slope stored 1.0724 rebuilt 1.0724
+rebuild grid  H=nan r=0.45 p=0.25 grid=7.0 k=2: max|dlnS| 3.0e-08  slope stored 0.5487 rebuilt 0.5487
+rebuild grid  H=nan r=0.45 p=0.25 grid=7.0 k=3: max|dlnS| 3.8e-08  slope stored 0.3869 rebuilt 0.3869
+rebuild grid  H=nan r=0.35 p=0.4 grid=7.0 k=1: max|dlnS| 1.4e-08  slope stored 1.0209 rebuilt 1.0209
+rebuild grid  H=nan r=0.35 p=0.4 grid=7.0 k=2: max|dlnS| 2.3e-08  slope stored 0.5131 rebuilt 0.5131
+rebuild grid  H=nan r=0.35 p=0.4 grid=7.0 k=3: max|dlnS| 3.6e-08  slope stored 0.3539 rebuilt 0.3539
+rebuild grid  H=nan r=0.1 p=0.18 grid=9.0 k=1: max|dlnS| 1.9e-08  slope stored 1.0628 rebuilt 1.0628
+rebuild grid  H=nan r=0.1 p=0.18 grid=9.0 k=2: max|dlnS| 2.7e-08  slope stored 0.5333 rebuilt 0.5333
+rebuild grid  H=nan r=0.1 p=0.18 grid=9.0 k=3: max|dlnS| 3.8e-08  slope stored 0.3641 rebuilt 0.3641
+rebuild grid  H=nan r=0.05 p=0.18 grid=7.0 k=1: max|dlnS| 2.4e-08  slope stored 1.0282 rebuilt 1.0282
+rebuild grid  H=nan r=0.05 p=0.18 grid=7.0 k=2: max|dlnS| 2.8e-08  slope stored 0.5171 rebuilt 0.5171
+rebuild grid  H=nan r=0.05 p=0.18 grid=7.0 k=3: max|dlnS| 3.1e-08  slope stored 0.3516 rebuilt 0.3516
+rebuild grid  H=nan r=0.0 p=0.12 grid=7.0 k=1: max|dlnS| 2.9e-08  slope stored 1.0310 rebuilt 1.0310
+rebuild grid  H=nan r=0.0 p=0.12 grid=7.0 k=2: max|dlnS| 3.0e-08  slope stored 1.0248 rebuilt 1.0248
+rebuild grid  H=nan r=0.0 p=0.12 grid=7.0 k=3: max|dlnS| 3.4e-08  slope stored 1.0191 rebuilt 1.0191
+rebuild grid  H=nan r=0.0 p=0.18 grid=7.0 k=1: max|dlnS| 2.1e-08  slope stored 1.0205 rebuilt 1.0205
+rebuild grid  H=nan r=0.0 p=0.18 grid=7.0 k=2: max|dlnS| 3.0e-08  slope stored 1.0165 rebuilt 1.0165
+rebuild grid  H=nan r=0.0 p=0.18 grid=7.0 k=3: max|dlnS| 3.6e-08  slope stored 1.0128 rebuilt 1.0128
+rebuild grid  H=nan r=0.0 p=0.25 grid=7.0 k=1: max|dlnS| 3.0e-08  slope stored 1.0146 rebuilt 1.0146
+rebuild grid  H=nan r=0.0 p=0.25 grid=7.0 k=2: max|dlnS| 2.8e-08  slope stored 1.0119 rebuilt 1.0119
+rebuild grid  H=nan r=0.0 p=0.25 grid=7.0 k=3: max|dlnS| 3.7e-08  slope stored 1.0093 rebuilt 1.0093
+rebuild grid  H=nan r=0.0 p=0.12 grid=9.0 k=1: max|dlnS| 2.3e-08  slope stored 1.0440 rebuilt 1.0440
+rebuild grid  H=nan r=0.0 p=0.12 grid=9.0 k=2: max|dlnS| 2.3e-08  slope stored 1.0376 rebuilt 1.0376
+rebuild grid  H=nan r=0.0 p=0.12 grid=9.0 k=3: max|dlnS| 4.0e-08  slope stored 1.0316 rebuilt 1.0316
+rebuild grid  H=nan r=0.0 p=0.18 grid=9.0 k=1: max|dlnS| 2.7e-08  slope stored 1.0289 rebuilt 1.0289
+rebuild grid  H=nan r=0.0 p=0.18 grid=9.0 k=2: max|dlnS| 2.7e-08  slope stored 1.0248 rebuilt 1.0248
+rebuild grid  H=nan r=0.0 p=0.18 grid=9.0 k=3: max|dlnS| 3.5e-08  slope stored 1.0211 rebuilt 1.0211
+rebuild grid  H=nan r=0.0 p=0.25 grid=9.0 k=1: max|dlnS| 3.0e-08  slope stored 1.0206 rebuilt 1.0206
+rebuild grid  H=nan r=0.0 p=0.25 grid=9.0 k=2: max|dlnS| 2.3e-08  slope stored 1.0178 rebuilt 1.0178
+rebuild grid  H=nan r=0.0 p=0.25 grid=9.0 k=3: max|dlnS| 3.5e-08  slope stored 1.0152 rebuilt 1.0152
+
+REBUILD: 246 cells, 0 outside 0.01; largest |dlnS| 6.05e-08
+rescaled irreversible grid  H=nan r=0.0 p=0.12 grid=7.0 k=1 tau=83.3: slope last 1.0091  four-point 1.0213  (15.3s)
+rescaled irreversible grid  H=nan r=0.0 p=0.12 grid=7.0 k=2 tau=66.7: slope last 1.0092  four-point 1.0215  (18.3s)
+rescaled irreversible grid  H=nan r=0.0 p=0.12 grid=7.0 k=3 tau=50.0: slope last 1.0095  four-point 1.0221  (18.0s)
+rescaled irreversible grid  H=nan r=0.0 p=0.18 grid=7.0 k=1 tau=55.6: slope last 1.0091  four-point 1.0213  (10.6s)
+rescaled irreversible grid  H=nan r=0.0 p=0.18 grid=7.0 k=2 tau=44.4: slope last 1.0092  four-point 1.0215  (11.3s)
+rescaled irreversible grid  H=nan r=0.0 p=0.18 grid=7.0 k=3 tau=33.3: slope last 1.0096  four-point 1.0223  (11.8s)
+rescaled irreversible grid  H=nan r=0.0 p=0.25 grid=7.0 k=1 tau=40.0: slope last 1.0091  four-point 1.0213  (8.0s)
+rescaled irreversible grid  H=nan r=0.0 p=0.25 grid=7.0 k=2 tau=32.0: slope last 1.0093  four-point 1.0216  (7.8s)
+rescaled irreversible grid  H=nan r=0.0 p=0.25 grid=7.0 k=3 tau=24.0: slope last 1.0097  four-point 1.0225  (9.6s)
+rescaled irreversible grid  H=nan r=0.0 p=0.12 grid=9.0 k=1 tau=116.7: slope last 1.0091  four-point 1.0213  (23.3s)
+rescaled irreversible grid  H=nan r=0.0 p=0.12 grid=9.0 k=2 tau=100.0: slope last 1.0092  four-point 1.0214  (29.5s)
+rescaled irreversible grid  H=nan r=0.0 p=0.12 grid=9.0 k=3 tau=83.3: slope last 1.0093  four-point 1.0218  (36.4s)
+rescaled irreversible grid  H=nan r=0.0 p=0.18 grid=9.0 k=1 tau=77.8: slope last 1.0091  four-point 1.0213  (15.2s)
+rescaled irreversible grid  H=nan r=0.0 p=0.18 grid=9.0 k=2 tau=66.7: slope last 1.0092  four-point 1.0215  (19.5s)
+rescaled irreversible grid  H=nan r=0.0 p=0.18 grid=9.0 k=3 tau=55.6: slope last 1.0094  four-point 1.0219  (25.1s)
+rescaled irreversible grid  H=nan r=0.0 p=0.25 grid=9.0 k=1 tau=56.0: slope last 1.0091  four-point 1.0213  (11.4s)
+rescaled irreversible grid  H=nan r=0.0 p=0.25 grid=9.0 k=2 tau=48.0: slope last 1.0092  four-point 1.0215  (14.4s)
+rescaled irreversible grid  H=nan r=0.0 p=0.25 grid=9.0 k=3 tau=40.0: slope last 1.0095  four-point 1.0220  (17.3s)
+rescaled irreversible chain H=6.0 r=0.0 p=0.03 grid=nan k=1 tau=333.3: slope last 1.0091  four-point 1.0213  (26.3s)
+rescaled irreversible chain H=6.0 r=0.0 p=0.03 grid=nan k=2 tau=266.7: slope last 1.0092  four-point 1.0213  (23.4s)
+rescaled irreversible chain H=6.0 r=0.0 p=0.03 grid=nan k=3 tau=200.0: slope last 1.0094  four-point 1.0218  (21.1s)
+rescaled irreversible chain H=6.0 r=0.0 p=0.05 grid=nan k=1 tau=200.0: slope last 1.0091  four-point 1.0213  (15.4s)
+rescaled irreversible chain H=6.0 r=0.0 p=0.05 grid=nan k=2 tau=160.0: slope last 1.0092  four-point 1.0214  (14.4s)
+rescaled irreversible chain H=6.0 r=0.0 p=0.05 grid=nan k=3 tau=120.0: slope last 1.0094  four-point 1.0218  (11.8s)
+rescaled irreversible chain H=6.0 r=0.0 p=0.07 grid=nan k=1 tau=142.9: slope last 1.0091  four-point 1.0213  (11.5s)
+rescaled irreversible chain H=6.0 r=0.0 p=0.07 grid=nan k=2 tau=114.3: slope last 1.0092  four-point 1.0214  (11.1s)
+rescaled irreversible chain H=6.0 r=0.0 p=0.07 grid=nan k=3 tau=85.7: slope last 1.0094  four-point 1.0219  (7.5s)
+rescaled irreversible chain H=6.0 r=0.0 p=0.1 grid=nan k=1 tau=100.0: slope last 1.0091  four-point 1.0213  (8.7s)
+rescaled irreversible chain H=6.0 r=0.0 p=0.1 grid=nan k=2 tau=80.0: slope last 1.0092  four-point 1.0214  (6.3s)
+rescaled irreversible chain H=6.0 r=0.0 p=0.1 grid=nan k=3 tau=60.0: slope last 1.0095  four-point 1.0220  (7.0s)
+rescaled irreversible chain H=6.0 r=0.0 p=0.02 grid=nan k=1 tau=500.0: slope last 1.0091  four-point 1.0213  (37.8s)
+rescaled irreversible chain H=6.0 r=0.0 p=0.02 grid=nan k=2 tau=400.0: slope last 1.0091  four-point 1.0213  (35.5s)
+rescaled irreversible chain H=6.0 r=0.0 p=0.02 grid=nan k=3 tau=300.0: slope last 1.0094  four-point 1.0217  (31.6s)
+rescaled irreversible chain H=6.0 r=0.0 p=0.04 grid=nan k=1 tau=250.0: slope last 1.0091  four-point 1.0213  (20.5s)
+rescaled irreversible chain H=6.0 r=0.0 p=0.04 grid=nan k=2 tau=200.0: slope last 1.0092  four-point 1.0214  (18.2s)
+rescaled irreversible chain H=6.0 r=0.0 p=0.04 grid=nan k=3 tau=150.0: slope last 1.0094  four-point 1.0218  (15.4s)
+rescaled irreversible chain H=6.0 r=0.0 p=0.06 grid=nan k=1 tau=166.7: slope last 1.0091  four-point 1.0213  (13.4s)
+rescaled irreversible chain H=6.0 r=0.0 p=0.06 grid=nan k=2 tau=133.3: slope last 1.0092  four-point 1.0214  (11.8s)
+rescaled irreversible chain H=6.0 r=0.0 p=0.06 grid=nan k=3 tau=100.0: slope last 1.0094  four-point 1.0219  (9.8s)
+rescaled irreversible chain H=6.0 r=0.0 p=0.08 grid=nan k=1 tau=125.0: slope last 1.0091  four-point 1.0213  (10.7s)
+rescaled irreversible chain H=6.0 r=0.0 p=0.08 grid=nan k=2 tau=100.0: slope last 1.0092  four-point 1.0214  (8.3s)
+rescaled irreversible chain H=6.0 r=0.0 p=0.08 grid=nan k=3 tau=75.0: slope last 1.0095  four-point 1.0219  (8.6s)
+rescaled irreversible chain H=6.0 r=0.0 p=0.12 grid=nan k=1 tau=83.3: slope last 1.0091  four-point 1.0213  (5.7s)
+rescaled irreversible chain H=6.0 r=0.0 p=0.12 grid=nan k=2 tau=66.7: slope last 1.0092  four-point 1.0215  (7.6s)
+rescaled irreversible chain H=6.0 r=0.0 p=0.12 grid=nan k=3 tau=50.0: slope last 1.0095  four-point 1.0221  (4.4s)
+rescaled irreversible chain H=8.0 r=0.0 p=0.03 grid=nan k=1 tau=466.7: slope last 1.0091  four-point 1.0213  (38.5s)
+rescaled irreversible chain H=8.0 r=0.0 p=0.03 grid=nan k=2 tau=400.0: slope last 1.0091  four-point 1.0213  (38.1s)
+rescaled irreversible chain H=8.0 r=0.0 p=0.03 grid=nan k=3 tau=333.3: slope last 1.0093  four-point 1.0216  (35.1s)
+rescaled irreversible chain H=8.0 r=0.0 p=0.05 grid=nan k=1 tau=280.0: slope last 1.0091  four-point 1.0213  (23.6s)
+rescaled irreversible chain H=8.0 r=0.0 p=0.05 grid=nan k=2 tau=240.0: slope last 1.0091  four-point 1.0214  (22.3s)
+rescaled irreversible chain H=8.0 r=0.0 p=0.05 grid=nan k=3 tau=200.0: slope last 1.0093  four-point 1.0216  (21.7s)
+rescaled irreversible chain H=8.0 r=0.0 p=0.07 grid=nan k=1 tau=200.0: slope last 1.0091  four-point 1.0213  (16.1s)
+rescaled irreversible chain H=8.0 r=0.0 p=0.07 grid=nan k=2 tau=171.4: slope last 1.0091  four-point 1.0214  (16.8s)
+rescaled irreversible chain H=8.0 r=0.0 p=0.07 grid=nan k=3 tau=142.9: slope last 1.0093  four-point 1.0217  (14.8s)
+rescaled irreversible chain H=8.0 r=0.0 p=0.1 grid=nan k=1 tau=140.0: slope last 1.0091  four-point 1.0213  (10.2s)
+rescaled irreversible chain H=8.0 r=0.0 p=0.1 grid=nan k=2 tau=120.0: slope last 1.0092  four-point 1.0214  (12.2s)
+rescaled irreversible chain H=8.0 r=0.0 p=0.1 grid=nan k=3 tau=100.0: slope last 1.0093  four-point 1.0217  (11.7s)
+rescaled irreversible chain H=8.0 r=0.0 p=0.02 grid=nan k=1 tau=700.0: slope last 1.0091  four-point 1.0213  (55.4s)
+rescaled irreversible chain H=8.0 r=0.0 p=0.02 grid=nan k=2 tau=600.0: slope last 1.0091  four-point 1.0213  (57.2s)
+rescaled irreversible chain H=8.0 r=0.0 p=0.02 grid=nan k=3 tau=500.0: slope last 1.0093  four-point 1.0216  (54.1s)
+rescaled irreversible chain H=8.0 r=0.0 p=0.04 grid=nan k=1 tau=350.0: slope last 1.0091  four-point 1.0213  (27.7s)
+rescaled irreversible chain H=8.0 r=0.0 p=0.04 grid=nan k=2 tau=300.0: slope last 1.0091  four-point 1.0213  (28.2s)
+rescaled irreversible chain H=8.0 r=0.0 p=0.04 grid=nan k=3 tau=250.0: slope last 1.0093  four-point 1.0216  (26.4s)
+rescaled irreversible chain H=8.0 r=0.0 p=0.06 grid=nan k=1 tau=233.3: slope last 1.0091  four-point 1.0213  (17.7s)
+rescaled irreversible chain H=8.0 r=0.0 p=0.06 grid=nan k=2 tau=200.0: slope last 1.0091  four-point 1.0214  (18.1s)
+rescaled irreversible chain H=8.0 r=0.0 p=0.06 grid=nan k=3 tau=166.7: slope last 1.0093  four-point 1.0216  (17.1s)
+rescaled irreversible chain H=8.0 r=0.0 p=0.08 grid=nan k=1 tau=175.0: slope last 1.0091  four-point 1.0213  (13.7s)
+rescaled irreversible chain H=8.0 r=0.0 p=0.08 grid=nan k=2 tau=150.0: slope last 1.0092  four-point 1.0214  (13.9s)
+rescaled irreversible chain H=8.0 r=0.0 p=0.08 grid=nan k=3 tau=125.0: slope last 1.0093  four-point 1.0217  (13.1s)
+rescaled irreversible chain H=8.0 r=0.0 p=0.12 grid=nan k=1 tau=116.7: slope last 1.0091  four-point 1.0213  (7.8s)
+rescaled irreversible chain H=8.0 r=0.0 p=0.12 grid=nan k=2 tau=100.0: slope last 1.0092  four-point 1.0214  (10.0s)
+rescaled irreversible chain H=8.0 r=0.0 p=0.12 grid=nan k=3 tau=83.3: slope last 1.0093  four-point 1.0218  (8.7s)
+rescaled irreversible chain H=10.0 r=0.0 p=0.02 grid=nan k=1 tau=900.0: slope last 1.0091  four-point 1.0213  (69.4s)
+rescaled irreversible chain H=10.0 r=0.0 p=0.02 grid=nan k=2 tau=800.0: slope last 1.0091  four-point 1.0213  (72.7s)
+rescaled irreversible chain H=10.0 r=0.0 p=0.02 grid=nan k=3 tau=700.0: slope last 1.0092  four-point 1.0215  (69.2s)
+rescaled irreversible chain H=10.0 r=0.0 p=0.03 grid=nan k=1 tau=600.0: slope last 1.0091  four-point 1.0213  (45.6s)
+rescaled irreversible chain H=10.0 r=0.0 p=0.03 grid=nan k=2 tau=533.3: slope last 1.0091  four-point 1.0213  (48.9s)
+rescaled irreversible chain H=10.0 r=0.0 p=0.03 grid=nan k=3 tau=466.7: slope last 1.0092  four-point 1.0215  (46.9s)
+rescaled irreversible chain H=10.0 r=0.0 p=0.04 grid=nan k=1 tau=450.0: slope last 1.0091  four-point 1.0213  (34.4s)
+rescaled irreversible chain H=10.0 r=0.0 p=0.04 grid=nan k=2 tau=400.0: slope last 1.0091  four-point 1.0213  (36.7s)
+rescaled irreversible chain H=10.0 r=0.0 p=0.04 grid=nan k=3 tau=350.0: slope last 1.0092  four-point 1.0215  (38.2s)
+rescaled irreversible chain H=10.0 r=0.0 p=0.05 grid=nan k=1 tau=360.0: slope last 1.0091  four-point 1.0213  (28.4s)
+rescaled irreversible chain H=10.0 r=0.0 p=0.05 grid=nan k=2 tau=320.0: slope last 1.0091  four-point 1.0213  (30.4s)
+rescaled irreversible chain H=10.0 r=0.0 p=0.05 grid=nan k=3 tau=280.0: slope last 1.0092  four-point 1.0215  (28.7s)
+rescaled irreversible chain H=10.0 r=0.0 p=0.06 grid=nan k=1 tau=300.0: slope last 1.0091  four-point 1.0213  (24.5s)
+rescaled irreversible chain H=10.0 r=0.0 p=0.06 grid=nan k=2 tau=266.7: slope last 1.0091  four-point 1.0214  (24.6s)
+rescaled irreversible chain H=10.0 r=0.0 p=0.06 grid=nan k=3 tau=233.3: slope last 1.0092  four-point 1.0216  (23.5s)
+rescaled irreversible chain H=10.0 r=0.0 p=0.07 grid=nan k=1 tau=257.1: slope last 1.0091  four-point 1.0213  (19.4s)
+rescaled irreversible chain H=10.0 r=0.0 p=0.07 grid=nan k=2 tau=228.6: slope last 1.0091  four-point 1.0214  (22.6s)
+rescaled irreversible chain H=10.0 r=0.0 p=0.07 grid=nan k=3 tau=200.0: slope last 1.0092  four-point 1.0216  (19.8s)
+rescaled irreversible chain H=10.0 r=0.0 p=0.08 grid=nan k=1 tau=225.0: slope last 1.0091  four-point 1.0213  (17.3s)
+rescaled irreversible chain H=10.0 r=0.0 p=0.08 grid=nan k=2 tau=200.0: slope last 1.0091  four-point 1.0214  (18.9s)
+rescaled irreversible chain H=10.0 r=0.0 p=0.08 grid=nan k=3 tau=175.0: slope last 1.0093  four-point 1.0216  (18.7s)
+rescaled irreversible chain H=10.0 r=0.0 p=0.1 grid=nan k=1 tau=180.0: slope last 1.0091  four-point 1.0213  (13.4s)
+rescaled irreversible chain H=10.0 r=0.0 p=0.1 grid=nan k=2 tau=160.0: slope last 1.0091  four-point 1.0214  (14.7s)
+rescaled irreversible chain H=10.0 r=0.0 p=0.1 grid=nan k=3 tau=140.0: slope last 1.0093  four-point 1.0216  (14.0s)
+rescaled irreversible chain H=10.0 r=0.0 p=0.12 grid=nan k=1 tau=150.0: slope last 1.0091  four-point 1.0213  (11.7s)
+rescaled irreversible chain H=10.0 r=0.0 p=0.12 grid=nan k=2 tau=133.3: slope last 1.0092  four-point 1.0214  (12.8s)
+rescaled irreversible chain H=10.0 r=0.0 p=0.12 grid=nan k=3 tau=116.7: slope last 1.0093  four-point 1.0216  (12.5s)
+rescaled recoverable  grid  H=nan r=0.15 p=0.18 grid=9.0 k=1 tau=1118.7: slope last 1.0020  four-point 1.0047  (223.8s)
+rescaled recoverable  grid  H=nan r=0.15 p=0.18 grid=9.0 k=2 tau=683.3: slope last 0.5029  four-point 0.5056  (209.4s)
+rescaled recoverable  grid  H=nan r=0.15 p=0.18 grid=9.0 k=3 tau=399.3: slope last 0.3414  four-point 0.3460  (181.8s)
+rescaled recoverable  grid  H=nan r=0.15 p=0.25 grid=7.0 k=1 tau=146.9: slope last 1.0043  four-point 1.0100  (27.8s)
+rescaled recoverable  grid  H=nan r=0.15 p=0.25 grid=7.0 k=2 tau=95.1: slope last 0.5044  four-point 0.5092  (27.1s)
+rescaled recoverable  grid  H=nan r=0.15 p=0.25 grid=7.0 k=3 tau=54.7: slope last 0.3468  four-point 0.3527  (20.4s)
+rescaled recoverable  grid  H=nan r=0.15 p=0.18 grid=7.0 k=1 tau=357.2: slope last 1.0028  four-point 1.0066  (67.3s)
+rescaled recoverable  grid  H=nan r=0.15 p=0.18 grid=7.0 k=2 tau=202.1: slope last 0.5038  four-point 0.5077  (57.6s)
+rescaled recoverable  grid  H=nan r=0.15 p=0.18 grid=7.0 k=3 tau=101.2: slope last 0.3482  four-point 0.3544  (38.3s)
+rescaled recoverable  grid  H=nan r=0.55 p=0.4 grid=9.0 k=1 tau=3741.7: 160 tau = 598665 over cap  (0.0s)
+rescaled recoverable  grid  H=nan r=0.55 p=0.4 grid=9.0 k=2 tau=1606.9: slope last 0.5031  four-point 0.5056  (510.9s)
+rescaled recoverable  grid  H=nan r=0.55 p=0.4 grid=9.0 k=3 tau=660.9: slope last 0.3443  four-point 0.3499  (300.4s)
+rescaled recoverable  grid  H=nan r=0.25 p=0.3 grid=7.0 k=1 tau=215.8: slope last 1.0029  four-point 1.0068  (38.6s)
+rescaled recoverable  grid  H=nan r=0.25 p=0.3 grid=7.0 k=2 tau=121.9: slope last 0.5039  four-point 0.5079  (35.2s)
+rescaled recoverable  grid  H=nan r=0.25 p=0.3 grid=7.0 k=3 tau=60.7: slope last 0.3484  four-point 0.3546  (22.5s)
+rescaled recoverable  grid  H=nan r=0.25 p=0.25 grid=9.0 k=1 tau=1543.0: slope last 1.0015  four-point 1.0035  (318.0s)
+rescaled recoverable  grid  H=nan r=0.25 p=0.25 grid=9.0 k=2 tau=838.6: slope last 0.5028  four-point 0.5053  (268.4s)
+rescaled recoverable  grid  H=nan r=0.25 p=0.25 grid=9.0 k=3 tau=438.9: slope last 0.3421  four-point 0.3468  (200.3s)
+rescaled recoverable  grid  H=nan r=0.55 p=0.3 grid=7.0 k=1 tau=1598.5: slope last 1.0011  four-point 1.0024  (288.0s)
+rescaled recoverable  grid  H=nan r=0.55 p=0.3 grid=7.0 k=2 tau=544.3: slope last 0.5038  four-point 0.5069  (148.1s)
+rescaled recoverable  grid  H=nan r=0.55 p=0.3 grid=7.0 k=3 tau=158.5: slope last 0.3527  four-point 0.3623  (59.2s)
+rescaled recoverable  grid  H=nan r=0.25 p=0.3 grid=9.0 k=1 tau=674.9: slope last 1.0021  four-point 1.0048  (133.7s)
+rescaled recoverable  grid  H=nan r=0.25 p=0.3 grid=9.0 k=2 tau=412.2: slope last 0.5029  four-point 0.5058  (123.2s)
+rescaled recoverable  grid  H=nan r=0.25 p=0.3 grid=9.0 k=3 tau=240.3: slope last 0.3414  four-point 0.3462  (105.0s)
+rescaled recoverable  grid  H=nan r=0.35 p=0.25 grid=7.0 k=1 tau=867.5: slope last 1.0014  four-point 1.0032  (156.3s)
+rescaled recoverable  grid  H=nan r=0.35 p=0.25 grid=7.0 k=2 tau=360.8: slope last 0.5035  four-point 0.5066  (99.6s)
+rescaled recoverable  grid  H=nan r=0.35 p=0.25 grid=7.0 k=3 tau=131.5: slope last 0.3504  four-point 0.3585  (48.9s)
+rescaled recoverable  grid  H=nan r=0.55 p=0.25 grid=7.0 k=1 tau=3306.9: 160 tau = 529101 over cap  (0.0s)
+rescaled recoverable  grid  H=nan r=0.55 p=0.25 grid=7.0 k=2 tau=979.4: slope last 0.5040  four-point 0.5069  (269.2s)
+rescaled recoverable  grid  H=nan r=0.55 p=0.25 grid=7.0 k=3 tau=249.3: slope last 0.3535  four-point 0.3637  (91.2s)
+rescaled recoverable  grid  H=nan r=0.15 p=0.12 grid=7.0 k=1 tau=1323.5: slope last 1.0015  four-point 1.0035  (235.5s)
+rescaled recoverable  grid  H=nan r=0.15 p=0.12 grid=7.0 k=2 tau=594.8: slope last 0.5034  four-point 0.5065  (159.3s)
+rescaled recoverable  grid  H=nan r=0.15 p=0.12 grid=7.0 k=3 tau=237.5: slope last 0.3493  four-point 0.3568  (86.3s)
+rescaled recoverable  grid  H=nan r=0.05 p=0.18 grid=9.0 k=1 tau=143.8: slope last 1.0075  four-point 1.0174  (28.4s)
+rescaled recoverable  grid  H=nan r=0.05 p=0.18 grid=9.0 k=2 tau=119.4: slope last 0.5054  four-point 0.5119  (37.9s)
+rescaled recoverable  grid  H=nan r=0.05 p=0.18 grid=9.0 k=3 tau=95.3: slope last 0.3415  four-point 0.3481  (43.6s)
+rescaled recoverable  grid  H=nan r=0.05 p=0.12 grid=9.0 k=1 tau=333.6: slope last 1.0057  four-point 1.0133  (65.6s)
+rescaled recoverable  grid  H=nan r=0.05 p=0.12 grid=9.0 k=2 tau=264.5: slope last 0.5043  four-point 0.5092  (79.3s)
+rescaled recoverable  grid  H=nan r=0.05 p=0.12 grid=9.0 k=3 tau=200.1: slope last 0.3407  four-point 0.3461  (86.9s)
+rescaled recoverable  grid  H=nan r=0.05 p=0.12 grid=7.0 k=1 tau=195.6: slope last 1.0059  four-point 1.0138  (34.2s)
+rescaled recoverable  grid  H=nan r=0.05 p=0.12 grid=7.0 k=2 tau=139.4: slope last 0.5052  four-point 0.5112  (37.9s)
+rescaled recoverable  grid  H=nan r=0.05 p=0.12 grid=7.0 k=3 tau=89.4: slope last 0.3455  four-point 0.3521  (32.1s)
+rescaled recoverable  grid  H=nan r=0.35 p=0.4 grid=9.0 k=1 tau=601.7: slope last 1.0020  four-point 1.0046  (117.0s)
+rescaled recoverable  grid  H=nan r=0.35 p=0.4 grid=9.0 k=2 tau=356.6: slope last 0.5029  four-point 0.5058  (105.2s)
+rescaled recoverable  grid  H=nan r=0.35 p=0.4 grid=9.0 k=3 tau=201.5: slope last 0.3417  four-point 0.3466  (88.1s)
+rescaled recoverable  grid  H=nan r=0.1 p=0.12 grid=7.0 k=1 tau=534.4: slope last 1.0028  four-point 1.0065  (95.0s)
+rescaled recoverable  grid  H=nan r=0.1 p=0.12 grid=7.0 k=2 tau=302.6: slope last 0.5038  four-point 0.5077  (85.0s)
+rescaled recoverable  grid  H=nan r=0.1 p=0.12 grid=7.0 k=3 tau=151.9: slope last 0.3481  four-point 0.3543  (57.0s)
+rescaled recoverable  grid  H=nan r=0.45 p=0.25 grid=7.0 k=1 tau=1772.2: slope last 1.0010  four-point 1.0022  (316.6s)
+rescaled recoverable  grid  H=nan r=0.45 p=0.25 grid=7.0 k=2 tau=614.2: slope last 0.5037  four-point 0.5066  (168.3s)
+rescaled recoverable  grid  H=nan r=0.45 p=0.25 grid=7.0 k=3 tau=185.3: slope last 0.3518  four-point 0.3609  (68.0s)
+rescaled recoverable  grid  H=nan r=0.35 p=0.4 grid=7.0 k=1 tau=180.1: slope last 1.0028  four-point 1.0066  (33.0s)
+rescaled recoverable  grid  H=nan r=0.35 p=0.4 grid=7.0 k=2 tau=99.1: slope last 0.5039  four-point 0.5080  (27.1s)
+rescaled recoverable  grid  H=nan r=0.35 p=0.4 grid=7.0 k=3 tau=47.8: slope last 0.3489  four-point 0.3552  (19.5s)
+rescaled recoverable  grid  H=nan r=0.1 p=0.18 grid=9.0 k=1 tau=370.6: slope last 1.0040  four-point 1.0093  (75.4s)
+rescaled recoverable  grid  H=nan r=0.1 p=0.18 grid=9.0 k=2 tau=273.2: slope last 0.5035  four-point 0.5074  (84.3s)
+rescaled recoverable  grid  H=nan r=0.1 p=0.18 grid=9.0 k=3 tau=191.5: slope last 0.3406  four-point 0.3455  (86.1s)
+rescaled recoverable  grid  H=nan r=0.05 p=0.18 grid=7.0 k=1 tau=94.7: slope last 1.0073  four-point 1.0170  (17.9s)
+rescaled recoverable  grid  H=nan r=0.05 p=0.18 grid=7.0 k=2 tau=71.4: slope last 0.5063  four-point 0.5139  (20.0s)
+rescaled recoverable  grid  H=nan r=0.05 p=0.18 grid=7.0 k=3 tau=49.1: slope last 0.3453  four-point 0.3538  (18.3s)
+rescaled recoverable  chain H=6.0 r=0.15 p=0.1 grid=nan k=1 tau=3580.0: 160 tau = 572800 over cap  (0.0s)
+rescaled recoverable  chain H=6.0 r=0.15 p=0.1 grid=nan k=2 tau=1160.0: slope last 0.5027  four-point 0.5040  (105.3s)
+rescaled recoverable  chain H=6.0 r=0.15 p=0.1 grid=nan k=3 tau=360.0: slope last 0.3456  four-point 0.3496  (35.6s)
+rescaled recoverable  chain H=6.0 r=0.15 p=0.18 grid=nan k=1 tau=410.8: slope last 1.0010  four-point 1.0022  (31.7s)
+rescaled recoverable  chain H=6.0 r=0.15 p=0.18 grid=nan k=2 tau=213.2: slope last 0.5023  four-point 0.5041  (20.5s)
+rescaled recoverable  chain H=6.0 r=0.15 p=0.18 grid=nan k=3 tau=101.2: slope last 0.3418  four-point 0.3454  (8.9s)
+rescaled recoverable  chain H=6.0 r=0.15 p=0.28 grid=nan k=1 tau=117.9: slope last 1.0031  four-point 1.0071  (10.0s)
+rescaled recoverable  chain H=6.0 r=0.15 p=0.28 grid=nan k=2 tau=76.7: slope last 0.5032  four-point 0.5065  (6.0s)
+rescaled recoverable  chain H=6.0 r=0.15 p=0.28 grid=nan k=3 tau=44.9: slope last 0.3413  four-point 0.3459  (6.0s)
+rescaled recoverable  chain H=6.0 r=0.15 p=0.4 grid=nan k=1 tau=54.2: slope last 1.0053  four-point 1.0124  (3.6s)
+rescaled recoverable  chain H=6.0 r=0.15 p=0.4 grid=nan k=2 tau=39.0: slope last 0.5045  four-point 0.5095  (3.1s)
+rescaled recoverable  chain H=6.0 r=0.15 p=0.4 grid=nan k=3 tau=25.3: slope last 0.3420  four-point 0.3482  (2.2s)
+rescaled recoverable  chain H=6.0 r=0.3 p=0.18 grid=nan k=1 tau=2768.9: 160 tau = 443018 over cap  (0.0s)
+rescaled recoverable  chain H=6.0 r=0.3 p=0.18 grid=nan k=2 tau=814.0: slope last 0.5029  four-point 0.5043  (73.7s)
+rescaled recoverable  chain H=6.0 r=0.3 p=0.18 grid=nan k=3 tau=230.9: slope last 0.3468  four-point 0.3510  (23.5s)
+rescaled recoverable  chain H=6.0 r=0.3 p=0.28 grid=nan k=1 tau=486.5: slope last 1.0004  four-point 1.0009  (36.4s)
+rescaled recoverable  chain H=6.0 r=0.3 p=0.28 grid=nan k=2 tau=210.4: slope last 0.5023  four-point 0.5037  (19.1s)
+rescaled recoverable  chain H=6.0 r=0.3 p=0.28 grid=nan k=3 tau=84.8: slope last 0.3429  four-point 0.3464  (9.9s)
+rescaled recoverable  chain H=6.0 r=0.3 p=0.4 grid=nan k=1 tau=147.8: slope last 1.0013  four-point 1.0031  (12.1s)
+rescaled recoverable  chain H=6.0 r=0.3 p=0.4 grid=nan k=2 tau=81.9: slope last 0.5024  four-point 0.5045  (6.7s)
+rescaled recoverable  chain H=6.0 r=0.3 p=0.4 grid=nan k=3 tau=41.2: slope last 0.3415  four-point 0.3452  (3.6s)
+rescaled recoverable  chain H=6.0 r=0.45 p=0.28 grid=nan k=1 tau=1585.8: slope last 1.0001  four-point 1.0002  (120.5s)
+rescaled recoverable  chain H=6.0 r=0.45 p=0.28 grid=nan k=2 tau=482.2: slope last 0.5028  four-point 0.5042  (43.0s)
+rescaled recoverable  chain H=6.0 r=0.45 p=0.28 grid=nan k=3 tau=141.1: slope last 0.3464  four-point 0.3505  (14.0s)
+rescaled recoverable  chain H=6.0 r=0.45 p=0.4 grid=nan k=1 tau=388.0: slope last 1.0003  four-point 1.0008  (29.4s)
+rescaled recoverable  chain H=6.0 r=0.45 p=0.4 grid=nan k=2 tau=161.3: slope last 0.5023  four-point 0.5037  (14.2s)
+rescaled recoverable  chain H=6.0 r=0.45 p=0.4 grid=nan k=3 tau=62.8: slope last 0.3433  four-point 0.3468  (5.4s)
+rescaled recoverable  chain H=6.0 r=0.6 p=0.28 grid=nan k=1 tau=4086.0: 160 tau = 653759 over cap  (0.0s)
+rescaled recoverable  chain H=6.0 r=0.6 p=0.28 grid=nan k=2 tau=945.1: slope last 0.5036  four-point 0.5053  (82.3s)
+rescaled recoverable  chain H=6.0 r=0.6 p=0.28 grid=nan k=3 tau=213.8: slope last 0.3502  four-point 0.3555  (20.6s)
+rescaled recoverable  chain H=6.0 r=0.6 p=0.4 grid=nan k=1 tau=895.0: slope last 1.0001  four-point 1.0003  (63.5s)
+rescaled recoverable  chain H=6.0 r=0.6 p=0.4 grid=nan k=2 tau=290.0: slope last 0.5027  four-point 0.5040  (25.2s)
+rescaled recoverable  chain H=6.0 r=0.6 p=0.4 grid=nan k=3 tau=90.0: slope last 0.3456  four-point 0.3496  (7.3s)
+rescaled recoverable  chain H=6.0 r=0.75 p=0.4 grid=nan k=1 tau=2410.6: slope last 1.0001  four-point 1.0001  (175.4s)
+rescaled recoverable  chain H=6.0 r=0.75 p=0.4 grid=nan k=2 tau=591.0: slope last 0.5032  four-point 0.5047  (50.9s)
+rescaled recoverable  chain H=6.0 r=0.75 p=0.4 grid=nan k=3 tau=141.1: slope last 0.3483  four-point 0.3530  (14.3s)
+rescaled recoverable  chain H=6.0 r=0.08 p=0.28 grid=nan k=1 tau=62.5: slope last 1.0067  four-point 1.0156  (4.9s)
+rescaled recoverable  chain H=6.0 r=0.08 p=0.28 grid=nan k=2 tau=46.8: slope last 0.5056  four-point 0.5121  (4.8s)
+rescaled recoverable  chain H=6.0 r=0.08 p=0.28 grid=nan k=3 tau=31.9: slope last 0.3431  four-point 0.3509  (2.8s)
+rescaled recoverable  chain H=6.0 r=0.1 p=0.28 grid=nan k=1 tau=74.1: slope last 1.0056  four-point 1.0131  (5.0s)
+rescaled recoverable  chain H=6.0 r=0.1 p=0.28 grid=nan k=2 tau=53.8: slope last 0.5047  four-point 0.5100  (6.4s)
+rescaled recoverable  chain H=6.0 r=0.1 p=0.28 grid=nan k=3 tau=35.3: slope last 0.3422  four-point 0.3486  (3.2s)
+rescaled recoverable  chain H=6.0 r=0.12 p=0.28 grid=nan k=1 tau=88.8: slope last 1.0045  four-point 1.0105  (6.0s)
+rescaled recoverable  chain H=6.0 r=0.12 p=0.28 grid=nan k=2 tau=61.9: slope last 0.5040  four-point 0.5083  (7.2s)
+rescaled recoverable  chain H=6.0 r=0.12 p=0.28 grid=nan k=3 tau=38.9: slope last 0.3416  four-point 0.3471  (3.5s)
+rescaled recoverable  chain H=6.0 r=0.12 p=0.4 grid=nan k=1 tau=45.2: slope last 1.0065  four-point 1.0151  (3.1s)
+rescaled recoverable  chain H=6.0 r=0.12 p=0.4 grid=nan k=2 tau=33.7: slope last 0.5054  four-point 0.5116  (3.1s)
+rescaled recoverable  chain H=6.0 r=0.12 p=0.4 grid=nan k=3 tau=22.8: slope last 0.3428  four-point 0.3503  (3.2s)
+rescaled recoverable  chain H=8.0 r=0.15 p=0.18 grid=nan k=1 tau=1330.1: slope last 1.0005  four-point 1.0011  (99.9s)
+rescaled recoverable  chain H=8.0 r=0.15 p=0.18 grid=nan k=2 tau=751.4: slope last 0.5018  four-point 0.5029  (67.1s)
+rescaled recoverable  chain H=8.0 r=0.15 p=0.18 grid=nan k=3 tau=410.8: slope last 0.3404  four-point 0.3429  (40.2s)
+rescaled recoverable  chain H=8.0 r=0.15 p=0.28 grid=nan k=1 tau=231.3: slope last 1.0028  four-point 1.0065  (16.8s)
+rescaled recoverable  chain H=8.0 r=0.15 p=0.28 grid=nan k=2 tau=169.2: slope last 0.5026  four-point 0.5052  (14.9s)
+rescaled recoverable  chain H=8.0 r=0.15 p=0.28 grid=nan k=3 tau=117.9: slope last 0.3395  four-point 0.3428  (11.9s)
+rescaled recoverable  chain H=8.0 r=0.15 p=0.4 grid=nan k=1 tau=88.0: slope last 1.0057  four-point 1.0133  (6.7s)
+rescaled recoverable  chain H=8.0 r=0.15 p=0.4 grid=nan k=2 tau=70.7: slope last 0.5041  four-point 0.5088  (6.4s)
+rescaled recoverable  chain H=8.0 r=0.15 p=0.4 grid=nan k=3 tau=54.2: slope last 0.3402  four-point 0.3449  (4.6s)
+
+===== cell 70 start Tue Nov 17 13:35:14 2026 =====
+stored cells: 246  instances: 82  ({('irreversible', 'chain'): 27, ('irreversible', 'grid'): 6, ('recoverable', 'chain'): 29, ('recoverable', 'grid'): 20})  -> results/dichotomy_instances.csv
+solver check  build_chain(8,0,0.3) k=1 T=500: vectorised 11.819903  E.required_S 11.819903  diff -6.40e-11
+solver check  build_chain(8,0,0.3) k=2 T=500: vectorised 8.018597  E.required_S 8.018597  diff -6.73e-10
+candidate builders: wide_chain 5, grid_r 11
+   chain wide_chain 40907965 from scripts/cell023.py               max |dlnS| on sample = 2.93e-08
+   chain wide_chain 23168c59 from scripts/cell024.py               max |dlnS| on sample = 2.93e-08
+   chain wide_chain a3efb2fa from scripts/cell034.py               max |dlnS| on sample = 2.93e-08
+   wide_chain b6147c81 (scripts/cell051.py): error NameError: name 'HOLD' is not defined
+   chain wide_chain b6147c81 from scripts/cell051.py               max |dlnS| on sample = inf
+   wide_chain 3d72b13e (scripts/cell080.py): error NameError: name 'HOLD' is not defined
+   chain wide_chain 3d72b13e from scripts/cell080.py               max |dlnS| on sample = inf
+>> chain: using 40907965 from scripts/cell023.py
+   grid  grid_r 4a149aae from code/section6_4_three_action.py  max |dlnS| on sample = 2.90e-08
+   grid_r 85ff7a0f (scripts/cell064.py): error TypeError: grid_r() missing 1 required positional argument: 'p_adv'
+   grid  grid_r 85ff7a0f from scripts/cell064.py               max |dlnS| on sample = inf
+   grid_r 60a0acac (scripts/cell065.py): error NameError: name 'ADVANCE' is not defined
+   grid  grid_r 60a0acac from scripts/cell065.py               max |dlnS| on sample = inf
+   grid_r ab05d87f (scripts/cell066.py): error NameError: name 'ADVANCE' is not defined
+   grid  grid_r ab05d87f from scripts/cell066.py               max |dlnS| on sample = inf
+   grid_r fb149df6 (scripts/cell067.py): error NameError: name 'ADVANCE' is not defined
+   grid  grid_r fb149df6 from scripts/cell067.py               max |dlnS| on sample = inf
+   grid_r 2c4be968 (scripts/cell071.py): error NameError: name 'ADVANCE' is not defined
+   grid  grid_r 2c4be968 from scripts/cell071.py               max |dlnS| on sample = inf
+   grid_r 21eab17d (scripts/cell072.py): error NameError: name 'ADVANCE' is not defined
+   grid  grid_r 21eab17d from scripts/cell072.py               max |dlnS| on sample = inf
+   grid_r 5793c8c0 (scripts/cell098.py): error NameError: name 'ADVANCE' is not defined
+   grid  grid_r 5793c8c0 from scripts/cell098.py               max |dlnS| on sample = inf
+   grid_r 3524024a (scripts/cell104.py): error NameError: name 'ADVANCE' is not defined
+   grid  grid_r 3524024a from scripts/cell104.py               max |dlnS| on sample = inf
+   grid_r 403384a2 (scripts/cell129.py): error NameError: name 'ADVANCE' is not defined
+   grid  grid_r 403384a2 from scripts/cell129.py               max |dlnS| on sample = inf
+   grid  grid_r T3 from code/section6_4_three_action.py  max |dlnS| on sample = 2.90e-08
+>> grid: using 4a149aae from code/section6_4_three_action.py
+
+REBUILD: 246 cells, 0 outside 0.01; largest |dlnS| 6.05e-08
+rescaled recoverable  chain H=8.0 r=0.3 p=0.28 grid=nan k=1 tau=2375.8: slope last 1.0001  four-point 1.0003  (185.4s)
+rescaled recoverable  chain H=8.0 r=0.3 p=0.28 grid=nan k=2 tau=1085.4: slope last 0.5019  four-point 0.5029  (101.1s)
+rescaled recoverable  chain H=8.0 r=0.3 p=0.28 grid=nan k=3 tau=486.5: slope last 0.3419  four-point 0.3445  (54.8s)
+rescaled recoverable  chain H=8.0 r=0.3 p=0.4 grid=nan k=1 tau=412.6: slope last 1.0008  four-point 1.0019  (33.4s)
+rescaled recoverable  chain H=8.0 r=0.3 p=0.4 grid=nan k=2 tau=251.7: slope last 0.5018  four-point 0.5032  (22.7s)
+rescaled recoverable  chain H=8.0 r=0.3 p=0.4 grid=nan k=3 tau=147.8: slope last 0.3400  four-point 0.3425  (15.2s)
+rescaled recoverable  chain H=8.0 r=0.45 p=0.4 grid=nan k=1 tau=2066.7: slope last 1.0001  four-point 1.0003  (164.0s)
+rescaled recoverable  chain H=8.0 r=0.45 p=0.4 grid=nan k=2 tau=903.0: slope last 0.5020  four-point 0.5030  (82.2s)
+rescaled recoverable  chain H=8.0 r=0.45 p=0.4 grid=nan k=3 tau=388.0: slope last 0.3422  four-point 0.3450  (41.2s)
+rescaled recoverable  chain H=8.0 r=0.6 p=0.4 grid=nan k=1 tau=8180.0: 160 tau = 1308800 over cap  (0.0s)
+rescaled recoverable  chain H=8.0 r=0.6 p=0.4 grid=nan k=2 tau=2715.0: 160 tau = 434400 over cap  (0.0s)
+rescaled recoverable  chain H=8.0 r=0.6 p=0.4 grid=nan k=3 tau=895.0: slope last 0.3450  four-point 0.3485  (92.3s)
+rescaled recoverable  chain H=8.0 r=0.05 p=0.28 grid=nan k=1 tau=71.6: slope last 1.0083  four-point 1.0195  (4.9s)
+rescaled recoverable  chain H=8.0 r=0.05 p=0.28 grid=nan k=2 tau=60.5: slope last 0.5067  four-point 0.5148  (6.0s)
+rescaled recoverable  chain H=8.0 r=0.05 p=0.28 grid=nan k=3 tau=49.4: slope last 0.3430  four-point 0.3516  (5.2s)
+rescaled recoverable  chain H=8.0 r=0.08 p=0.28 grid=nan k=1 tau=94.9: slope last 1.0072  four-point 1.0168  (6.3s)
+rescaled recoverable  chain H=8.0 r=0.08 p=0.28 grid=nan k=2 tau=78.6: slope last 0.5051  four-point 0.5112  (8.2s)
+rescaled recoverable  chain H=8.0 r=0.08 p=0.28 grid=nan k=3 tau=62.5: slope last 0.3410  four-point 0.3471  (5.5s)
+rescaled recoverable  chain H=8.0 r=0.1 p=0.28 grid=nan k=1 tau=118.4: slope last 1.0061  four-point 1.0141  (10.0s)
+rescaled recoverable  chain H=8.0 r=0.1 p=0.28 grid=nan k=2 tau=95.8: slope last 0.5043  four-point 0.5092  (8.1s)
+rescaled recoverable  chain H=8.0 r=0.1 p=0.28 grid=nan k=3 tau=74.1: slope last 0.3403  four-point 0.3453  (8.3s)
+rescaled recoverable  chain H=8.0 r=0.1 p=0.4 grid=nan k=1 tau=60.1: slope last 1.0077  four-point 1.0179  (4.0s)
+rescaled recoverable  chain H=8.0 r=0.1 p=0.4 grid=nan k=2 tau=50.2: slope last 0.5056  four-point 0.5123  (5.2s)
+rescaled recoverable  chain H=8.0 r=0.1 p=0.4 grid=nan k=3 tau=40.3: slope last 0.3415  four-point 0.3482  (4.3s)
+rescaled recoverable  chain H=8.0 r=0.12 p=0.28 grid=nan k=1 tau=152.0: slope last 1.0047  four-point 1.0109  (11.6s)
+rescaled recoverable  chain H=8.0 r=0.12 p=0.28 grid=nan k=2 tau=119.0: slope last 0.5035  four-point 0.5074  (9.9s)
+rescaled recoverable  chain H=8.0 r=0.12 p=0.28 grid=nan k=3 tau=88.8: slope last 0.3398  four-point 0.3440  (9.9s)
+rescaled recoverable  chain H=8.0 r=0.12 p=0.4 grid=nan k=1 tau=69.3: slope last 1.0070  four-point 1.0163  (4.6s)
+rescaled recoverable  chain H=8.0 r=0.12 p=0.4 grid=nan k=2 tau=57.1: slope last 0.5050  four-point 0.5108  (6.1s)
+rescaled recoverable  chain H=8.0 r=0.12 p=0.4 grid=nan k=3 tau=45.2: slope last 0.3409  four-point 0.3466  (4.4s)
+
+============================================================================================
+SECTION 6.2 TABLE ON ARRIVAL-TIME WINDOWS (20-160 tau, last doubling), eta=1e-3, mean over instances
+============================================================================================
+  irreversible chain k=1  n=27/27  rescaled 1.009 [1.009, 1.009]  four-point 1.021   fixed (stored) 1.129 [1.093, 1.172]   pred 1.000
+  irreversible chain k=2  n=27/27  rescaled 1.009 [1.009, 1.009]  four-point 1.021   fixed (stored) 1.104 [1.077, 1.139]   pred 1.000
+  irreversible chain k=3  n=27/27  rescaled 1.009 [1.009, 1.009]  four-point 1.022   fixed (stored) 1.085 [1.062, 1.112]   pred 1.000
+  irreversible grid  k=1  n=6/6  rescaled 1.009 [1.009, 1.009]  four-point 1.021   fixed (stored) 1.027 [1.020, 1.034]   pred 1.000
+  irreversible grid  k=2  n=6/6  rescaled 1.009 [1.009, 1.009]  four-point 1.022   fixed (stored) 1.022 [1.016, 1.029]   pred 1.000
+  irreversible grid  k=3  n=6/6  rescaled 1.010 [1.009, 1.010]  four-point 1.022   fixed (stored) 1.018 [1.013, 1.024]   pred 1.000
+  recoverable  chain k=1  n=25/29  rescaled 1.003 [1.002, 1.005]  four-point 1.008   fixed (stored) 1.015 [1.013, 1.018]   pred 1.000
+  recoverable  chain k=2  n=28/29  rescaled 0.504 [0.503, 0.504]  four-point 0.507   fixed (stored) 0.514 [0.512, 0.516]   pred 0.500
+  recoverable  chain k=3  n=29/29  rescaled 0.343 [0.342, 0.344]  four-point 0.348   fixed (stored) 0.352 [0.349, 0.356]   pred 0.333
+  recoverable  grid  k=1  n=18/20  rescaled 1.003 [1.002, 1.004]  four-point 1.008   fixed (stored) 1.065 [1.052, 1.079]   pred 1.000
+  recoverable  grid  k=2  n=20/20  rescaled 0.504 [0.504, 0.504]  four-point 0.508   fixed (stored) 0.539 [0.530, 0.548]   pred 0.500
+  recoverable  grid  k=3  n=20/20  rescaled 0.346 [0.344, 0.348]  four-point 0.353   fixed (stored) 0.372 [0.365, 0.380]   pred 0.333
+
+not measured (7): # tau = # over cap
+longest single (instance, k): 511s
+===== cell 70 end Tue Nov 17 13:52:23 2026 =====

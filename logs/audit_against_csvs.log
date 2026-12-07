@@ -1,0 +1,102 @@
+base: .
+
+Section 6.2 — the dichotomy
+  PASS  slope chain/irreversible/k=1                   csv 1.129 vs paper 1.129
+  PASS  slope chain/irreversible/k=2                   csv 1.104 vs paper 1.104
+  PASS  slope chain/irreversible/k=3                   csv 1.085 vs paper 1.085
+  PASS  slope chain/recoverable/k=1                    csv 1.015 vs paper 1.015
+  PASS  slope chain/recoverable/k=2                    csv 0.514 vs paper 0.514
+  PASS  slope chain/recoverable/k=3                    csv 0.352 vs paper 0.352
+  PASS  slope grid/irreversible/k=1                    csv 1.027 vs paper 1.027
+  PASS  slope grid/irreversible/k=2                    csv 1.022 vs paper 1.022
+  PASS  slope grid/irreversible/k=3                    csv 1.018 vs paper 1.018
+  PASS  slope grid/recoverable/k=1                     csv 1.065 vs paper 1.065
+  PASS  slope grid/recoverable/k=2                     csv 0.539 vs paper 0.539
+  PASS  slope grid/recoverable/k=3                     csv 0.372 vs paper 0.372
+  PASS  eta coefficient irreversible/k=1               csv [1.0, 1.0, 1.0] vs paper 1.0
+  PASS  eta coefficient irreversible/k=2               csv [0.503, 0.503, 0.503] vs paper 0.503
+  PASS  eta coefficient irreversible/k=3               csv [0.342, 0.342, 0.342] vs paper 0.342
+  PASS  eta coefficient recoverable/k=1                csv [1.0, 1.0, 1.0] vs paper 1.0
+  PASS  eta coefficient recoverable/k=2                csv [0.502, 0.502, 0.502] vs paper 0.502
+  PASS  eta coefficient recoverable/k=3                csv [0.339, 0.339, 0.34] vs paper 0.34
+  PASS  widest bootstrap interval                      csv [1.093,1.172] on chain/irreversible/k=1 vs paper [1.093,1.172]
+  PASS  instance count, irreversible                   csv 33 {'chain': 27, 'grid': 6} vs paper 33 {'chain': 27, 'grid': 6}  (rows per depth, depths [1, 2, 3])
+  PASS  instance count, recoverable                    csv 49 {'chain': 29, 'grid': 20} vs paper 49 {'chain': 29, 'grid': 20}  (rows per depth, depths [1, 2, 3])
+  PASS  slope_last recomputed from lnS_json            246 rows, all agree
+
+Section 6.3 — the cost of depth
+  PASS  node counts k=1..6                             all six match
+  PASS  successive growth ratios                       6.84 6.96 5.36 5.20 5.17
+  PASS  settled fit over k>=3                          csv 19.1*5.236^k vs paper 19.1*5.24^k
+  PASS  compile times k=1..6                           all six match
+
+Section 6.4 — deployed gates
+  PASS  pls irreversible/k=1                           csv 1.009 vs paper 1.009
+  PASS  expo irreversible/k=1                          csv 1.009 vs paper 1.009
+  PASS  opt irreversible/k=1                           csv 1.009 vs paper 1.009
+  PASS  pls irreversible/k=2                           csv 1.013 vs paper 1.013
+  PASS  expo irreversible/k=2                          csv 1.013 vs paper 1.013
+  PASS  opt irreversible/k=2                           csv 1.009 vs paper 1.009
+  PASS  pls irreversible/k=3                           csv 1.021 vs paper 1.021
+  PASS  expo irreversible/k=3                          csv 1.028 vs paper 1.028
+  PASS  opt irreversible/k=3                           csv 1.010 vs paper 1.010
+  PASS  pls recoverable/k=1                            csv 1.002 vs paper 1.002
+  PASS  expo recoverable/k=1                           csv 1.002 vs paper 1.002
+  PASS  opt recoverable/k=1                            csv 1.002 vs paper 1.002
+  PASS  pls recoverable/k=2                            csv 0.883 vs paper 0.883
+  PASS  expo recoverable/k=2                           csv 0.843 vs paper 0.843
+  PASS  opt recoverable/k=2                            csv 0.503 vs paper 0.503
+  PASS  pls recoverable/k=3                            csv 0.837 vs paper 0.837
+  PASS  expo recoverable/k=3                           csv 0.777 vs paper 0.777
+  PASS  opt recoverable/k=3                            csv 0.347 vs paper 0.347
+  PASS  value-aware gate k=1                           csv 1.323 vs paper 1.323
+  PASS  value-aware gate k=2                           csv 0.972 vs paper 0.972
+  PASS  value-aware gate k=3                           csv 0.771 vs paper 0.771
+  PASS  value-aware gate has no irreversible rows      0 such rows; the paper leaves those cells empty
+  PASS  PLS 49/irreversible/k=1                        csv 1.020 vs paper 1.020
+  PASS  PLS 49/irreversible/k=2                        csv 1.024 vs paper 1.024
+  PASS  PLS 49/irreversible/k=3                        csv 1.032 vs paper 1.032
+  PASS  PLS 49/recoverable/k=1                         csv 1.026 vs paper 1.026
+  PASS  PLS 49/recoverable/k=2                         csv 0.927 vs paper 0.927
+  PASS  PLS 49/recoverable/k=3                         csv 0.861 vs paper 0.861
+  PASS  PLS 81/irreversible/k=1                        csv 1.029 vs paper 1.029
+  PASS  PLS 81/irreversible/k=2                        csv 1.033 vs paper 1.033
+  PASS  PLS 81/irreversible/k=3                        csv 1.040 vs paper 1.040
+  PASS  PLS 81/recoverable/k=1                         csv 1.060 vs paper 1.060
+  PASS  PLS 81/recoverable/k=2                         csv 0.960 vs paper 0.960
+  PASS  PLS 81/recoverable/k=3                         csv 0.892 vs paper 0.892
+  PASS  PLS 225/irreversible/k=1                       csv 1.055 vs paper 1.055
+  PASS  PLS 225/irreversible/k=2                       csv 1.059 vs paper 1.059
+  PASS  PLS 225/irreversible/k=3                       csv 1.067 vs paper 1.067
+  PASS  PLS 225/recoverable/k=1                        csv 1.151 vs paper 1.151
+  PASS  PLS 225/recoverable/k=2                        csv 1.053 vs paper 1.053
+  PASS  PLS 225/recoverable/k=3                        csv 0.986 vs paper 0.986
+  PASS  PLS 441/irreversible/k=1                       csv 1.083 vs paper 1.083
+  PASS  PLS 441/irreversible/k=2                       csv 1.087 vs paper 1.087
+  PASS  PLS 441/irreversible/k=3                       csv 1.095 vs paper 1.095
+  PASS  PLS 441 states, recoverable absent             absent, as the paper says
+  PASS  ascent floor b (§6.6)                          csv [0.25, 0.45] vs paper [0.25, 0.45], with the floor b >= 0.25
+  PASS  k-step comparator k=1                          csv 1.002 vs paper 1.002
+  PASS  k-step comparator k=2                          csv 0.504 vs paper 0.504
+  PASS  k-step comparator k=3                          csv 0.347 vs paper 0.347
+
+Section 6.5 — the recoverable bracket
+  PASS  number of measurements                         csv 48 vs paper 48
+  PASS  width chain r=0.3 k=2                          csv [2.237,2.243] = paper minus ln2/k; the stored run predates the ln4/k restatement of Corollary 1, so stored widths are the paper's minus ln2/k
+  PASS  width chain r=0.3 k=3                          csv [2.098,2.124] = paper minus ln2/k; the stored run predates the ln4/k restatement of Corollary 1, so stored widths are the paper's minus ln2/k
+  PASS  width chain r=0.6 k=2                          csv [1.536,1.550] = paper minus ln2/k; the stored run predates the ln4/k restatement of Corollary 1, so stored widths are the paper's minus ln2/k
+  PASS  width chain r=0.6 k=3                          csv [1.385,1.429] = paper minus ln2/k; the stored run predates the ln4/k restatement of Corollary 1, so stored widths are the paper's minus ln2/k
+  PASS  width grid r=0.25 k=2                          csv [2.424,2.426] = paper minus ln2/k; the stored run predates the ln4/k restatement of Corollary 1, so stored widths are the paper's minus ln2/k
+  PASS  width grid r=0.25 k=3                          csv [2.294,2.308] = paper minus ln2/k; the stored run predates the ln4/k restatement of Corollary 1, so stored widths are the paper's minus ln2/k
+  PASS  width grid r=0.45 k=2                          csv [1.833,1.838] = paper minus ln2/k; the stored run predates the ln4/k restatement of Corollary 1, so stored widths are the paper's minus ln2/k
+  PASS  width grid r=0.45 k=3                          csv [1.697,1.719] = paper minus ln2/k; the stored run predates the ln4/k restatement of Corollary 1, so stored widths are the paper's minus ln2/k
+    the ln2/k shift, checked by solving W(k) = A/k + B:
+      chain r=.30 p=.28  A=0.7642 (>=ln2? yes)  B=1.8589 vs ln(kappa/qhat)=1.8847
+      chain r=.60 p=.40  A=0.8027 (>=ln2? yes)  B=1.1433 vs ln(kappa/qhat)=1.1822
+      grid  r=.25 p=.30  A=0.7344 (>=ln2? yes)  B=2.0579 vs ln(kappa/qhat)=2.0733
+      grid  r=.45 p=.40  A=0.7555 (>=ln2? yes)  B=1.4584 vs ln(kappa/qhat)=1.4823
+  PASS  width formula consistency                      every instance has A >= ln 2, so the ln2/k shift is exact
+  PASS  every measurement inside its bracket           48 of 48
+  PASS  gap to the upper bound                         csv [0.001,0.030] vs paper [0.001,0.03]
+
+86 pass, 0 fail, 0 skipped

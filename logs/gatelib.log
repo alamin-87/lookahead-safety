@@ -1,0 +1,10 @@
+$ /usr/bin/python3 gatelib.py
+# from code/, ok, 28.1s
+
+gather against the dense recursion, random MDP:
+  fixed policy:  dense 0.998879816332  gather 0.998879816332  gap 0.00e+00
+  optimal:       dense 0.186175392322  gather 0.186175392322  gap 0.00e+00
+
+Section 6.4, chain family, the two rows this reproduces:
+  k=2: 0.514 0.514 0.620   paper says 0.514 0.514 0.620   ok
+  k=3: 0.358 0.358 0.387   paper says 0.358 0.358 0.387   ok

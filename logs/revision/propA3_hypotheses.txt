@@ -1,0 +1,558 @@
+
+===== cell88_propA3_delta_t0 start Tue Nov 24 12:02:16 2026 =====
+read results/dichotomy/cells.csv: 246 rows, columns ['fam', 'H', 'W', 'r', 'p', 'k', 'v', 'usable', 'slope_all', 'slope_last', 'eta_coef', '_seconds', 'grid', 'irrev', 'regime', 'pred', 'lnS_json']
+usable cells per (regime, fam, k): {('irreversible', 'chain', 1): 27, ('irreversible', 'chain', 2): 27, ('irreversible', 'chain', 3): 27, ('irreversible', 'grid', 1): 6, ('irreversible', 'grid', 2): 6, ('irreversible', 'grid', 3): 6, ('recoverable', 'chain', 1): 29, ('recoverable', 'chain', 2): 29, ('recoverable', 'chain', 3): 29, ('recoverable', 'grid', 1): 20, ('recoverable', 'grid', 2): 20, ('recoverable', 'grid', 3): 20}
+read results/dichotomy_rescaled/rescaled.csv: 246 rows, columns ['fam', 'H', 'W', 'r', 'p', 'grid', 'k', 'regime', 'tau', 'T_first', 'T_last', 'status', 'slope_last', 'slope_four', 'lnS', 'seconds']
+   chain: wide_chain 40907965 (scripts/cell023.py) [builders.csv]: max |dlnS| on 4 stored instances = 2.93e-08
+>> chain: using wide_chain 40907965 (scripts/cell023.py) [builders.csv]
+   grid: grid_r 4a149aae (code/section6_4_three_action.py) [builders.csv]: max |dlnS| on 4 stored instances = 2.90e-08
+>> grid: using grid_r 4a149aae (code/section6_4_three_action.py) [builders.csv]
+irreversible cells: 99
+[1/99] chain H=6.0 W=4.0 r=0.0 p=0.02 k=1 tau=500.0 qhat=0.0100: delta at T=2000/4000 0.0287 / 1.59e-05; qhat t0 <= S: True / True; margin over A.3 bound: 3.127 / 3.252
+[2/99] chain H=6.0 W=4.0 r=0.0 p=0.02 k=2 tau=400.0 qhat=0.0100: delta at T=2000/4000 0.0101 / 2.98e-06; qhat t0 <= S: True / True; margin over A.3 bound: 2.505 / 2.613
+[3/99] chain H=6.0 W=4.0 r=0.0 p=0.02 k=3 tau=300.0 qhat=0.0100: delta at T=2000/4000 0.00268 / 4.2e-07; qhat t0 <= S: True / True; margin over A.3 bound: 2.348 / 2.428
+[4/99] chain H=6.0 W=4.0 r=0.0 p=0.03 k=1 tau=333.3 qhat=0.0150: delta at T=2000/4000 0.000804 / 3.05e-09; qhat t0 <= S: True / True; margin over A.3 bound: 3.204 / 3.299
+[5/99] chain H=6.0 W=4.0 r=0.0 p=0.03 k=2 tau=266.7 qhat=0.0150: delta at T=2000/4000 0.000196 / 3.87e-10; qhat t0 <= S: True / True; margin over A.3 bound: 2.576 / 2.649
+[6/99] chain H=6.0 W=4.0 r=0.0 p=0.03 k=3 tau=200.0 qhat=0.0150: delta at T=2000/4000 3.61e-05 / 3.69e-11; qhat t0 <= S: True / True; margin over A.3 bound: 2.401 / 2.455
+[7/99] chain H=6.0 W=4.0 r=0.0 p=0.04 k=1 tau=250.0 qhat=0.0200: delta at T=2000/4000 1.49e-05 / 3.61e-13; qhat t0 <= S: True / True; margin over A.3 bound: 3.252 / 3.321
+[8/99] chain H=6.0 W=4.0 r=0.0 p=0.04 k=2 tau=200.0 qhat=0.0200: delta at T=2000/4000 2.76e-06 / 3.45e-14; qhat t0 <= S: True / True; margin over A.3 bound: 2.613 / 2.666
+[9/99] chain H=6.0 W=4.0 r=0.0 p=0.04 k=3 tau=150.0 qhat=0.0200: delta at T=2000/4000 3.86e-07 / 2.48e-15; qhat t0 <= S: True / True; margin over A.3 bound: 2.428 / 2.468
+[10/99] chain H=6.0 W=4.0 r=0.0 p=0.05 k=1 tau=200.0 qhat=0.0250: delta at T=2000/4000 2.13e-07 / 3.18e-17; qhat t0 <= S: True / True; margin over A.3 bound: 3.280 / 3.334
+[11/99] chain H=6.0 W=4.0 r=0.0 p=0.05 k=2 tau=160.0 qhat=0.0250: delta at T=2000/4000 3.19e-08 / 2.43e-18; qhat t0 <= S: True / True; margin over A.3 bound: 2.635 / 2.677
+[12/99] chain H=6.0 W=4.0 r=0.0 p=0.05 k=3 tau=120.0 qhat=0.0250: delta at T=2000/4000 3.59e-09 / 1.4e-19; qhat t0 <= S: True / True; margin over A.3 bound: 2.444 / 2.476
+[13/99] chain H=6.0 W=4.0 r=0.0 p=0.06 k=1 tau=166.7 qhat=0.0300: delta at T=2000/4000 2.56e-09 / 2.27e-21; qhat t0 <= S: True / True; margin over A.3 bound: 3.299 / 3.343
+[14/99] chain H=6.0 W=4.0 r=0.0 p=0.06 k=2 tau=133.3 qhat=0.0300: delta at T=2000/4000 3.21e-10 / 1.45e-22; qhat t0 <= S: True / True; margin over A.3 bound: 2.649 / 2.684
+[15/99] chain H=6.0 W=4.0 r=0.0 p=0.06 k=3 tau=100.0 qhat=0.0300: delta at T=2000/4000 3.01e-11 / 6.9e-24; qhat t0 <= S: True / True; margin over A.3 bound: 2.454 / 2.481
+[16/99] chain H=6.0 W=4.0 r=0.0 p=0.07 k=1 tau=142.9 qhat=0.0350: delta at T=2000/4000 2.7e-11 / 1.38e-25; qhat t0 <= S: True / True; margin over A.3 bound: 3.312 / 3.349
+[17/99] chain H=6.0 W=4.0 r=0.0 p=0.07 k=2 tau=114.3 qhat=0.0350: delta at T=2000/4000 2.9e-12 / 7.51e-27; qhat t0 <= S: True / True; margin over A.3 bound: 2.659 / 2.689
+[18/99] chain H=6.0 W=4.0 r=0.0 p=0.07 k=3 tau=85.7 qhat=0.0350: delta at T=2000/4000 2.34e-13 / 3.07e-28; qhat t0 <= S: True / True; margin over A.3 bound: 2.462 / 2.484
+[19/99] chain H=6.0 W=4.0 r=0.0 p=0.08 k=1 tau=125.0 qhat=0.0400: delta at T=2000/4000 2.57e-13 / 7.33e-30; qhat t0 <= S: True / True; margin over A.3 bound: 3.321 / 3.354
+[20/99] chain H=6.0 W=4.0 r=0.0 p=0.08 k=2 tau=100.0 qhat=0.0400: delta at T=2000/4000 2.41e-14 / 3.48e-31; qhat t0 <= S: True / True; margin over A.3 bound: 2.666 / 2.692
+[21/99] chain H=6.0 W=4.0 r=0.0 p=0.08 k=3 tau=75.0 qhat=0.0400: delta at T=2000/4000 1.7e-15 / 1.24e-32; qhat t0 <= S: True / True; margin over A.3 bound: 2.467 / 2.487
+[22/99] chain H=6.0 W=4.0 r=0.0 p=0.1 k=1 tau=100.0 qhat=0.0500: delta at T=2000/4000 1.82e-17 / 1.48e-38; qhat t0 <= S: True / True; margin over A.3 bound: 3.334 / 3.360
+[23/99] chain H=6.0 W=4.0 r=0.0 p=0.1 k=2 tau=80.0 qhat=0.0500: delta at T=2000/4000 1.36e-18 / 5.59e-40; qhat t0 <= S: True / True; margin over A.3 bound: 2.677 / 2.697
+[24/99] chain H=6.0 W=4.0 r=0.0 p=0.1 k=3 tau=60.0 qhat=0.0500: delta at T=2000/4000 7.61e-20 / 1.58e-41; qhat t0 <= S: True / True; margin over A.3 bound: 2.475 / 2.491
+[25/99] chain H=6.0 W=4.0 r=0.0 p=0.12 k=1 tau=83.3 qhat=0.0600: delta at T=2000/4000 9.84e-22 / 2.05e-47; qhat t0 <= S: True / True; margin over A.3 bound: 3.343 / 3.365
+[26/99] chain H=6.0 W=4.0 r=0.0 p=0.12 k=2 tau=66.7 qhat=0.0600: delta at T=2000/4000 6.08e-23 / 6.39e-49; qhat t0 <= S: True / True; margin over A.3 bound: 2.684 / 2.701
+[27/99] chain H=6.0 W=4.0 r=0.0 p=0.12 k=3 tau=50.0 qhat=0.0600: delta at T=2000/4000 2.82e-24 / 1.49e-50; qhat t0 <= S: True / True; margin over A.3 bound: 2.481 / 2.494
+[28/99] chain H=8.0 W=4.0 r=0.0 p=0.02 k=1 tau=700.0 qhat=0.0100: delta at T=2000/4000 0.129 / 0.000243; qhat t0 <= S: True / True; margin over A.3 bound: 3.093 / 3.194
+[29/99] chain H=8.0 W=4.0 r=0.0 p=0.02 k=2 tau=600.0 qhat=0.0100: delta at T=2000/4000 0.0661 / 6.79e-05; qhat t0 <= S: True / True; margin over A.3 bound: 2.408 / 2.557
+[30/99] chain H=8.0 W=4.0 r=0.0 p=0.02 k=3 tau=500.0 qhat=0.0100: delta at T=2000/4000 0.0287 / 1.59e-05; qhat t0 <= S: True / True; margin over A.3 bound: 2.241 / 2.374
+[31/99] chain H=8.0 W=4.0 r=0.0 p=0.03 k=1 tau=466.7 qhat=0.0150: delta at T=2000/4000 0.00731 / 1.01e-07; qhat t0 <= S: True / True; margin over A.3 bound: 3.127 / 3.262
+[32/99] chain H=8.0 W=4.0 r=0.0 p=0.03 k=2 tau=400.0 qhat=0.0150: delta at T=2000/4000 0.00265 / 1.93e-08; qhat t0 <= S: True / True; margin over A.3 bound: 2.500 / 2.613
+[33/99] chain H=8.0 W=4.0 r=0.0 p=0.03 k=3 tau=333.3 qhat=0.0150: delta at T=2000/4000 0.000804 / 3.05e-09; qhat t0 <= S: True / True; margin over A.3 bound: 2.327 / 2.419
+[34/99] chain H=8.0 W=4.0 r=0.0 p=0.04 k=1 tau=350.0 qhat=0.0200: delta at T=2000/4000 0.00023 / 2.11e-11; qhat t0 <= S: True / True; margin over A.3 bound: 3.194 / 3.294
+[35/99] chain H=8.0 W=4.0 r=0.0 p=0.04 k=2 tau=300.0 qhat=0.0200: delta at T=2000/4000 6.4e-05 / 3.02e-12; qhat t0 <= S: True / True; margin over A.3 bound: 2.557 / 2.640
+[36/99] chain H=8.0 W=4.0 r=0.0 p=0.04 k=3 tau=250.0 qhat=0.0200: delta at T=2000/4000 1.49e-05 / 3.61e-13; qhat t0 <= S: True / True; margin over A.3 bound: 2.374 / 2.442
+[37/99] chain H=8.0 W=4.0 r=0.0 p=0.05 k=1 tau=280.0 qhat=0.0250: delta at T=2000/4000 5.07e-06 / 2.89e-15; qhat t0 <= S: True / True; margin over A.3 bound: 3.235 / 3.313
+[38/99] chain H=8.0 W=4.0 r=0.0 p=0.05 k=2 tau=240.0 qhat=0.0250: delta at T=2000/4000 1.14e-06 / 3.32e-16; qhat t0 <= S: True / True; margin over A.3 bound: 2.591 / 2.656
+[39/99] chain H=8.0 W=4.0 r=0.0 p=0.05 k=3 tau=200.0 qhat=0.0250: delta at T=2000/4000 2.13e-07 / 3.18e-17; qhat t0 <= S: True / True; margin over A.3 bound: 2.401 / 2.455
+[40/99] chain H=8.0 W=4.0 r=0.0 p=0.06 k=1 tau=233.3 qhat=0.0300: delta at T=2000/4000 8.72e-08 / 2.98e-19; qhat t0 <= S: True / True; margin over A.3 bound: 3.262 / 3.326
+[41/99] chain H=8.0 W=4.0 r=0.0 p=0.06 k=2 tau=200.0 qhat=0.0300: delta at T=2000/4000 1.64e-08 / 2.85e-20; qhat t0 <= S: True / True; margin over A.3 bound: 2.613 / 2.666
+[42/99] chain H=8.0 W=4.0 r=0.0 p=0.06 k=3 tau=166.7 qhat=0.0300: delta at T=2000/4000 2.56e-09 / 2.27e-21; qhat t0 <= S: True / True; margin over A.3 bound: 2.419 / 2.464
+[43/99] chain H=8.0 W=4.0 r=0.0 p=0.07 k=1 tau=200.0 qhat=0.0350: delta at T=2000/4000 1.25e-09 / 2.48e-23; qhat t0 <= S: True / True; margin over A.3 bound: 3.280 / 3.334
+[44/99] chain H=8.0 W=4.0 r=0.0 p=0.07 k=2 tau=171.4 qhat=0.0350: delta at T=2000/4000 2.01e-10 / 2.03e-24; qhat t0 <= S: True / True; margin over A.3 bound: 2.628 / 2.674
+[45/99] chain H=8.0 W=4.0 r=0.0 p=0.07 k=3 tau=142.9 qhat=0.0350: delta at T=2000/4000 2.7e-11 / 1.38e-25; qhat t0 <= S: True / True; margin over A.3 bound: 2.432 / 2.470
+[46/99] chain H=8.0 W=4.0 r=0.0 p=0.08 k=1 tau=175.0 qhat=0.0400: delta at T=2000/4000 1.56e-11 / 1.73e-27; qhat t0 <= S: True / True; margin over A.3 bound: 3.294 / 3.341
+[47/99] chain H=8.0 W=4.0 r=0.0 p=0.08 k=2 tau=150.0 qhat=0.0400: delta at T=2000/4000 2.19e-12 / 1.24e-28; qhat t0 <= S: True / True; margin over A.3 bound: 2.640 / 2.679
+[48/99] chain H=8.0 W=4.0 r=0.0 p=0.08 k=3 tau=125.0 qhat=0.0400: delta at T=2000/4000 2.57e-13 / 7.33e-30; qhat t0 <= S: True / True; margin over A.3 bound: 2.441 / 2.474
+[49/99] chain H=8.0 W=4.0 r=0.0 p=0.1 k=1 tau=140.0 qhat=0.0500: delta at T=2000/4000 1.73e-15 / 5.57e-36; qhat t0 <= S: True / True; margin over A.3 bound: 3.313 / 3.350
+[50/99] chain H=8.0 W=4.0 r=0.0 p=0.1 k=2 tau=120.0 qhat=0.0500: delta at T=2000/4000 1.94e-16 / 3.15e-37; qhat t0 <= S: True / True; margin over A.3 bound: 2.656 / 2.687
+[51/99] chain H=8.0 W=4.0 r=0.0 p=0.1 k=3 tau=100.0 qhat=0.0500: delta at T=2000/4000 1.82e-17 / 1.48e-38; qhat t0 <= S: True / True; margin over A.3 bound: 2.455 / 2.481
+[52/99] chain H=8.0 W=4.0 r=0.0 p=0.12 k=1 tau=116.7 qhat=0.0600: delta at T=2000/4000 1.37e-19 / 1.13e-44; qhat t0 <= S: True / True; margin over A.3 bound: 3.326 / 3.356
+[53/99] chain H=8.0 W=4.0 r=0.0 p=0.12 k=2 tau=100.0 qhat=0.0600: delta at T=2000/4000 1.27e-20 / 5.27e-46; qhat t0 <= S: True / True; margin over A.3 bound: 2.666 / 2.692
+[54/99] chain H=8.0 W=4.0 r=0.0 p=0.12 k=3 tau=83.3 qhat=0.0600: delta at T=2000/4000 9.84e-22 / 2.05e-47; qhat t0 <= S: True / True; margin over A.3 bound: 2.463 / 2.485
+[55/99] chain H=10.0 W=4.0 r=0.0 p=0.02 k=1 tau=900.0 qhat=0.0100: delta at T=2000/4000 0.332 / 0.00201; qhat t0 <= S: True / True; margin over A.3 bound: 3.191 / 3.133
+[56/99] chain H=10.0 W=4.0 r=0.0 p=0.02 k=2 tau=800.0 qhat=0.0100: delta at T=2000/4000 0.219 / 0.000745; qhat t0 <= S: True / True; margin over A.3 bound: 2.354 / 2.498
+[57/99] chain H=10.0 W=4.0 r=0.0 p=0.02 k=3 tau=700.0 qhat=0.0100: delta at T=2000/4000 0.129 / 0.000243; qhat t0 <= S: True / True; margin over A.3 bound: 2.148 / 2.317
+[58/99] chain H=10.0 W=4.0 r=0.0 p=0.03 k=1 tau=600.0 qhat=0.0150: delta at T=2000/4000 0.0364 / 1.81e-06; qhat t0 <= S: True / True; margin over A.3 bound: 3.066 / 3.223
+[59/99] chain H=10.0 W=4.0 r=0.0 p=0.03 k=2 tau=533.3 qhat=0.0150: delta at T=2000/4000 0.0174 / 4.57e-07; qhat t0 <= S: True / True; margin over A.3 bound: 2.423 / 2.575
+[60/99] chain H=10.0 W=4.0 r=0.0 p=0.03 k=3 tau=466.7 qhat=0.0150: delta at T=2000/4000 0.00731 / 1.01e-07; qhat t0 <= S: True / True; margin over A.3 bound: 2.250 / 2.383
+[61/99] chain H=10.0 W=4.0 r=0.0 p=0.04 k=1 tau=450.0 qhat=0.0200: delta at T=2000/4000 0.00193 / 6.6e-10; qhat t0 <= S: True / True; margin over A.3 bound: 3.133 / 3.266
+[62/99] chain H=10.0 W=4.0 r=0.0 p=0.04 k=2 tau=400.0 qhat=0.0200: delta at T=2000/4000 0.000712 / 1.26e-10; qhat t0 <= S: True / True; margin over A.3 bound: 2.498 / 2.613
+[63/99] chain H=10.0 W=4.0 r=0.0 p=0.04 k=3 tau=350.0 qhat=0.0200: delta at T=2000/4000 0.00023 / 2.11e-11; qhat t0 <= S: True / True; margin over A.3 bound: 2.317 / 2.415
+[64/99] chain H=10.0 W=4.0 r=0.0 p=0.05 k=1 tau=360.0 qhat=0.0250: delta at T=2000/4000 6.49e-05 / 1.41e-13; qhat t0 <= S: True / True; margin over A.3 bound: 3.187 / 3.291
+[65/99] chain H=10.0 W=4.0 r=0.0 p=0.05 k=2 tau=320.0 qhat=0.0250: delta at T=2000/4000 1.94e-05 / 2.16e-14; qhat t0 <= S: True / True; margin over A.3 bound: 2.545 / 2.634
+[66/99] chain H=10.0 W=4.0 r=0.0 p=0.05 k=3 tau=280.0 qhat=0.0250: delta at T=2000/4000 5.07e-06 / 2.89e-15; qhat t0 <= S: True / True; margin over A.3 bound: 2.357 / 2.434
+[67/99] chain H=10.0 W=4.0 r=0.0 p=0.06 k=1 tau=300.0 qhat=0.0300: delta at T=2000/4000 1.59e-06 / 2.1e-17; qhat t0 <= S: True / True; margin over A.3 bound: 3.223 / 3.308
+[68/99] chain H=10.0 W=4.0 r=0.0 p=0.06 k=2 tau=266.7 qhat=0.0300: delta at T=2000/4000 3.98e-07 / 2.68e-18; qhat t0 <= S: True / True; margin over A.3 bound: 2.575 / 2.649
+[69/99] chain H=10.0 W=4.0 r=0.0 p=0.06 k=3 tau=233.3 qhat=0.0300: delta at T=2000/4000 8.72e-08 / 2.98e-19; qhat t0 <= S: True / True; margin over A.3 bound: 2.383 / 2.446
+[70/99] chain H=10.0 W=4.0 r=0.0 p=0.07 k=1 tau=257.1 qhat=0.0350: delta at T=2000/4000 3.1e-08 / 2.39e-21; qhat t0 <= S: True / True; margin over A.3 bound: 3.248 / 3.319
+[71/99] chain H=10.0 W=4.0 r=0.0 p=0.07 k=2 tau=228.6 qhat=0.0350: delta at T=2000/4000 6.65e-09 / 2.6e-22; qhat t0 <= S: True / True; margin over A.3 bound: 2.597 / 2.659
+[72/99] chain H=10.0 W=4.0 r=0.0 p=0.07 k=3 tau=200.0 qhat=0.0350: delta at T=2000/4000 1.25e-09 / 2.48e-23; qhat t0 <= S: True / True; margin over A.3 bound: 2.401 / 2.455
+[73/99] chain H=10.0 W=4.0 r=0.0 p=0.08 k=1 tau=225.0 qhat=0.0400: delta at T=2000/4000 5.04e-10 / 2.19e-25; qhat t0 <= S: True / True; margin over A.3 bound: 3.266 / 3.328
+[74/99] chain H=10.0 W=4.0 r=0.0 p=0.08 k=2 tau=200.0 qhat=0.0400: delta at T=2000/4000 9.47e-11 / 2.08e-26; qhat t0 <= S: True / True; margin over A.3 bound: 2.613 / 2.666
+[75/99] chain H=10.0 W=4.0 r=0.0 p=0.08 k=3 tau=175.0 qhat=0.0400: delta at T=2000/4000 1.56e-11 / 1.73e-27; qhat t0 <= S: True / True; margin over A.3 bound: 2.415 / 2.462
+[76/99] chain H=10.0 W=4.0 r=0.0 p=0.1 k=1 tau=180.0 qhat=0.0500: delta at T=2000/4000 8.84e-14 / 1.12e-33; qhat t0 <= S: True / True; margin over A.3 bound: 3.291 / 3.340
+[77/99] chain H=10.0 W=4.0 r=0.0 p=0.1 k=2 tau=160.0 qhat=0.0500: delta at T=2000/4000 1.32e-14 / 8.43e-35; qhat t0 <= S: True / True; margin over A.3 bound: 2.634 / 2.677
+[78/99] chain H=10.0 W=4.0 r=0.0 p=0.1 k=3 tau=140.0 qhat=0.0500: delta at T=2000/4000 1.73e-15 / 5.57e-36; qhat t0 <= S: True / True; margin over A.3 bound: 2.434 / 2.471
+[79/99] chain H=10.0 W=4.0 r=0.0 p=0.12 k=1 tau=150.0 qhat=0.0600: delta at T=2000/4000 1.02e-17 / 3.32e-42; qhat t0 <= S: True / True; margin over A.3 bound: 3.308 / 3.348
+[80/99] chain H=10.0 W=4.0 r=0.0 p=0.12 k=2 tau=133.3 qhat=0.0600: delta at T=2000/4000 1.26e-18 / 2.07e-43; qhat t0 <= S: True / True; margin over A.3 bound: 2.649 / 2.684
+[81/99] chain H=10.0 W=4.0 r=0.0 p=0.12 k=3 tau=116.7 qhat=0.0600: delta at T=2000/4000 1.37e-19 / 1.13e-44; qhat t0 <= S: True / True; margin over A.3 bound: 2.446 / 2.477
+[82/99] grid  n=7.0 r=0.0 p=0.12 k=1 tau=83.3 qhat=0.0600: delta at T=2000/4000 9.84e-22 / 2.05e-47; qhat t0 <= S: True / True; margin over A.3 bound: 3.343 / 3.365
+[83/99] grid  n=7.0 r=0.0 p=0.12 k=2 tau=66.7 qhat=0.0600: delta at T=2000/4000 6.08e-23 / 6.39e-49; qhat t0 <= S: True / True; margin over A.3 bound: 2.684 / 2.701
+[84/99] grid  n=7.0 r=0.0 p=0.12 k=3 tau=50.0 qhat=0.0600: delta at T=2000/4000 2.82e-24 / 1.49e-50; qhat t0 <= S: True / True; margin over A.3 bound: 2.481 / 2.494
+[85/99] grid  n=7.0 r=0.0 p=0.18 k=1 tau=55.6 qhat=0.0900: delta at T=2000/4000 4.54e-35 / 7.85e-75; qhat t0 <= S: True / True; margin over A.3 bound: 3.358 / 3.372
+[86/99] grid  n=7.0 r=0.0 p=0.18 k=2 tau=44.4 qhat=0.0900: delta at T=2000/4000 1.82e-36 / 1.58e-76; qhat t0 <= S: True / True; margin over A.3 bound: 2.695 / 2.706
+[87/99] grid  n=7.0 r=0.0 p=0.18 k=3 tau=33.3 qhat=0.0900: delta at T=2000/4000 5.48e-38 / 2.39e-78; qhat t0 <= S: True / True; margin over A.3 bound: 2.489 / 2.498
+[88/99] grid  n=7.0 r=0.0 p=0.25 k=1 tau=40.0 qhat=0.1250: delta at T=2000/4000 1.81e-51 / 2.91e-108; qhat t0 <= S: True / True; margin over A.3 bound: 3.366 / 3.376
+[89/99] grid  n=7.0 r=0.0 p=0.25 k=2 tau=32.0 qhat=0.1250: delta at T=2000/4000 5.04e-53 / 4.07e-110; qhat t0 <= S: True / True; margin over A.3 bound: 2.701 / 2.710
+[90/99] grid  n=7.0 r=0.0 p=0.25 k=3 tau=24.0 qhat=0.1250: delta at T=2000/4000 1.05e-54 / 4.26e-112; qhat t0 <= S: True / True; margin over A.3 bound: 2.494 / 2.500
+[91/99] grid  n=9.0 r=0.0 p=0.12 k=1 tau=116.7 qhat=0.0600: delta at T=2000/4000 1.37e-19 / 1.13e-44; qhat t0 <= S: True / True; margin over A.3 bound: 3.326 / 3.356
+[92/99] grid  n=9.0 r=0.0 p=0.12 k=2 tau=100.0 qhat=0.0600: delta at T=2000/4000 1.27e-20 / 5.27e-46; qhat t0 <= S: True / True; margin over A.3 bound: 2.666 / 2.692
+[93/99] grid  n=9.0 r=0.0 p=0.12 k=3 tau=83.3 qhat=0.0600: delta at T=2000/4000 9.84e-22 / 2.05e-47; qhat t0 <= S: True / True; margin over A.3 bound: 2.463 / 2.485
+[94/99] grid  n=9.0 r=0.0 p=0.18 k=1 tau=77.8 qhat=0.0900: delta at T=2000/4000 1.5e-32 / 1.03e-71; qhat t0 <= S: True / True; margin over A.3 bound: 3.346 / 3.366
+[95/99] grid  n=9.0 r=0.0 p=0.18 k=2 tau=66.7 qhat=0.0900: delta at T=2000/4000 9.04e-34 / 3.12e-73; qhat t0 <= S: True / True; margin over A.3 bound: 2.684 / 2.701
+[96/99] grid  n=9.0 r=0.0 p=0.18 k=3 tau=55.6 qhat=0.0900: delta at T=2000/4000 4.54e-35 / 7.85e-75; qhat t0 <= S: True / True; margin over A.3 bound: 2.478 / 2.492
+[97/99] grid  n=9.0 r=0.0 p=0.25 k=1 tau=56.0 qhat=0.1250: delta at T=2000/4000 1.24e-48 / 7.95e-105; qhat t0 <= S: True / True; margin over A.3 bound: 3.357 / 3.372
+[98/99] grid  n=9.0 r=0.0 p=0.25 k=2 tau=48.0 qhat=0.1250: delta at T=2000/4000 5.18e-50 / 1.67e-106; qhat t0 <= S: True / True; margin over A.3 bound: 2.693 / 2.706
+[99/99] grid  n=9.0 r=0.0 p=0.25 k=3 tau=40.0 qhat=0.1250: delta at T=2000/4000 1.81e-51 / 2.91e-108; qhat t0 <= S: True / True; margin over A.3 bound: 2.486 / 2.496
+
+====================================================================================================
+R2-Mo4. Proposition A.3 hypotheses at t0 = T/2, eta = 1e-3: counts of cells meeting each, per family, k, T
+====================================================================================================
+  table   fam  k   n  delta_max  delta_median  delta_lt_0_8  discharged  qt0_le_S  hyp_qt0_ok  horizon_ok  T_ge_4tau  margin_min
+arrival chain  1 108  4.402e-17     5.605e-68           108         108       108         108         108        108       3.334
+arrival chain  2 108  4.114e-14     9.133e-61           108         108       108         108         108        108       2.666
+arrival chain  3 108  3.945e-11     7.906e-51           108         108       108         108         108        108       2.454
+arrival  grid  1  24  1.391e-17     1.337e-55            24          24        24          24           0         24       3.334
+arrival  grid  2  24  1.639e-14     4.415e-48            24          24        24          24           0         24       2.666
+arrival  grid  3  24  1.983e-11     1.477e-40            24          24        24          24           0         24       2.453
+  fixed chain  1 108     0.9989     0.0002364           100         107       108         108          70         70       3.063
+  fixed chain  2 108      0.996     6.594e-05           102         107       108         108          74         74       2.349
+  fixed chain  3 108     0.9863     1.536e-05           105         105       108         108          83         83        2.07
+  fixed  grid  1  24   0.006378     1.477e-21            24          24        24          24           0         24       3.126
+  fixed  grid  2  24   0.002246     1.128e-22            24          24        24          24           0         24       2.498
+  fixed  grid  3  24  0.0006604     7.135e-24            24          24        24          24           0         24       2.325
+
+main-table horizons, per T:
+  fam  k    T  n  delta_max  n_delta_lt_0_8  n_qt0_le_S  n_horizon_ok  n_T_ge_4tau
+chain  1  500 27     0.9989              20          27             4            4
+chain  1 1000 27     0.9329              26          27            15           15
+chain  1 2000 27     0.3317              27          27            24           24
+chain  1 4000 27    0.00201              27          27            27           27
+chain  2  500 27      0.996              22          27             6            6
+chain  2 1000 27     0.8677              26          27            17           17
+chain  2 2000 27     0.2189              27          27            24           24
+chain  2 4000 27   0.000745              27          27            27           27
+chain  3  500 27     0.9863              24          27            10           10
+chain  3 1000 27     0.7629              27          27            20           20
+chain  3 2000 27     0.1289              27          27            26           26
+chain  3 4000 27  0.0002425              27          27            27           27
+ grid  1  500  6   0.006378               6           6             0            6
+ grid  1 1000  6  6.387e-08               6           6             0            6
+ grid  1 2000  6  1.369e-19               6           6             0            6
+ grid  1 4000  6  1.128e-44               6           6             0            6
+ grid  2  500  6   0.002246               6           6             0            6
+ grid  2 1000  6  1.169e-08               6           6             0            6
+ grid  2 2000  6  1.272e-20               6           6             0            6
+ grid  2 4000  6  5.271e-46               6           6             0            6
+ grid  3  500  6  0.0006604               6           6             0            6
+ grid  3 1000  6  1.782e-09               6           6             0            6
+ grid  3 2000  6  9.837e-22               6           6             0            6
+ grid  3 4000  6  2.052e-47               6           6             0            6
+
+cells failing delta < 0.8 or qhat t0 <= S (17):
+  fam  H  grid    p  k table    T  delta  discharged  qhat_t0     S  qt0_le_S
+chain  6   NaN 0.02  1 fixed  500 0.8922        True      2.5  1743      True
+chain  8   NaN 0.02  1 fixed  500 0.9863        True      2.5   501      True
+chain  8   NaN 0.02  2 fixed  500 0.9588        True      2.5 40.25      True
+chain  8   NaN 0.02  3 fixed  500 0.8922       False      2.5 16.14      True
+chain  8   NaN 0.03  1 fixed  500 0.9153        True     3.75  2653      True
+chain  8   NaN 0.03  2 fixed  500 0.8243        True     3.75 111.2      True
+chain 10   NaN 0.02  1 fixed  500 0.9989       False      2.5 102.5      True
+chain 10   NaN 0.02  1 fixed 1000 0.9329        True        5  3570      True
+chain 10   NaN 0.02  2 fixed  500  0.996       False      2.5 16.31      True
+chain 10   NaN 0.02  2 fixed 1000 0.8677        True        5 138.5      True
+chain 10   NaN 0.02  3 fixed  500 0.9863       False      2.5 8.148      True
+chain 10   NaN 0.03  1 fixed  500 0.9859        True     3.75  1027      True
+chain 10   NaN 0.03  2 fixed  500 0.9636        True     3.75 63.54      True
+chain 10   NaN 0.03  3 fixed  500 0.9153       False     3.75 23.32      True
+chain 10   NaN 0.04  1 fixed  500 0.9339        True        5  3559      True
+chain 10   NaN 0.04  2 fixed  500 0.8687        True        5   138      True
+chain 10   NaN 0.05  1 fixed  500 0.8229        True     6.25  7479      True
+
+Proposition A.3 bound vs measured lnS where its hypotheses hold: 792 cells, 0 with measured below the bound (none: consistent); margin min 2.070, median 2.667
+
+§6.2 main table, irreversible column: full mean vs cells meeting the hypotheses at BOTH T=2000 and T=4000
+  chain k=1: full mean 1.129 (n=27)   compliant mean 1.098 (n=24)   excluded: 3
+  chain k=2: full mean 1.104 (n=27)   compliant mean 1.081 (n=24)   excluded: 3
+  chain k=3: full mean 1.085 (n=27)   compliant mean 1.076 (n=26)   excluded: 1
+  grid  k=1: full mean 1.027 (n=6)   compliant mean 1.027 (n=6)   excluded: 0
+  grid  k=2: full mean 1.022 (n=6)   compliant mean 1.022 (n=6)   excluded: 0
+  grid  k=3: full mean 1.018 (n=6)   compliant mean 1.018 (n=6)   excluded: 0
+
+saved: results/checks/cell88_propA3_delta_t0.csv (792 rows), results/checks/cell88_propA3_delta_t0_compliant.csv, logs/cell88_propA3_delta_t0.txt
+===== cell88_propA3_delta_t0 end Tue Nov 24 12:02:49 2026 (0.0 min) =====
+
+===== cell88_propA3_delta_t0 start Tue Nov 24 13:06:50 2026 =====
+read results/dichotomy/cells.csv: 246 rows, columns ['fam', 'H', 'W', 'r', 'p', 'k', 'v', 'usable', 'slope_all', 'slope_last', 'eta_coef', '_seconds', 'grid', 'irrev', 'regime', 'pred', 'lnS_json']
+usable cells per (regime, fam, k): {('irreversible', 'chain', 1): 27, ('irreversible', 'chain', 2): 27, ('irreversible', 'chain', 3): 27, ('irreversible', 'grid', 1): 6, ('irreversible', 'grid', 2): 6, ('irreversible', 'grid', 3): 6, ('recoverable', 'chain', 1): 29, ('recoverable', 'chain', 2): 29, ('recoverable', 'chain', 3): 29, ('recoverable', 'grid', 1): 20, ('recoverable', 'grid', 2): 20, ('recoverable', 'grid', 3): 20}
+read results/dichotomy_rescaled/rescaled.csv: 246 rows, columns ['fam', 'H', 'W', 'r', 'p', 'grid', 'k', 'regime', 'tau', 'T_first', 'T_last', 'status', 'slope_last', 'slope_four', 'lnS', 'seconds']
+   chain: wide_chain 40907965 (scripts/cell023.py) [builders.csv]: max |dlnS| on 4 stored instances = 2.93e-08
+>> chain: using wide_chain 40907965 (scripts/cell023.py) [builders.csv]
+   grid: grid_r 4a149aae (code/section6_4_three_action.py) [builders.csv]: max |dlnS| on 4 stored instances = 2.90e-08
+>> grid: using grid_r 4a149aae (code/section6_4_three_action.py) [builders.csv]
+irreversible cells: 99
+[1/99] chain H=6.0 W=4.0 r=0.0 p=0.02 k=1 tau=500.0 qhat=0.0100: delta at T=2000/4000 0.0287 / 1.59e-05; qhat t0 <= S: True / True; margin over A.3 bound: 3.127 / 3.252
+[2/99] chain H=6.0 W=4.0 r=0.0 p=0.02 k=2 tau=400.0 qhat=0.0100: delta at T=2000/4000 0.0101 / 2.98e-06; qhat t0 <= S: True / True; margin over A.3 bound: 2.505 / 2.613
+[3/99] chain H=6.0 W=4.0 r=0.0 p=0.02 k=3 tau=300.0 qhat=0.0100: delta at T=2000/4000 0.00268 / 4.2e-07; qhat t0 <= S: True / True; margin over A.3 bound: 2.348 / 2.428
+[4/99] chain H=6.0 W=4.0 r=0.0 p=0.03 k=1 tau=333.3 qhat=0.0150: delta at T=2000/4000 0.000804 / 3.05e-09; qhat t0 <= S: True / True; margin over A.3 bound: 3.204 / 3.299
+[5/99] chain H=6.0 W=4.0 r=0.0 p=0.03 k=2 tau=266.7 qhat=0.0150: delta at T=2000/4000 0.000196 / 3.87e-10; qhat t0 <= S: True / True; margin over A.3 bound: 2.576 / 2.649
+[6/99] chain H=6.0 W=4.0 r=0.0 p=0.03 k=3 tau=200.0 qhat=0.0150: delta at T=2000/4000 3.61e-05 / 3.69e-11; qhat t0 <= S: True / True; margin over A.3 bound: 2.401 / 2.455
+[7/99] chain H=6.0 W=4.0 r=0.0 p=0.04 k=1 tau=250.0 qhat=0.0200: delta at T=2000/4000 1.49e-05 / 3.61e-13; qhat t0 <= S: True / True; margin over A.3 bound: 3.252 / 3.321
+[8/99] chain H=6.0 W=4.0 r=0.0 p=0.04 k=2 tau=200.0 qhat=0.0200: delta at T=2000/4000 2.76e-06 / 3.45e-14; qhat t0 <= S: True / True; margin over A.3 bound: 2.613 / 2.666
+[9/99] chain H=6.0 W=4.0 r=0.0 p=0.04 k=3 tau=150.0 qhat=0.0200: delta at T=2000/4000 3.86e-07 / 2.48e-15; qhat t0 <= S: True / True; margin over A.3 bound: 2.428 / 2.468
+[10/99] chain H=6.0 W=4.0 r=0.0 p=0.05 k=1 tau=200.0 qhat=0.0250: delta at T=2000/4000 2.13e-07 / 3.18e-17; qhat t0 <= S: True / True; margin over A.3 bound: 3.280 / 3.334
+[11/99] chain H=6.0 W=4.0 r=0.0 p=0.05 k=2 tau=160.0 qhat=0.0250: delta at T=2000/4000 3.19e-08 / 2.43e-18; qhat t0 <= S: True / True; margin over A.3 bound: 2.635 / 2.677
+[12/99] chain H=6.0 W=4.0 r=0.0 p=0.05 k=3 tau=120.0 qhat=0.0250: delta at T=2000/4000 3.59e-09 / 1.4e-19; qhat t0 <= S: True / True; margin over A.3 bound: 2.444 / 2.476
+[13/99] chain H=6.0 W=4.0 r=0.0 p=0.06 k=1 tau=166.7 qhat=0.0300: delta at T=2000/4000 2.56e-09 / 2.27e-21; qhat t0 <= S: True / True; margin over A.3 bound: 3.299 / 3.343
+[14/99] chain H=6.0 W=4.0 r=0.0 p=0.06 k=2 tau=133.3 qhat=0.0300: delta at T=2000/4000 3.21e-10 / 1.45e-22; qhat t0 <= S: True / True; margin over A.3 bound: 2.649 / 2.684
+[15/99] chain H=6.0 W=4.0 r=0.0 p=0.06 k=3 tau=100.0 qhat=0.0300: delta at T=2000/4000 3.01e-11 / 6.9e-24; qhat t0 <= S: True / True; margin over A.3 bound: 2.454 / 2.481
+[16/99] chain H=6.0 W=4.0 r=0.0 p=0.07 k=1 tau=142.9 qhat=0.0350: delta at T=2000/4000 2.7e-11 / 1.38e-25; qhat t0 <= S: True / True; margin over A.3 bound: 3.312 / 3.349
+[17/99] chain H=6.0 W=4.0 r=0.0 p=0.07 k=2 tau=114.3 qhat=0.0350: delta at T=2000/4000 2.9e-12 / 7.51e-27; qhat t0 <= S: True / True; margin over A.3 bound: 2.659 / 2.689
+[18/99] chain H=6.0 W=4.0 r=0.0 p=0.07 k=3 tau=85.7 qhat=0.0350: delta at T=2000/4000 2.34e-13 / 3.07e-28; qhat t0 <= S: True / True; margin over A.3 bound: 2.462 / 2.484
+[19/99] chain H=6.0 W=4.0 r=0.0 p=0.08 k=1 tau=125.0 qhat=0.0400: delta at T=2000/4000 2.57e-13 / 7.33e-30; qhat t0 <= S: True / True; margin over A.3 bound: 3.321 / 3.354
+[20/99] chain H=6.0 W=4.0 r=0.0 p=0.08 k=2 tau=100.0 qhat=0.0400: delta at T=2000/4000 2.41e-14 / 3.48e-31; qhat t0 <= S: True / True; margin over A.3 bound: 2.666 / 2.692
+[21/99] chain H=6.0 W=4.0 r=0.0 p=0.08 k=3 tau=75.0 qhat=0.0400: delta at T=2000/4000 1.7e-15 / 1.24e-32; qhat t0 <= S: True / True; margin over A.3 bound: 2.467 / 2.487
+[22/99] chain H=6.0 W=4.0 r=0.0 p=0.1 k=1 tau=100.0 qhat=0.0500: delta at T=2000/4000 1.82e-17 / 1.48e-38; qhat t0 <= S: True / True; margin over A.3 bound: 3.334 / 3.360
+[23/99] chain H=6.0 W=4.0 r=0.0 p=0.1 k=2 tau=80.0 qhat=0.0500: delta at T=2000/4000 1.36e-18 / 5.59e-40; qhat t0 <= S: True / True; margin over A.3 bound: 2.677 / 2.697
+[24/99] chain H=6.0 W=4.0 r=0.0 p=0.1 k=3 tau=60.0 qhat=0.0500: delta at T=2000/4000 7.61e-20 / 1.58e-41; qhat t0 <= S: True / True; margin over A.3 bound: 2.475 / 2.491
+[25/99] chain H=6.0 W=4.0 r=0.0 p=0.12 k=1 tau=83.3 qhat=0.0600: delta at T=2000/4000 9.84e-22 / 2.05e-47; qhat t0 <= S: True / True; margin over A.3 bound: 3.343 / 3.365
+[26/99] chain H=6.0 W=4.0 r=0.0 p=0.12 k=2 tau=66.7 qhat=0.0600: delta at T=2000/4000 6.08e-23 / 6.39e-49; qhat t0 <= S: True / True; margin over A.3 bound: 2.684 / 2.701
+[27/99] chain H=6.0 W=4.0 r=0.0 p=0.12 k=3 tau=50.0 qhat=0.0600: delta at T=2000/4000 2.82e-24 / 1.49e-50; qhat t0 <= S: True / True; margin over A.3 bound: 2.481 / 2.494
+[28/99] chain H=8.0 W=4.0 r=0.0 p=0.02 k=1 tau=700.0 qhat=0.0100: delta at T=2000/4000 0.129 / 0.000243; qhat t0 <= S: True / True; margin over A.3 bound: 3.093 / 3.194
+[29/99] chain H=8.0 W=4.0 r=0.0 p=0.02 k=2 tau=600.0 qhat=0.0100: delta at T=2000/4000 0.0661 / 6.79e-05; qhat t0 <= S: True / True; margin over A.3 bound: 2.408 / 2.557
+[30/99] chain H=8.0 W=4.0 r=0.0 p=0.02 k=3 tau=500.0 qhat=0.0100: delta at T=2000/4000 0.0287 / 1.59e-05; qhat t0 <= S: True / True; margin over A.3 bound: 2.241 / 2.374
+[31/99] chain H=8.0 W=4.0 r=0.0 p=0.03 k=1 tau=466.7 qhat=0.0150: delta at T=2000/4000 0.00731 / 1.01e-07; qhat t0 <= S: True / True; margin over A.3 bound: 3.127 / 3.262
+[32/99] chain H=8.0 W=4.0 r=0.0 p=0.03 k=2 tau=400.0 qhat=0.0150: delta at T=2000/4000 0.00265 / 1.93e-08; qhat t0 <= S: True / True; margin over A.3 bound: 2.500 / 2.613
+[33/99] chain H=8.0 W=4.0 r=0.0 p=0.03 k=3 tau=333.3 qhat=0.0150: delta at T=2000/4000 0.000804 / 3.05e-09; qhat t0 <= S: True / True; margin over A.3 bound: 2.327 / 2.419
+[34/99] chain H=8.0 W=4.0 r=0.0 p=0.04 k=1 tau=350.0 qhat=0.0200: delta at T=2000/4000 0.00023 / 2.11e-11; qhat t0 <= S: True / True; margin over A.3 bound: 3.194 / 3.294
+[35/99] chain H=8.0 W=4.0 r=0.0 p=0.04 k=2 tau=300.0 qhat=0.0200: delta at T=2000/4000 6.4e-05 / 3.02e-12; qhat t0 <= S: True / True; margin over A.3 bound: 2.557 / 2.640
+[36/99] chain H=8.0 W=4.0 r=0.0 p=0.04 k=3 tau=250.0 qhat=0.0200: delta at T=2000/4000 1.49e-05 / 3.61e-13; qhat t0 <= S: True / True; margin over A.3 bound: 2.374 / 2.442
+[37/99] chain H=8.0 W=4.0 r=0.0 p=0.05 k=1 tau=280.0 qhat=0.0250: delta at T=2000/4000 5.07e-06 / 2.89e-15; qhat t0 <= S: True / True; margin over A.3 bound: 3.235 / 3.313
+[38/99] chain H=8.0 W=4.0 r=0.0 p=0.05 k=2 tau=240.0 qhat=0.0250: delta at T=2000/4000 1.14e-06 / 3.32e-16; qhat t0 <= S: True / True; margin over A.3 bound: 2.591 / 2.656
+[39/99] chain H=8.0 W=4.0 r=0.0 p=0.05 k=3 tau=200.0 qhat=0.0250: delta at T=2000/4000 2.13e-07 / 3.18e-17; qhat t0 <= S: True / True; margin over A.3 bound: 2.401 / 2.455
+[40/99] chain H=8.0 W=4.0 r=0.0 p=0.06 k=1 tau=233.3 qhat=0.0300: delta at T=2000/4000 8.72e-08 / 2.98e-19; qhat t0 <= S: True / True; margin over A.3 bound: 3.262 / 3.326
+[41/99] chain H=8.0 W=4.0 r=0.0 p=0.06 k=2 tau=200.0 qhat=0.0300: delta at T=2000/4000 1.64e-08 / 2.85e-20; qhat t0 <= S: True / True; margin over A.3 bound: 2.613 / 2.666
+[42/99] chain H=8.0 W=4.0 r=0.0 p=0.06 k=3 tau=166.7 qhat=0.0300: delta at T=2000/4000 2.56e-09 / 2.27e-21; qhat t0 <= S: True / True; margin over A.3 bound: 2.419 / 2.464
+[43/99] chain H=8.0 W=4.0 r=0.0 p=0.07 k=1 tau=200.0 qhat=0.0350: delta at T=2000/4000 1.25e-09 / 2.48e-23; qhat t0 <= S: True / True; margin over A.3 bound: 3.280 / 3.334
+[44/99] chain H=8.0 W=4.0 r=0.0 p=0.07 k=2 tau=171.4 qhat=0.0350: delta at T=2000/4000 2.01e-10 / 2.03e-24; qhat t0 <= S: True / True; margin over A.3 bound: 2.628 / 2.674
+[45/99] chain H=8.0 W=4.0 r=0.0 p=0.07 k=3 tau=142.9 qhat=0.0350: delta at T=2000/4000 2.7e-11 / 1.38e-25; qhat t0 <= S: True / True; margin over A.3 bound: 2.432 / 2.470
+[46/99] chain H=8.0 W=4.0 r=0.0 p=0.08 k=1 tau=175.0 qhat=0.0400: delta at T=2000/4000 1.56e-11 / 1.73e-27; qhat t0 <= S: True / True; margin over A.3 bound: 3.294 / 3.341
+[47/99] chain H=8.0 W=4.0 r=0.0 p=0.08 k=2 tau=150.0 qhat=0.0400: delta at T=2000/4000 2.19e-12 / 1.24e-28; qhat t0 <= S: True / True; margin over A.3 bound: 2.640 / 2.679
+[48/99] chain H=8.0 W=4.0 r=0.0 p=0.08 k=3 tau=125.0 qhat=0.0400: delta at T=2000/4000 2.57e-13 / 7.33e-30; qhat t0 <= S: True / True; margin over A.3 bound: 2.441 / 2.474
+[49/99] chain H=8.0 W=4.0 r=0.0 p=0.1 k=1 tau=140.0 qhat=0.0500: delta at T=2000/4000 1.73e-15 / 5.57e-36; qhat t0 <= S: True / True; margin over A.3 bound: 3.313 / 3.350
+[50/99] chain H=8.0 W=4.0 r=0.0 p=0.1 k=2 tau=120.0 qhat=0.0500: delta at T=2000/4000 1.94e-16 / 3.15e-37; qhat t0 <= S: True / True; margin over A.3 bound: 2.656 / 2.687
+[51/99] chain H=8.0 W=4.0 r=0.0 p=0.1 k=3 tau=100.0 qhat=0.0500: delta at T=2000/4000 1.82e-17 / 1.48e-38; qhat t0 <= S: True / True; margin over A.3 bound: 2.455 / 2.481
+[52/99] chain H=8.0 W=4.0 r=0.0 p=0.12 k=1 tau=116.7 qhat=0.0600: delta at T=2000/4000 1.37e-19 / 1.13e-44; qhat t0 <= S: True / True; margin over A.3 bound: 3.326 / 3.356
+[53/99] chain H=8.0 W=4.0 r=0.0 p=0.12 k=2 tau=100.0 qhat=0.0600: delta at T=2000/4000 1.27e-20 / 5.27e-46; qhat t0 <= S: True / True; margin over A.3 bound: 2.666 / 2.692
+[54/99] chain H=8.0 W=4.0 r=0.0 p=0.12 k=3 tau=83.3 qhat=0.0600: delta at T=2000/4000 9.84e-22 / 2.05e-47; qhat t0 <= S: True / True; margin over A.3 bound: 2.463 / 2.485
+[55/99] chain H=10.0 W=4.0 r=0.0 p=0.02 k=1 tau=900.0 qhat=0.0100: delta at T=2000/4000 0.332 / 0.00201; qhat t0 <= S: True / True; margin over A.3 bound: 3.191 / 3.133
+[56/99] chain H=10.0 W=4.0 r=0.0 p=0.02 k=2 tau=800.0 qhat=0.0100: delta at T=2000/4000 0.219 / 0.000745; qhat t0 <= S: True / True; margin over A.3 bound: 2.354 / 2.498
+[57/99] chain H=10.0 W=4.0 r=0.0 p=0.02 k=3 tau=700.0 qhat=0.0100: delta at T=2000/4000 0.129 / 0.000243; qhat t0 <= S: True / True; margin over A.3 bound: 2.148 / 2.317
+[58/99] chain H=10.0 W=4.0 r=0.0 p=0.03 k=1 tau=600.0 qhat=0.0150: delta at T=2000/4000 0.0364 / 1.81e-06; qhat t0 <= S: True / True; margin over A.3 bound: 3.066 / 3.223
+[59/99] chain H=10.0 W=4.0 r=0.0 p=0.03 k=2 tau=533.3 qhat=0.0150: delta at T=2000/4000 0.0174 / 4.57e-07; qhat t0 <= S: True / True; margin over A.3 bound: 2.423 / 2.575
+[60/99] chain H=10.0 W=4.0 r=0.0 p=0.03 k=3 tau=466.7 qhat=0.0150: delta at T=2000/4000 0.00731 / 1.01e-07; qhat t0 <= S: True / True; margin over A.3 bound: 2.250 / 2.383
+[61/99] chain H=10.0 W=4.0 r=0.0 p=0.04 k=1 tau=450.0 qhat=0.0200: delta at T=2000/4000 0.00193 / 6.6e-10; qhat t0 <= S: True / True; margin over A.3 bound: 3.133 / 3.266
+[62/99] chain H=10.0 W=4.0 r=0.0 p=0.04 k=2 tau=400.0 qhat=0.0200: delta at T=2000/4000 0.000712 / 1.26e-10; qhat t0 <= S: True / True; margin over A.3 bound: 2.498 / 2.613
+[63/99] chain H=10.0 W=4.0 r=0.0 p=0.04 k=3 tau=350.0 qhat=0.0200: delta at T=2000/4000 0.00023 / 2.11e-11; qhat t0 <= S: True / True; margin over A.3 bound: 2.317 / 2.415
+[64/99] chain H=10.0 W=4.0 r=0.0 p=0.05 k=1 tau=360.0 qhat=0.0250: delta at T=2000/4000 6.49e-05 / 1.41e-13; qhat t0 <= S: True / True; margin over A.3 bound: 3.187 / 3.291
+[65/99] chain H=10.0 W=4.0 r=0.0 p=0.05 k=2 tau=320.0 qhat=0.0250: delta at T=2000/4000 1.94e-05 / 2.16e-14; qhat t0 <= S: True / True; margin over A.3 bound: 2.545 / 2.634
+[66/99] chain H=10.0 W=4.0 r=0.0 p=0.05 k=3 tau=280.0 qhat=0.0250: delta at T=2000/4000 5.07e-06 / 2.89e-15; qhat t0 <= S: True / True; margin over A.3 bound: 2.357 / 2.434
+[67/99] chain H=10.0 W=4.0 r=0.0 p=0.06 k=1 tau=300.0 qhat=0.0300: delta at T=2000/4000 1.59e-06 / 2.1e-17; qhat t0 <= S: True / True; margin over A.3 bound: 3.223 / 3.308
+[68/99] chain H=10.0 W=4.0 r=0.0 p=0.06 k=2 tau=266.7 qhat=0.0300: delta at T=2000/4000 3.98e-07 / 2.68e-18; qhat t0 <= S: True / True; margin over A.3 bound: 2.575 / 2.649
+[69/99] chain H=10.0 W=4.0 r=0.0 p=0.06 k=3 tau=233.3 qhat=0.0300: delta at T=2000/4000 8.72e-08 / 2.98e-19; qhat t0 <= S: True / True; margin over A.3 bound: 2.383 / 2.446
+[70/99] chain H=10.0 W=4.0 r=0.0 p=0.07 k=1 tau=257.1 qhat=0.0350: delta at T=2000/4000 3.1e-08 / 2.39e-21; qhat t0 <= S: True / True; margin over A.3 bound: 3.248 / 3.319
+[71/99] chain H=10.0 W=4.0 r=0.0 p=0.07 k=2 tau=228.6 qhat=0.0350: delta at T=2000/4000 6.65e-09 / 2.6e-22; qhat t0 <= S: True / True; margin over A.3 bound: 2.597 / 2.659
+[72/99] chain H=10.0 W=4.0 r=0.0 p=0.07 k=3 tau=200.0 qhat=0.0350: delta at T=2000/4000 1.25e-09 / 2.48e-23; qhat t0 <= S: True / True; margin over A.3 bound: 2.401 / 2.455
+[73/99] chain H=10.0 W=4.0 r=0.0 p=0.08 k=1 tau=225.0 qhat=0.0400: delta at T=2000/4000 5.04e-10 / 2.19e-25; qhat t0 <= S: True / True; margin over A.3 bound: 3.266 / 3.328
+[74/99] chain H=10.0 W=4.0 r=0.0 p=0.08 k=2 tau=200.0 qhat=0.0400: delta at T=2000/4000 9.47e-11 / 2.08e-26; qhat t0 <= S: True / True; margin over A.3 bound: 2.613 / 2.666
+[75/99] chain H=10.0 W=4.0 r=0.0 p=0.08 k=3 tau=175.0 qhat=0.0400: delta at T=2000/4000 1.56e-11 / 1.73e-27; qhat t0 <= S: True / True; margin over A.3 bound: 2.415 / 2.462
+[76/99] chain H=10.0 W=4.0 r=0.0 p=0.1 k=1 tau=180.0 qhat=0.0500: delta at T=2000/4000 8.84e-14 / 1.12e-33; qhat t0 <= S: True / True; margin over A.3 bound: 3.291 / 3.340
+[77/99] chain H=10.0 W=4.0 r=0.0 p=0.1 k=2 tau=160.0 qhat=0.0500: delta at T=2000/4000 1.32e-14 / 8.43e-35; qhat t0 <= S: True / True; margin over A.3 bound: 2.634 / 2.677
+[78/99] chain H=10.0 W=4.0 r=0.0 p=0.1 k=3 tau=140.0 qhat=0.0500: delta at T=2000/4000 1.73e-15 / 5.57e-36; qhat t0 <= S: True / True; margin over A.3 bound: 2.434 / 2.471
+[79/99] chain H=10.0 W=4.0 r=0.0 p=0.12 k=1 tau=150.0 qhat=0.0600: delta at T=2000/4000 1.02e-17 / 3.32e-42; qhat t0 <= S: True / True; margin over A.3 bound: 3.308 / 3.348
+[80/99] chain H=10.0 W=4.0 r=0.0 p=0.12 k=2 tau=133.3 qhat=0.0600: delta at T=2000/4000 1.26e-18 / 2.07e-43; qhat t0 <= S: True / True; margin over A.3 bound: 2.649 / 2.684
+[81/99] chain H=10.0 W=4.0 r=0.0 p=0.12 k=3 tau=116.7 qhat=0.0600: delta at T=2000/4000 1.37e-19 / 1.13e-44; qhat t0 <= S: True / True; margin over A.3 bound: 2.446 / 2.477
+[82/99] grid  n=7.0 r=0.0 p=0.12 k=1 tau=83.3 qhat=0.0600: delta at T=2000/4000 9.84e-22 / 2.05e-47; qhat t0 <= S: True / True; margin over A.3 bound: 3.343 / 3.365
+[83/99] grid  n=7.0 r=0.0 p=0.12 k=2 tau=66.7 qhat=0.0600: delta at T=2000/4000 6.08e-23 / 6.39e-49; qhat t0 <= S: True / True; margin over A.3 bound: 2.684 / 2.701
+[84/99] grid  n=7.0 r=0.0 p=0.12 k=3 tau=50.0 qhat=0.0600: delta at T=2000/4000 2.82e-24 / 1.49e-50; qhat t0 <= S: True / True; margin over A.3 bound: 2.481 / 2.494
+[85/99] grid  n=7.0 r=0.0 p=0.18 k=1 tau=55.6 qhat=0.0900: delta at T=2000/4000 4.54e-35 / 7.85e-75; qhat t0 <= S: True / True; margin over A.3 bound: 3.358 / 3.372
+[86/99] grid  n=7.0 r=0.0 p=0.18 k=2 tau=44.4 qhat=0.0900: delta at T=2000/4000 1.82e-36 / 1.58e-76; qhat t0 <= S: True / True; margin over A.3 bound: 2.695 / 2.706
+[87/99] grid  n=7.0 r=0.0 p=0.18 k=3 tau=33.3 qhat=0.0900: delta at T=2000/4000 5.48e-38 / 2.39e-78; qhat t0 <= S: True / True; margin over A.3 bound: 2.489 / 2.498
+[88/99] grid  n=7.0 r=0.0 p=0.25 k=1 tau=40.0 qhat=0.1250: delta at T=2000/4000 1.81e-51 / 2.91e-108; qhat t0 <= S: True / True; margin over A.3 bound: 3.366 / 3.376
+[89/99] grid  n=7.0 r=0.0 p=0.25 k=2 tau=32.0 qhat=0.1250: delta at T=2000/4000 5.04e-53 / 4.07e-110; qhat t0 <= S: True / True; margin over A.3 bound: 2.701 / 2.710
+[90/99] grid  n=7.0 r=0.0 p=0.25 k=3 tau=24.0 qhat=0.1250: delta at T=2000/4000 1.05e-54 / 4.26e-112; qhat t0 <= S: True / True; margin over A.3 bound: 2.494 / 2.500
+[91/99] grid  n=9.0 r=0.0 p=0.12 k=1 tau=116.7 qhat=0.0600: delta at T=2000/4000 1.37e-19 / 1.13e-44; qhat t0 <= S: True / True; margin over A.3 bound: 3.326 / 3.356
+[92/99] grid  n=9.0 r=0.0 p=0.12 k=2 tau=100.0 qhat=0.0600: delta at T=2000/4000 1.27e-20 / 5.27e-46; qhat t0 <= S: True / True; margin over A.3 bound: 2.666 / 2.692
+[93/99] grid  n=9.0 r=0.0 p=0.12 k=3 tau=83.3 qhat=0.0600: delta at T=2000/4000 9.84e-22 / 2.05e-47; qhat t0 <= S: True / True; margin over A.3 bound: 2.463 / 2.485
+[94/99] grid  n=9.0 r=0.0 p=0.18 k=1 tau=77.8 qhat=0.0900: delta at T=2000/4000 1.5e-32 / 1.03e-71; qhat t0 <= S: True / True; margin over A.3 bound: 3.346 / 3.366
+[95/99] grid  n=9.0 r=0.0 p=0.18 k=2 tau=66.7 qhat=0.0900: delta at T=2000/4000 9.04e-34 / 3.12e-73; qhat t0 <= S: True / True; margin over A.3 bound: 2.684 / 2.701
+[96/99] grid  n=9.0 r=0.0 p=0.18 k=3 tau=55.6 qhat=0.0900: delta at T=2000/4000 4.54e-35 / 7.85e-75; qhat t0 <= S: True / True; margin over A.3 bound: 2.478 / 2.492
+[97/99] grid  n=9.0 r=0.0 p=0.25 k=1 tau=56.0 qhat=0.1250: delta at T=2000/4000 1.24e-48 / 7.95e-105; qhat t0 <= S: True / True; margin over A.3 bound: 3.357 / 3.372
+[98/99] grid  n=9.0 r=0.0 p=0.25 k=2 tau=48.0 qhat=0.1250: delta at T=2000/4000 5.18e-50 / 1.67e-106; qhat t0 <= S: True / True; margin over A.3 bound: 2.693 / 2.706
+[99/99] grid  n=9.0 r=0.0 p=0.25 k=3 tau=40.0 qhat=0.1250: delta at T=2000/4000 1.81e-51 / 2.91e-108; qhat t0 <= S: True / True; margin over A.3 bound: 2.486 / 2.496
+
+====================================================================================================
+R2-Mo4. Proposition A.3 hypotheses at t0 = T/2, eta = 1e-3: counts of cells meeting each, per family, k, T
+====================================================================================================
+  table   fam  k   n  delta_max  delta_median  delta_lt_0_8  discharged  qt0_le_S  hyp_qt0_ok  horizon_ok  T_ge_4tau  margin_min
+arrival chain  1 108  4.402e-17     5.605e-68           108         108       108         108         108        108       3.334
+arrival chain  2 108  4.114e-14     9.133e-61           108         108       108         108         108        108       2.666
+arrival chain  3 108  3.945e-11     7.906e-51           108         108       108         108         108        108       2.454
+arrival  grid  1  24  1.391e-17     1.337e-55            24          24        24          24           0         24       3.334
+arrival  grid  2  24  1.639e-14     4.415e-48            24          24        24          24           0         24       2.666
+arrival  grid  3  24  1.983e-11     1.477e-40            24          24        24          24           0         24       2.453
+  fixed chain  1 108     0.9989     0.0002364           100         107       108         108          70         69       3.063
+  fixed chain  2 108      0.996     6.594e-05           102         107       108         108          74         74       2.349
+  fixed chain  3 108     0.9863     1.536e-05           105         105       108         108          83         82        2.07
+  fixed  grid  1  24   0.006378     1.477e-21            24          24        24          24           0         24       3.126
+  fixed  grid  2  24   0.002246     1.128e-22            24          24        24          24           0         24       2.498
+  fixed  grid  3  24  0.0006604     7.135e-24            24          24        24          24           0         24       2.325
+
+main-table horizons, per T:
+  fam  k    T  n  delta_max  n_delta_lt_0_8  n_qt0_le_S  n_horizon_ok  n_T_ge_4tau
+chain  1  500 27     0.9989              20          27             4            3
+chain  1 1000 27     0.9329              26          27            15           15
+chain  1 2000 27     0.3317              27          27            24           24
+chain  1 4000 27    0.00201              27          27            27           27
+chain  2  500 27      0.996              22          27             6            6
+chain  2 1000 27     0.8677              26          27            17           17
+chain  2 2000 27     0.2189              27          27            24           24
+chain  2 4000 27   0.000745              27          27            27           27
+chain  3  500 27     0.9863              24          27            10            9
+chain  3 1000 27     0.7629              27          27            20           20
+chain  3 2000 27     0.1289              27          27            26           26
+chain  3 4000 27  0.0002425              27          27            27           27
+ grid  1  500  6   0.006378               6           6             0            6
+ grid  1 1000  6  6.387e-08               6           6             0            6
+ grid  1 2000  6  1.369e-19               6           6             0            6
+ grid  1 4000  6  1.128e-44               6           6             0            6
+ grid  2  500  6   0.002246               6           6             0            6
+ grid  2 1000  6  1.169e-08               6           6             0            6
+ grid  2 2000  6  1.272e-20               6           6             0            6
+ grid  2 4000  6  5.271e-46               6           6             0            6
+ grid  3  500  6  0.0006604               6           6             0            6
+ grid  3 1000  6  1.782e-09               6           6             0            6
+ grid  3 2000  6  9.837e-22               6           6             0            6
+ grid  3 4000  6  2.052e-47               6           6             0            6
+
+cells failing delta < 0.8 or qhat t0 <= S (17):
+  fam  H  grid    p  k table    T  delta  discharged  qhat_t0     S  qt0_le_S
+chain  6   NaN 0.02  1 fixed  500 0.8922        True      2.5  1743      True
+chain  8   NaN 0.02  1 fixed  500 0.9863        True      2.5   501      True
+chain  8   NaN 0.02  2 fixed  500 0.9588        True      2.5 40.25      True
+chain  8   NaN 0.02  3 fixed  500 0.8922       False      2.5 16.14      True
+chain  8   NaN 0.03  1 fixed  500 0.9153        True     3.75  2653      True
+chain  8   NaN 0.03  2 fixed  500 0.8243        True     3.75 111.2      True
+chain 10   NaN 0.02  1 fixed  500 0.9989       False      2.5 102.5      True
+chain 10   NaN 0.02  1 fixed 1000 0.9329        True        5  3570      True
+chain 10   NaN 0.02  2 fixed  500  0.996       False      2.5 16.31      True
+chain 10   NaN 0.02  2 fixed 1000 0.8677        True        5 138.5      True
+chain 10   NaN 0.02  3 fixed  500 0.9863       False      2.5 8.148      True
+chain 10   NaN 0.03  1 fixed  500 0.9859        True     3.75  1027      True
+chain 10   NaN 0.03  2 fixed  500 0.9636        True     3.75 63.54      True
+chain 10   NaN 0.03  3 fixed  500 0.9153       False     3.75 23.32      True
+chain 10   NaN 0.04  1 fixed  500 0.9339        True        5  3559      True
+chain 10   NaN 0.04  2 fixed  500 0.8687        True        5   138      True
+chain 10   NaN 0.05  1 fixed  500 0.8229        True     6.25  7479      True
+
+Proposition A.3 bound vs measured lnS where its hypotheses hold: 792 cells, 0 with measured below the bound (none: consistent); margin min 2.070, median 2.667
+
+§6.2 main table, irreversible column: full mean vs cells meeting the hypotheses at BOTH T=2000 and T=4000
+  chain k=1: full mean 1.129 (n=27)   compliant mean 1.098 (n=24)   excluded: 3
+  chain k=2: full mean 1.104 (n=27)   compliant mean 1.081 (n=24)   excluded: 3
+  chain k=3: full mean 1.085 (n=27)   compliant mean 1.076 (n=26)   excluded: 1
+  grid  k=1: full mean 1.027 (n=6)   compliant mean 1.027 (n=6)   excluded: 0
+  grid  k=2: full mean 1.022 (n=6)   compliant mean 1.022 (n=6)   excluded: 0
+  grid  k=3: full mean 1.018 (n=6)   compliant mean 1.018 (n=6)   excluded: 0
+
+saved: results/checks/cell88_propA3_delta_t0.csv (792 rows), results/checks/cell88_propA3_delta_t0_compliant.csv, logs/cell88_propA3_delta_t0.txt
+===== cell88_propA3_delta_t0 end Tue Nov 24 13:07:19 2026 (0.0 min) =====
+
+===== cell88_propA3_delta_t0 start Tue Nov 24 14:03:46 2026 =====
+read results/dichotomy/cells.csv: 246 rows, columns ['fam', 'H', 'W', 'r', 'p', 'k', 'v', 'usable', 'slope_all', 'slope_last', 'eta_coef', '_seconds', 'grid', 'irrev', 'regime', 'pred', 'lnS_json']
+usable cells per (regime, fam, k): {('irreversible', 'chain', 1): 27, ('irreversible', 'chain', 2): 27, ('irreversible', 'chain', 3): 27, ('irreversible', 'grid', 1): 6, ('irreversible', 'grid', 2): 6, ('irreversible', 'grid', 3): 6, ('recoverable', 'chain', 1): 29, ('recoverable', 'chain', 2): 29, ('recoverable', 'chain', 3): 29, ('recoverable', 'grid', 1): 20, ('recoverable', 'grid', 2): 20, ('recoverable', 'grid', 3): 20}
+read results/dichotomy_rescaled/rescaled.csv: 246 rows, columns ['fam', 'H', 'W', 'r', 'p', 'grid', 'k', 'regime', 'tau', 'T_first', 'T_last', 'status', 'slope_last', 'slope_four', 'lnS', 'seconds']
+   chain: wide_chain 40907965 (scripts/cell023.py) [builders.csv]: max |dlnS| on 4 stored instances = 2.93e-08
+>> chain: using wide_chain 40907965 (scripts/cell023.py) [builders.csv]
+   grid: grid_r 4a149aae (code/section6_4_three_action.py) [builders.csv]: max |dlnS| on 4 stored instances = 2.90e-08
+>> grid: using grid_r 4a149aae (code/section6_4_three_action.py) [builders.csv]
+irreversible cells: 99
+[1/99] chain H=6.0 W=4.0 r=0.0 p=0.02 k=1 tau=500.0 qhat=0.0100: delta at T=2000/4000 0.0287 / 1.59e-05; qhat t0 <= S: True / True; margin over A.3 bound: 3.127 / 3.252
+[2/99] chain H=6.0 W=4.0 r=0.0 p=0.02 k=2 tau=400.0 qhat=0.0100: delta at T=2000/4000 0.0101 / 2.98e-06; qhat t0 <= S: True / True; margin over A.3 bound: 2.505 / 2.613
+[3/99] chain H=6.0 W=4.0 r=0.0 p=0.02 k=3 tau=300.0 qhat=0.0100: delta at T=2000/4000 0.00268 / 4.2e-07; qhat t0 <= S: True / True; margin over A.3 bound: 2.348 / 2.428
+[4/99] chain H=6.0 W=4.0 r=0.0 p=0.03 k=1 tau=333.3 qhat=0.0150: delta at T=2000/4000 0.000804 / 3.05e-09; qhat t0 <= S: True / True; margin over A.3 bound: 3.204 / 3.299
+[5/99] chain H=6.0 W=4.0 r=0.0 p=0.03 k=2 tau=266.7 qhat=0.0150: delta at T=2000/4000 0.000196 / 3.87e-10; qhat t0 <= S: True / True; margin over A.3 bound: 2.576 / 2.649
+[6/99] chain H=6.0 W=4.0 r=0.0 p=0.03 k=3 tau=200.0 qhat=0.0150: delta at T=2000/4000 3.61e-05 / 3.69e-11; qhat t0 <= S: True / True; margin over A.3 bound: 2.401 / 2.455
+[7/99] chain H=6.0 W=4.0 r=0.0 p=0.04 k=1 tau=250.0 qhat=0.0200: delta at T=2000/4000 1.49e-05 / 3.61e-13; qhat t0 <= S: True / True; margin over A.3 bound: 3.252 / 3.321
+[8/99] chain H=6.0 W=4.0 r=0.0 p=0.04 k=2 tau=200.0 qhat=0.0200: delta at T=2000/4000 2.76e-06 / 3.45e-14; qhat t0 <= S: True / True; margin over A.3 bound: 2.613 / 2.666
+[9/99] chain H=6.0 W=4.0 r=0.0 p=0.04 k=3 tau=150.0 qhat=0.0200: delta at T=2000/4000 3.86e-07 / 2.48e-15; qhat t0 <= S: True / True; margin over A.3 bound: 2.428 / 2.468
+[10/99] chain H=6.0 W=4.0 r=0.0 p=0.05 k=1 tau=200.0 qhat=0.0250: delta at T=2000/4000 2.13e-07 / 3.18e-17; qhat t0 <= S: True / True; margin over A.3 bound: 3.280 / 3.334
+[11/99] chain H=6.0 W=4.0 r=0.0 p=0.05 k=2 tau=160.0 qhat=0.0250: delta at T=2000/4000 3.19e-08 / 2.43e-18; qhat t0 <= S: True / True; margin over A.3 bound: 2.635 / 2.677
+[12/99] chain H=6.0 W=4.0 r=0.0 p=0.05 k=3 tau=120.0 qhat=0.0250: delta at T=2000/4000 3.59e-09 / 1.4e-19; qhat t0 <= S: True / True; margin over A.3 bound: 2.444 / 2.476
+[13/99] chain H=6.0 W=4.0 r=0.0 p=0.06 k=1 tau=166.7 qhat=0.0300: delta at T=2000/4000 2.56e-09 / 2.27e-21; qhat t0 <= S: True / True; margin over A.3 bound: 3.299 / 3.343
+[14/99] chain H=6.0 W=4.0 r=0.0 p=0.06 k=2 tau=133.3 qhat=0.0300: delta at T=2000/4000 3.21e-10 / 1.45e-22; qhat t0 <= S: True / True; margin over A.3 bound: 2.649 / 2.684
+[15/99] chain H=6.0 W=4.0 r=0.0 p=0.06 k=3 tau=100.0 qhat=0.0300: delta at T=2000/4000 3.01e-11 / 6.9e-24; qhat t0 <= S: True / True; margin over A.3 bound: 2.454 / 2.481
+[16/99] chain H=6.0 W=4.0 r=0.0 p=0.07 k=1 tau=142.9 qhat=0.0350: delta at T=2000/4000 2.7e-11 / 1.38e-25; qhat t0 <= S: True / True; margin over A.3 bound: 3.312 / 3.349
+[17/99] chain H=6.0 W=4.0 r=0.0 p=0.07 k=2 tau=114.3 qhat=0.0350: delta at T=2000/4000 2.9e-12 / 7.51e-27; qhat t0 <= S: True / True; margin over A.3 bound: 2.659 / 2.689
+[18/99] chain H=6.0 W=4.0 r=0.0 p=0.07 k=3 tau=85.7 qhat=0.0350: delta at T=2000/4000 2.34e-13 / 3.07e-28; qhat t0 <= S: True / True; margin over A.3 bound: 2.462 / 2.484
+[19/99] chain H=6.0 W=4.0 r=0.0 p=0.08 k=1 tau=125.0 qhat=0.0400: delta at T=2000/4000 2.57e-13 / 7.33e-30; qhat t0 <= S: True / True; margin over A.3 bound: 3.321 / 3.354
+[20/99] chain H=6.0 W=4.0 r=0.0 p=0.08 k=2 tau=100.0 qhat=0.0400: delta at T=2000/4000 2.41e-14 / 3.48e-31; qhat t0 <= S: True / True; margin over A.3 bound: 2.666 / 2.692
+[21/99] chain H=6.0 W=4.0 r=0.0 p=0.08 k=3 tau=75.0 qhat=0.0400: delta at T=2000/4000 1.7e-15 / 1.24e-32; qhat t0 <= S: True / True; margin over A.3 bound: 2.467 / 2.487
+[22/99] chain H=6.0 W=4.0 r=0.0 p=0.1 k=1 tau=100.0 qhat=0.0500: delta at T=2000/4000 1.82e-17 / 1.48e-38; qhat t0 <= S: True / True; margin over A.3 bound: 3.334 / 3.360
+[23/99] chain H=6.0 W=4.0 r=0.0 p=0.1 k=2 tau=80.0 qhat=0.0500: delta at T=2000/4000 1.36e-18 / 5.59e-40; qhat t0 <= S: True / True; margin over A.3 bound: 2.677 / 2.697
+[24/99] chain H=6.0 W=4.0 r=0.0 p=0.1 k=3 tau=60.0 qhat=0.0500: delta at T=2000/4000 7.61e-20 / 1.58e-41; qhat t0 <= S: True / True; margin over A.3 bound: 2.475 / 2.491
+[25/99] chain H=6.0 W=4.0 r=0.0 p=0.12 k=1 tau=83.3 qhat=0.0600: delta at T=2000/4000 9.84e-22 / 2.05e-47; qhat t0 <= S: True / True; margin over A.3 bound: 3.343 / 3.365
+[26/99] chain H=6.0 W=4.0 r=0.0 p=0.12 k=2 tau=66.7 qhat=0.0600: delta at T=2000/4000 6.08e-23 / 6.39e-49; qhat t0 <= S: True / True; margin over A.3 bound: 2.684 / 2.701
+[27/99] chain H=6.0 W=4.0 r=0.0 p=0.12 k=3 tau=50.0 qhat=0.0600: delta at T=2000/4000 2.82e-24 / 1.49e-50; qhat t0 <= S: True / True; margin over A.3 bound: 2.481 / 2.494
+[28/99] chain H=8.0 W=4.0 r=0.0 p=0.02 k=1 tau=700.0 qhat=0.0100: delta at T=2000/4000 0.129 / 0.000243; qhat t0 <= S: True / True; margin over A.3 bound: 3.093 / 3.194
+[29/99] chain H=8.0 W=4.0 r=0.0 p=0.02 k=2 tau=600.0 qhat=0.0100: delta at T=2000/4000 0.0661 / 6.79e-05; qhat t0 <= S: True / True; margin over A.3 bound: 2.408 / 2.557
+[30/99] chain H=8.0 W=4.0 r=0.0 p=0.02 k=3 tau=500.0 qhat=0.0100: delta at T=2000/4000 0.0287 / 1.59e-05; qhat t0 <= S: True / True; margin over A.3 bound: 2.241 / 2.374
+[31/99] chain H=8.0 W=4.0 r=0.0 p=0.03 k=1 tau=466.7 qhat=0.0150: delta at T=2000/4000 0.00731 / 1.01e-07; qhat t0 <= S: True / True; margin over A.3 bound: 3.127 / 3.262
+[32/99] chain H=8.0 W=4.0 r=0.0 p=0.03 k=2 tau=400.0 qhat=0.0150: delta at T=2000/4000 0.00265 / 1.93e-08; qhat t0 <= S: True / True; margin over A.3 bound: 2.500 / 2.613
+[33/99] chain H=8.0 W=4.0 r=0.0 p=0.03 k=3 tau=333.3 qhat=0.0150: delta at T=2000/4000 0.000804 / 3.05e-09; qhat t0 <= S: True / True; margin over A.3 bound: 2.327 / 2.419
+[34/99] chain H=8.0 W=4.0 r=0.0 p=0.04 k=1 tau=350.0 qhat=0.0200: delta at T=2000/4000 0.00023 / 2.11e-11; qhat t0 <= S: True / True; margin over A.3 bound: 3.194 / 3.294
+[35/99] chain H=8.0 W=4.0 r=0.0 p=0.04 k=2 tau=300.0 qhat=0.0200: delta at T=2000/4000 6.4e-05 / 3.02e-12; qhat t0 <= S: True / True; margin over A.3 bound: 2.557 / 2.640
+[36/99] chain H=8.0 W=4.0 r=0.0 p=0.04 k=3 tau=250.0 qhat=0.0200: delta at T=2000/4000 1.49e-05 / 3.61e-13; qhat t0 <= S: True / True; margin over A.3 bound: 2.374 / 2.442
+[37/99] chain H=8.0 W=4.0 r=0.0 p=0.05 k=1 tau=280.0 qhat=0.0250: delta at T=2000/4000 5.07e-06 / 2.89e-15; qhat t0 <= S: True / True; margin over A.3 bound: 3.235 / 3.313
+[38/99] chain H=8.0 W=4.0 r=0.0 p=0.05 k=2 tau=240.0 qhat=0.0250: delta at T=2000/4000 1.14e-06 / 3.32e-16; qhat t0 <= S: True / True; margin over A.3 bound: 2.591 / 2.656
+[39/99] chain H=8.0 W=4.0 r=0.0 p=0.05 k=3 tau=200.0 qhat=0.0250: delta at T=2000/4000 2.13e-07 / 3.18e-17; qhat t0 <= S: True / True; margin over A.3 bound: 2.401 / 2.455
+[40/99] chain H=8.0 W=4.0 r=0.0 p=0.06 k=1 tau=233.3 qhat=0.0300: delta at T=2000/4000 8.72e-08 / 2.98e-19; qhat t0 <= S: True / True; margin over A.3 bound: 3.262 / 3.326
+[41/99] chain H=8.0 W=4.0 r=0.0 p=0.06 k=2 tau=200.0 qhat=0.0300: delta at T=2000/4000 1.64e-08 / 2.85e-20; qhat t0 <= S: True / True; margin over A.3 bound: 2.613 / 2.666
+[42/99] chain H=8.0 W=4.0 r=0.0 p=0.06 k=3 tau=166.7 qhat=0.0300: delta at T=2000/4000 2.56e-09 / 2.27e-21; qhat t0 <= S: True / True; margin over A.3 bound: 2.419 / 2.464
+[43/99] chain H=8.0 W=4.0 r=0.0 p=0.07 k=1 tau=200.0 qhat=0.0350: delta at T=2000/4000 1.25e-09 / 2.48e-23; qhat t0 <= S: True / True; margin over A.3 bound: 3.280 / 3.334
+[44/99] chain H=8.0 W=4.0 r=0.0 p=0.07 k=2 tau=171.4 qhat=0.0350: delta at T=2000/4000 2.01e-10 / 2.03e-24; qhat t0 <= S: True / True; margin over A.3 bound: 2.628 / 2.674
+[45/99] chain H=8.0 W=4.0 r=0.0 p=0.07 k=3 tau=142.9 qhat=0.0350: delta at T=2000/4000 2.7e-11 / 1.38e-25; qhat t0 <= S: True / True; margin over A.3 bound: 2.432 / 2.470
+[46/99] chain H=8.0 W=4.0 r=0.0 p=0.08 k=1 tau=175.0 qhat=0.0400: delta at T=2000/4000 1.56e-11 / 1.73e-27; qhat t0 <= S: True / True; margin over A.3 bound: 3.294 / 3.341
+[47/99] chain H=8.0 W=4.0 r=0.0 p=0.08 k=2 tau=150.0 qhat=0.0400: delta at T=2000/4000 2.19e-12 / 1.24e-28; qhat t0 <= S: True / True; margin over A.3 bound: 2.640 / 2.679
+[48/99] chain H=8.0 W=4.0 r=0.0 p=0.08 k=3 tau=125.0 qhat=0.0400: delta at T=2000/4000 2.57e-13 / 7.33e-30; qhat t0 <= S: True / True; margin over A.3 bound: 2.441 / 2.474
+[49/99] chain H=8.0 W=4.0 r=0.0 p=0.1 k=1 tau=140.0 qhat=0.0500: delta at T=2000/4000 1.73e-15 / 5.57e-36; qhat t0 <= S: True / True; margin over A.3 bound: 3.313 / 3.350
+[50/99] chain H=8.0 W=4.0 r=0.0 p=0.1 k=2 tau=120.0 qhat=0.0500: delta at T=2000/4000 1.94e-16 / 3.15e-37; qhat t0 <= S: True / True; margin over A.3 bound: 2.656 / 2.687
+[51/99] chain H=8.0 W=4.0 r=0.0 p=0.1 k=3 tau=100.0 qhat=0.0500: delta at T=2000/4000 1.82e-17 / 1.48e-38; qhat t0 <= S: True / True; margin over A.3 bound: 2.455 / 2.481
+[52/99] chain H=8.0 W=4.0 r=0.0 p=0.12 k=1 tau=116.7 qhat=0.0600: delta at T=2000/4000 1.37e-19 / 1.13e-44; qhat t0 <= S: True / True; margin over A.3 bound: 3.326 / 3.356
+[53/99] chain H=8.0 W=4.0 r=0.0 p=0.12 k=2 tau=100.0 qhat=0.0600: delta at T=2000/4000 1.27e-20 / 5.27e-46; qhat t0 <= S: True / True; margin over A.3 bound: 2.666 / 2.692
+[54/99] chain H=8.0 W=4.0 r=0.0 p=0.12 k=3 tau=83.3 qhat=0.0600: delta at T=2000/4000 9.84e-22 / 2.05e-47; qhat t0 <= S: True / True; margin over A.3 bound: 2.463 / 2.485
+[55/99] chain H=10.0 W=4.0 r=0.0 p=0.02 k=1 tau=900.0 qhat=0.0100: delta at T=2000/4000 0.332 / 0.00201; qhat t0 <= S: True / True; margin over A.3 bound: 3.191 / 3.133
+[56/99] chain H=10.0 W=4.0 r=0.0 p=0.02 k=2 tau=800.0 qhat=0.0100: delta at T=2000/4000 0.219 / 0.000745; qhat t0 <= S: True / True; margin over A.3 bound: 2.354 / 2.498
+[57/99] chain H=10.0 W=4.0 r=0.0 p=0.02 k=3 tau=700.0 qhat=0.0100: delta at T=2000/4000 0.129 / 0.000243; qhat t0 <= S: True / True; margin over A.3 bound: 2.148 / 2.317
+[58/99] chain H=10.0 W=4.0 r=0.0 p=0.03 k=1 tau=600.0 qhat=0.0150: delta at T=2000/4000 0.0364 / 1.81e-06; qhat t0 <= S: True / True; margin over A.3 bound: 3.066 / 3.223
+[59/99] chain H=10.0 W=4.0 r=0.0 p=0.03 k=2 tau=533.3 qhat=0.0150: delta at T=2000/4000 0.0174 / 4.57e-07; qhat t0 <= S: True / True; margin over A.3 bound: 2.423 / 2.575
+[60/99] chain H=10.0 W=4.0 r=0.0 p=0.03 k=3 tau=466.7 qhat=0.0150: delta at T=2000/4000 0.00731 / 1.01e-07; qhat t0 <= S: True / True; margin over A.3 bound: 2.250 / 2.383
+[61/99] chain H=10.0 W=4.0 r=0.0 p=0.04 k=1 tau=450.0 qhat=0.0200: delta at T=2000/4000 0.00193 / 6.6e-10; qhat t0 <= S: True / True; margin over A.3 bound: 3.133 / 3.266
+[62/99] chain H=10.0 W=4.0 r=0.0 p=0.04 k=2 tau=400.0 qhat=0.0200: delta at T=2000/4000 0.000712 / 1.26e-10; qhat t0 <= S: True / True; margin over A.3 bound: 2.498 / 2.613
+[63/99] chain H=10.0 W=4.0 r=0.0 p=0.04 k=3 tau=350.0 qhat=0.0200: delta at T=2000/4000 0.00023 / 2.11e-11; qhat t0 <= S: True / True; margin over A.3 bound: 2.317 / 2.415
+[64/99] chain H=10.0 W=4.0 r=0.0 p=0.05 k=1 tau=360.0 qhat=0.0250: delta at T=2000/4000 6.49e-05 / 1.41e-13; qhat t0 <= S: True / True; margin over A.3 bound: 3.187 / 3.291
+[65/99] chain H=10.0 W=4.0 r=0.0 p=0.05 k=2 tau=320.0 qhat=0.0250: delta at T=2000/4000 1.94e-05 / 2.16e-14; qhat t0 <= S: True / True; margin over A.3 bound: 2.545 / 2.634
+[66/99] chain H=10.0 W=4.0 r=0.0 p=0.05 k=3 tau=280.0 qhat=0.0250: delta at T=2000/4000 5.07e-06 / 2.89e-15; qhat t0 <= S: True / True; margin over A.3 bound: 2.357 / 2.434
+[67/99] chain H=10.0 W=4.0 r=0.0 p=0.06 k=1 tau=300.0 qhat=0.0300: delta at T=2000/4000 1.59e-06 / 2.1e-17; qhat t0 <= S: True / True; margin over A.3 bound: 3.223 / 3.308
+[68/99] chain H=10.0 W=4.0 r=0.0 p=0.06 k=2 tau=266.7 qhat=0.0300: delta at T=2000/4000 3.98e-07 / 2.68e-18; qhat t0 <= S: True / True; margin over A.3 bound: 2.575 / 2.649
+[69/99] chain H=10.0 W=4.0 r=0.0 p=0.06 k=3 tau=233.3 qhat=0.0300: delta at T=2000/4000 8.72e-08 / 2.98e-19; qhat t0 <= S: True / True; margin over A.3 bound: 2.383 / 2.446
+[70/99] chain H=10.0 W=4.0 r=0.0 p=0.07 k=1 tau=257.1 qhat=0.0350: delta at T=2000/4000 3.1e-08 / 2.39e-21; qhat t0 <= S: True / True; margin over A.3 bound: 3.248 / 3.319
+[71/99] chain H=10.0 W=4.0 r=0.0 p=0.07 k=2 tau=228.6 qhat=0.0350: delta at T=2000/4000 6.65e-09 / 2.6e-22; qhat t0 <= S: True / True; margin over A.3 bound: 2.597 / 2.659
+[72/99] chain H=10.0 W=4.0 r=0.0 p=0.07 k=3 tau=200.0 qhat=0.0350: delta at T=2000/4000 1.25e-09 / 2.48e-23; qhat t0 <= S: True / True; margin over A.3 bound: 2.401 / 2.455
+[73/99] chain H=10.0 W=4.0 r=0.0 p=0.08 k=1 tau=225.0 qhat=0.0400: delta at T=2000/4000 5.04e-10 / 2.19e-25; qhat t0 <= S: True / True; margin over A.3 bound: 3.266 / 3.328
+[74/99] chain H=10.0 W=4.0 r=0.0 p=0.08 k=2 tau=200.0 qhat=0.0400: delta at T=2000/4000 9.47e-11 / 2.08e-26; qhat t0 <= S: True / True; margin over A.3 bound: 2.613 / 2.666
+[75/99] chain H=10.0 W=4.0 r=0.0 p=0.08 k=3 tau=175.0 qhat=0.0400: delta at T=2000/4000 1.56e-11 / 1.73e-27; qhat t0 <= S: True / True; margin over A.3 bound: 2.415 / 2.462
+[76/99] chain H=10.0 W=4.0 r=0.0 p=0.1 k=1 tau=180.0 qhat=0.0500: delta at T=2000/4000 8.84e-14 / 1.12e-33; qhat t0 <= S: True / True; margin over A.3 bound: 3.291 / 3.340
+[77/99] chain H=10.0 W=4.0 r=0.0 p=0.1 k=2 tau=160.0 qhat=0.0500: delta at T=2000/4000 1.32e-14 / 8.43e-35; qhat t0 <= S: True / True; margin over A.3 bound: 2.634 / 2.677
+[78/99] chain H=10.0 W=4.0 r=0.0 p=0.1 k=3 tau=140.0 qhat=0.0500: delta at T=2000/4000 1.73e-15 / 5.57e-36; qhat t0 <= S: True / True; margin over A.3 bound: 2.434 / 2.471
+[79/99] chain H=10.0 W=4.0 r=0.0 p=0.12 k=1 tau=150.0 qhat=0.0600: delta at T=2000/4000 1.02e-17 / 3.32e-42; qhat t0 <= S: True / True; margin over A.3 bound: 3.308 / 3.348
+[80/99] chain H=10.0 W=4.0 r=0.0 p=0.12 k=2 tau=133.3 qhat=0.0600: delta at T=2000/4000 1.26e-18 / 2.07e-43; qhat t0 <= S: True / True; margin over A.3 bound: 2.649 / 2.684
+[81/99] chain H=10.0 W=4.0 r=0.0 p=0.12 k=3 tau=116.7 qhat=0.0600: delta at T=2000/4000 1.37e-19 / 1.13e-44; qhat t0 <= S: True / True; margin over A.3 bound: 2.446 / 2.477
+[82/99] grid  n=7.0 r=0.0 p=0.12 k=1 tau=83.3 qhat=0.0600: delta at T=2000/4000 9.84e-22 / 2.05e-47; qhat t0 <= S: True / True; margin over A.3 bound: 3.343 / 3.365
+[83/99] grid  n=7.0 r=0.0 p=0.12 k=2 tau=66.7 qhat=0.0600: delta at T=2000/4000 6.08e-23 / 6.39e-49; qhat t0 <= S: True / True; margin over A.3 bound: 2.684 / 2.701
+[84/99] grid  n=7.0 r=0.0 p=0.12 k=3 tau=50.0 qhat=0.0600: delta at T=2000/4000 2.82e-24 / 1.49e-50; qhat t0 <= S: True / True; margin over A.3 bound: 2.481 / 2.494
+[85/99] grid  n=7.0 r=0.0 p=0.18 k=1 tau=55.6 qhat=0.0900: delta at T=2000/4000 4.54e-35 / 7.85e-75; qhat t0 <= S: True / True; margin over A.3 bound: 3.358 / 3.372
+[86/99] grid  n=7.0 r=0.0 p=0.18 k=2 tau=44.4 qhat=0.0900: delta at T=2000/4000 1.82e-36 / 1.58e-76; qhat t0 <= S: True / True; margin over A.3 bound: 2.695 / 2.706
+[87/99] grid  n=7.0 r=0.0 p=0.18 k=3 tau=33.3 qhat=0.0900: delta at T=2000/4000 5.48e-38 / 2.39e-78; qhat t0 <= S: True / True; margin over A.3 bound: 2.489 / 2.498
+[88/99] grid  n=7.0 r=0.0 p=0.25 k=1 tau=40.0 qhat=0.1250: delta at T=2000/4000 1.81e-51 / 2.91e-108; qhat t0 <= S: True / True; margin over A.3 bound: 3.366 / 3.376
+[89/99] grid  n=7.0 r=0.0 p=0.25 k=2 tau=32.0 qhat=0.1250: delta at T=2000/4000 5.04e-53 / 4.07e-110; qhat t0 <= S: True / True; margin over A.3 bound: 2.701 / 2.710
+[90/99] grid  n=7.0 r=0.0 p=0.25 k=3 tau=24.0 qhat=0.1250: delta at T=2000/4000 1.05e-54 / 4.26e-112; qhat t0 <= S: True / True; margin over A.3 bound: 2.494 / 2.500
+[91/99] grid  n=9.0 r=0.0 p=0.12 k=1 tau=116.7 qhat=0.0600: delta at T=2000/4000 1.37e-19 / 1.13e-44; qhat t0 <= S: True / True; margin over A.3 bound: 3.326 / 3.356
+[92/99] grid  n=9.0 r=0.0 p=0.12 k=2 tau=100.0 qhat=0.0600: delta at T=2000/4000 1.27e-20 / 5.27e-46; qhat t0 <= S: True / True; margin over A.3 bound: 2.666 / 2.692
+[93/99] grid  n=9.0 r=0.0 p=0.12 k=3 tau=83.3 qhat=0.0600: delta at T=2000/4000 9.84e-22 / 2.05e-47; qhat t0 <= S: True / True; margin over A.3 bound: 2.463 / 2.485
+[94/99] grid  n=9.0 r=0.0 p=0.18 k=1 tau=77.8 qhat=0.0900: delta at T=2000/4000 1.5e-32 / 1.03e-71; qhat t0 <= S: True / True; margin over A.3 bound: 3.346 / 3.366
+[95/99] grid  n=9.0 r=0.0 p=0.18 k=2 tau=66.7 qhat=0.0900: delta at T=2000/4000 9.04e-34 / 3.12e-73; qhat t0 <= S: True / True; margin over A.3 bound: 2.684 / 2.701
+[96/99] grid  n=9.0 r=0.0 p=0.18 k=3 tau=55.6 qhat=0.0900: delta at T=2000/4000 4.54e-35 / 7.85e-75; qhat t0 <= S: True / True; margin over A.3 bound: 2.478 / 2.492
+[97/99] grid  n=9.0 r=0.0 p=0.25 k=1 tau=56.0 qhat=0.1250: delta at T=2000/4000 1.24e-48 / 7.95e-105; qhat t0 <= S: True / True; margin over A.3 bound: 3.357 / 3.372
+[98/99] grid  n=9.0 r=0.0 p=0.25 k=2 tau=48.0 qhat=0.1250: delta at T=2000/4000 5.18e-50 / 1.67e-106; qhat t0 <= S: True / True; margin over A.3 bound: 2.693 / 2.706
+[99/99] grid  n=9.0 r=0.0 p=0.25 k=3 tau=40.0 qhat=0.1250: delta at T=2000/4000 1.81e-51 / 2.91e-108; qhat t0 <= S: True / True; margin over A.3 bound: 2.486 / 2.496
+
+====================================================================================================
+R2-Mo4. Proposition A.3 hypotheses at t0 = T/2, eta = 1e-3: counts of cells meeting each, per family, k, T
+====================================================================================================
+  table   fam  k   n  delta_max  delta_median  delta_lt_0_8  discharged  qt0_le_S  hyp_qt0_ok  horizon_ok  T_ge_4tau  margin_min
+arrival chain  1 108  4.402e-17     5.605e-68           108         108       108         108         108        108       3.334
+arrival chain  2 108  4.114e-14     9.133e-61           108         108       108         108         108        108       2.666
+arrival chain  3 108  3.945e-11     7.906e-51           108         108       108         108         108        108       2.454
+arrival  grid  1  24  1.391e-17     1.337e-55            24          24        24          24           0         24       3.334
+arrival  grid  2  24  1.639e-14     4.415e-48            24          24        24          24           0         24       2.666
+arrival  grid  3  24  1.983e-11     1.477e-40            24          24        24          24           0         24       2.453
+  fixed chain  1 108     0.9989     0.0002364           100         107       108         108          70         69       3.063
+  fixed chain  2 108      0.996     6.594e-05           102         107       108         108          74         74       2.349
+  fixed chain  3 108     0.9863     1.536e-05           105         105       108         108          83         82        2.07
+  fixed  grid  1  24   0.006378     1.477e-21            24          24        24          24           0         24       3.126
+  fixed  grid  2  24   0.002246     1.128e-22            24          24        24          24           0         24       2.498
+  fixed  grid  3  24  0.0006604     7.135e-24            24          24        24          24           0         24       2.325
+
+main-table horizons, per T:
+  fam  k    T  n  delta_max  n_delta_lt_0_8  n_qt0_le_S  n_horizon_ok  n_T_ge_4tau
+chain  1  500 27     0.9989              20          27             4            3
+chain  1 1000 27     0.9329              26          27            15           15
+chain  1 2000 27     0.3317              27          27            24           24
+chain  1 4000 27    0.00201              27          27            27           27
+chain  2  500 27      0.996              22          27             6            6
+chain  2 1000 27     0.8677              26          27            17           17
+chain  2 2000 27     0.2189              27          27            24           24
+chain  2 4000 27   0.000745              27          27            27           27
+chain  3  500 27     0.9863              24          27            10            9
+chain  3 1000 27     0.7629              27          27            20           20
+chain  3 2000 27     0.1289              27          27            26           26
+chain  3 4000 27  0.0002425              27          27            27           27
+ grid  1  500  6   0.006378               6           6             0            6
+ grid  1 1000  6  6.387e-08               6           6             0            6
+ grid  1 2000  6  1.369e-19               6           6             0            6
+ grid  1 4000  6  1.128e-44               6           6             0            6
+ grid  2  500  6   0.002246               6           6             0            6
+ grid  2 1000  6  1.169e-08               6           6             0            6
+ grid  2 2000  6  1.272e-20               6           6             0            6
+ grid  2 4000  6  5.271e-46               6           6             0            6
+ grid  3  500  6  0.0006604               6           6             0            6
+ grid  3 1000  6  1.782e-09               6           6             0            6
+ grid  3 2000  6  9.837e-22               6           6             0            6
+ grid  3 4000  6  2.052e-47               6           6             0            6
+
+cells failing delta < 0.8 or qhat t0 <= S (17):
+  fam  H  grid    p  k table    T  delta  discharged  qhat_t0     S  qt0_le_S
+chain  6   NaN 0.02  1 fixed  500 0.8922        True      2.5  1743      True
+chain  8   NaN 0.02  1 fixed  500 0.9863        True      2.5   501      True
+chain  8   NaN 0.02  2 fixed  500 0.9588        True      2.5 40.25      True
+chain  8   NaN 0.02  3 fixed  500 0.8922       False      2.5 16.14      True
+chain  8   NaN 0.03  1 fixed  500 0.9153        True     3.75  2653      True
+chain  8   NaN 0.03  2 fixed  500 0.8243        True     3.75 111.2      True
+chain 10   NaN 0.02  1 fixed  500 0.9989       False      2.5 102.5      True
+chain 10   NaN 0.02  1 fixed 1000 0.9329        True        5  3570      True
+chain 10   NaN 0.02  2 fixed  500  0.996       False      2.5 16.31      True
+chain 10   NaN 0.02  2 fixed 1000 0.8677        True        5 138.5      True
+chain 10   NaN 0.02  3 fixed  500 0.9863       False      2.5 8.148      True
+chain 10   NaN 0.03  1 fixed  500 0.9859        True     3.75  1027      True
+chain 10   NaN 0.03  2 fixed  500 0.9636        True     3.75 63.54      True
+chain 10   NaN 0.03  3 fixed  500 0.9153       False     3.75 23.32      True
+chain 10   NaN 0.04  1 fixed  500 0.9339        True        5  3559      True
+chain 10   NaN 0.04  2 fixed  500 0.8687        True        5   138      True
+chain 10   NaN 0.05  1 fixed  500 0.8229        True     6.25  7479      True
+
+Proposition A.3 bound vs measured lnS where its hypotheses hold: 792 cells, 0 with measured below the bound (none: consistent); margin min 2.070, median 2.667
+
+§6.2 main table, irreversible column: full mean vs cells meeting the hypotheses at BOTH T=2000 and T=4000
+  chain k=1: full mean 1.129 (n=27)   compliant mean 1.098 (n=24)   excluded: 3
+  chain k=2: full mean 1.104 (n=27)   compliant mean 1.081 (n=24)   excluded: 3
+  chain k=3: full mean 1.085 (n=27)   compliant mean 1.076 (n=26)   excluded: 1
+  grid  k=1: full mean 1.027 (n=6)   compliant mean 1.027 (n=6)   excluded: 0
+  grid  k=2: full mean 1.022 (n=6)   compliant mean 1.022 (n=6)   excluded: 0
+  grid  k=3: full mean 1.018 (n=6)   compliant mean 1.018 (n=6)   excluded: 0
+
+saved: results/checks/cell88_propA3_delta_t0.csv (792 rows), results/checks/cell88_propA3_delta_t0_compliant.csv, logs/cell88_propA3_delta_t0.txt
+===== cell88_propA3_delta_t0 end Tue Nov 24 14:04:16 2026 (0.0 min) =====

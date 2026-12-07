@@ -1,0 +1,6 @@
+$ /usr/bin/python3 batch.py
+# from code/, ok, 341.6s
+
+agreement with e1_chain bisection at eta=0.001, T in (1000, 2000) (relative error in S):
+  worst: 5.69e-06  (grid spacing in ln S is 0.0356, so this is well inside it)
+  the two methods agree

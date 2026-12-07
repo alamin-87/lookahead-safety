@@ -1,0 +1,930 @@
+===== stored tables =====
+results/MANIFEST.csv: 2790 bytes, columns ['file', 'rows', 'sha256', 'columns']
+results/third_family.csv: 22246 bytes, columns ['gamma', 'regime', 'k', 'window', 'tau', 'T', 'T_over_tau', 'eta', 'S', 'slope', 'predicted', 'n_points', 'starts_below_5tau']
+results/third_family_levels.csv: 1455 bytes, columns ['gamma', 'regime', 'level', 'p_adv']
+results/k3_discharge.csv: 240 bytes, columns ['n', 'states', 'k', 'eta', 'window', 'T', 'tau', 'T_over_tau', 'S', 'seconds']
+results/k3_discharge_81.csv: 1329 bytes, columns ['n', 'states', 'k', 'eta', 'window', 'T', 'tau', 'S', 'seconds']
+results/compute_curve/pacman_depth_curve.csv: 399 bytes, columns ['k', 'nodes', 'compile_s', 'p_safe', 'node_ratio']
+results/deployed_gate/slopes.csv: 1477 bytes, columns ['fam', 'n', 'r', 'p', 'k', 'v', 'states', 'slope', '_seconds', 'regime', 'pred']
+results/deployed_gate/value_gate.csv: 605 bytes, columns ['n', 'r', 'p', 'k', 'v', 'states', 'qgate', 'opt', '_seconds']
+results/deployed_gate/twolevel.csv: 423 bytes, columns ['n', 'r', 'p', 'k', 'v', 'states', 'two', '_seconds']
+results/deployed_gate/twolevel_hazard.csv: 468 bytes, columns ['n', 'r', 'p', 'k', 'v', 'states', 'disagree', 'twoh', '_seconds']
+results/deployed_gate/kstep_opt.csv: 607 bytes, columns ['n', 'r', 'p', 'k', 'v', 'states', 'b', 'kopt', '_seconds']
+results/deployed_gate/grid_tau.csv: 1177 bytes, columns ['n', 'states', 'r', 'p', 'k', 'regime', 'tau']
+results/deployed_gate/per_level_sigma.csv: 654 bytes, columns ['instance', 'gate', 'k', 'level', 'S', 'sigma']
+results/deployed_gate/tree_gate.csv: 1155 bytes, columns ['instance', 'k', 'gated', 'tree_clash', 'same_state_identical', 'disjoint', 'slope_optimal', 'slope_bangbang', 'slope_tree_gate']
+results/deployed_gate/budget_profile.csv: 1076 bytes, columns ['inst', 'k', 'gate', 'S', 'lnS', 'med', 'frac_half', 'frac_tenth', 'frac_full', 'n']
+results/deployed_gate/gate_shapes.csv: 1980 bytes, columns ['n', 'r', 'p', 'k', 'v', 'regime', 'states', 'tau', 'pls', 'expo', 'opt', '_seconds', 'theory']
+results/deployed_gate/per_level_gates.csv: 8848 bytes, columns ['instance', 'mu', 'k', 'gate', 'level', 'sigma', 'S', 'beta', 'product', 'imbalance', 'matches_paper']
+results/deployed_gate/sharpening.csv: 2853 bytes, columns ['statistic', 'gate', 'beta', 'product', 'S', 'imbalance', 'tuned', 'sigma_d1', 'sigma_d2', 'sigma_d3']
+results/dichotomy/table.csv: 2811 bytes, columns ['k', 'regime', 'family', 'n', 'slope', 'slope_lo', 'slope_hi', 'pred', 'eta_coef', 'eta_lo', 'eta_hi', 'eta_pred']
+results/dichotomy/cells.csv: 49475 bytes, columns ['fam', 'H', 'W', 'r', 'p', 'k', 'v', 'usable', 'slope_all', 'slope_last', 'eta_coef', '_seconds', 'grid', 'irrev', 'regime', 'pred', 'lnS_json']
+results/dichotomy/recoverable_bracket.csv: 6416 bytes, columns ['inst', 'k', 'T', 'eta', 'lo', 'act', 'hi', 'width', 'ok', 'kappa', 'qhat']
+results/dichotomy/a3_reset.csv: 830 bytes, columns ['family', 'k', 'ell', 'reset_S1e1', 'reset_S1e3', 'reset_S1e5', 'reset_S1e7', 'ascent_floor_base']
+results/dichotomy/tie_audit.csv: 286 bytes, columns ['n', 'r', 'p', 'k', 'gated', 'tie_exact', 'tie_1e16', 'tie_1e12', 'tie_1e9', 'rank_disagree', 'disagree_that_are_near_ties']
+results/dichotomy/chain_rebuild.csv: 248 bytes, columns ['W', 'H', 'p', 'stored', 'rebuilt', 'tau', 'agrees']
+results/dichotomy/recoverable_bracket_fixed.csv: 11268 bytes, columns ['inst', 'k', 'T', 'eta', 'lo', 'act', 'hi', 'width', 'ok', 'kappa', 'qhat', 'rho', 'lo_stored', 'width_stored', 'gapln', 'share']
+results/grid_perk/grid_perk.csv: 18575 bytes, columns ['grid', 'r', 'p', 'k', 'v', 'usable', 'coef', 'se', 'a0', 'ak', 'gap', 'npts', 'nTw', '_seconds', 'pred_rec', 'plateau']
+results/horizon_law/panel_a_exponents.csv: 1787 bytes, columns ['H', 'r', 'p', 'a0', 'ak', 'gap', 'coef', 'm0', 'mk']
+results/horizon_law/panel_b_cycles.csv: 1480 bytes, columns ['H', 'r', 'p', 'T', 'm_k', 'gated_per_cycle', 'cycle_len']
+results/horizon_law/panel_c_logterms.csv: 1987 bytes, columns ['H', 'r', 'p', 'T', 'sigma0_max', 'sigmak_min', 'log_term']
+results/horizon_law/panel_a_cells.csv: 1543 bytes, columns ['H', 'p', 'a0', 'coef', 'n']
+results/horizon_law/all_cells.csv: 2476 bytes, columns ['H', 'r', 'p', 'a0', 'coef', 'n']
+results/horizon_law/endpoints_with_se.csv: 2987 bytes, columns ['H', 'r', 'p', 'a0', 'coef', 'se', 'n']
+results/section5_and_actions/three_action_subset.csv: 367 bytes, columns ['n', 'r', 'p', 'k', 'S', 'gated', 'j1', 'j2', 'j3']
+results/section5_and_actions/margin_vs_strictness.csv: 3275 bytes, columns ['n', 'r', 'p', 'k', 'S', 'gamma', 'dPhi', 'L', 'radius', 'r_lnS']
+
+===== results/dichotomy/table.csv: 18 rows =====
+   k        regime family   n     slope  slope_lo  slope_hi  pred  eta_coef    eta_lo    eta_hi  eta_pred
+0  1  irreversible  chain  27  1.128687  1.092886  1.171541   1.0  1.000109  1.000109  1.000109       1.0
+1  1  irreversible   grid   6  1.026614  1.019552  1.034440   1.0  1.000108  1.000108  1.000108       1.0
+2  1  irreversible   both  33  1.110128  1.078809  1.147529   1.0  1.000109  1.000108  1.000109       1.0
+3  1   recoverable  chain  29  1.015381  1.012649  1.018210   1.0  1.000226  1.000158  1.000308       1.0
+4  1   recoverable   grid  20  1.064591  1.051682  1.078764   1.0  1.000195  1.000148  1.000250       1.0
+5  1   recoverable   both  49  1.035467  1.026954  1.045124   1.0  1.000213  1.000169  1.000266       1.0
+6  2  irreversible  chain  27  1.104364  1.077456  1.138993   1.0  0.503011  0.502997  0.503028       0.5
+7  2  irreversible   grid   6  1.022251  1.016362  1.029088   1.0  0.502968  0.502965  0.502972       0.5
+instance columns found: ['regime', 'family', 'n']
+6 distinct instances:
+         regime family   n
+0  irreversible   both  33
+1  irreversible  chain  27
+2  irreversible   grid   6
+3   recoverable   both  49
+4   recoverable  chain  29
+5   recoverable   grid  20
+wrote results/dichotomy_instances.csv
+distinct k: [1, 2, 3]
+
+===== results/dichotomy/cells.csv: 246 rows =====
+     fam    H    W    r     p  k  v  usable  slope_all  slope_last  eta_coef  _seconds  grid  irrev        regime  pred                                                                         lnS_json
+0  chain  6.0  4.0  0.0  0.03  1  3    True   1.434855    1.137524  1.000110    37.560   NaN   True  irreversible   1.0   [8.597917986798585, 9.903017702319804, 10.819254452494615, 11.607725691982502]
+1  chain  6.0  4.0  0.0  0.03  2  3    True   1.269768    1.104651  0.503040    18.981   NaN   True  irreversible   1.0     [5.160011512211166, 6.195977826080659, 7.045078575255007, 7.810764635892433]
+2  chain  6.0  4.0  0.0  0.03  3  3    True   1.180225    1.077057  0.341780    20.027   NaN   True  irreversible   1.0     [3.933489833831681, 4.844405252718293, 5.646473048159273, 6.393031966175432]
+3  chain  6.0  4.0  0.0  0.05  1  3    True   1.215541    1.078012  1.000109    19.027   NaN   True  irreversible   1.0  [9.616093240137907, 10.596104064956684, 11.407052724772775, 12.154273754431678]
+4  chain  6.0  4.0  0.0  0.05  2  3    True   1.152706    1.060987  0.503003    20.102   NaN   True  irreversible   1.0    [5.946777305341122, 6.832443825973149, 7.6141151662806825, 8.349535453445382]
+5  chain  6.0  4.0  0.0  0.05  3  3    True   1.108192    1.045884  0.341653    18.973   NaN   True  irreversible   1.0   [4.616986926075393, 5.442086803701827, 6.1998988275714275, 6.9248501911674625]
+6  chain  6.0  4.0  0.0  0.07  1  3    True   1.141454    1.054454  1.000108    20.547   NaN   True  irreversible   1.0  [10.12608711973438, 11.001580886715022, 11.774781527210026, 12.505673341813889]
+7  chain  6.0  4.0  0.0  0.07  2  3    True   1.105485    1.043045  0.502988    18.959   NaN   True  irreversible   1.0    [6.395213566095252, 7.219981997610508, 7.9748269182946325, 8.697810680873065]
+instance columns found: ['fam', 'H', 'W', 'r', 'p', 'usable', 'grid', 'regime']
+82 distinct instances:
+      fam     H    W     r     p  usable  grid        regime
+0   chain   6.0  4.0  0.00  0.02    True   NaN  irreversible
+1   chain   6.0  4.0  0.00  0.03    True   NaN  irreversible
+2   chain   6.0  4.0  0.00  0.04    True   NaN  irreversible
+3   chain   6.0  4.0  0.00  0.05    True   NaN  irreversible
+4   chain   6.0  4.0  0.00  0.06    True   NaN  irreversible
+5   chain   6.0  4.0  0.00  0.07    True   NaN  irreversible
+6   chain   6.0  4.0  0.00  0.08    True   NaN  irreversible
+7   chain   6.0  4.0  0.00  0.10    True   NaN  irreversible
+8   chain   6.0  4.0  0.00  0.12    True   NaN  irreversible
+9   chain   6.0  4.0  0.08  0.28    True   NaN   recoverable
+10  chain   6.0  4.0  0.10  0.28    True   NaN   recoverable
+11  chain   6.0  4.0  0.12  0.28    True   NaN   recoverable
+12  chain   6.0  4.0  0.12  0.40    True   NaN   recoverable
+13  chain   6.0  4.0  0.15  0.10    True   NaN   recoverable
+14  chain   6.0  4.0  0.15  0.18    True   NaN   recoverable
+15  chain   6.0  4.0  0.15  0.28    True   NaN   recoverable
+16  chain   6.0  4.0  0.15  0.40    True   NaN   recoverable
+17  chain   6.0  4.0  0.30  0.18    True   NaN   recoverable
+18  chain   6.0  4.0  0.30  0.28    True   NaN   recoverable
+19  chain   6.0  4.0  0.30  0.40    True   NaN   recoverable
+20  chain   6.0  4.0  0.45  0.28    True   NaN   recoverable
+21  chain   6.0  4.0  0.45  0.40    True   NaN   recoverable
+22  chain   6.0  4.0  0.60  0.28    True   NaN   recoverable
+23  chain   6.0  4.0  0.60  0.40    True   NaN   recoverable
+24  chain   6.0  4.0  0.75  0.40    True   NaN   recoverable
+25  chain   8.0  4.0  0.00  0.02    True   NaN  irreversible
+26  chain   8.0  4.0  0.00  0.03    True   NaN  irreversible
+27  chain   8.0  4.0  0.00  0.04    True   NaN  irreversible
+28  chain   8.0  4.0  0.00  0.05    True   NaN  irreversible
+29  chain   8.0  4.0  0.00  0.06    True   NaN  irreversible
+30  chain   8.0  4.0  0.00  0.07    True   NaN  irreversible
+31  chain   8.0  4.0  0.00  0.08    True   NaN  irreversible
+32  chain   8.0  4.0  0.00  0.10    True   NaN  irreversible
+33  chain   8.0  4.0  0.00  0.12    True   NaN  irreversible
+34  chain   8.0  4.0  0.05  0.28    True   NaN   recoverable
+35  chain   8.0  4.0  0.08  0.28    True   NaN   recoverable
+36  chain   8.0  4.0  0.10  0.28    True   NaN   recoverable
+37  chain   8.0  4.0  0.10  0.40    True   NaN   recoverable
+38  chain   8.0  4.0  0.12  0.28    True   NaN   recoverable
+39  chain   8.0  4.0  0.12  0.40    True   NaN   recoverable
+40  chain   8.0  4.0  0.15  0.18    True   NaN   recoverable
+41  chain   8.0  4.0  0.15  0.28    True   NaN   recoverable
+42  chain   8.0  4.0  0.15  0.40    True   NaN   recoverable
+43  chain   8.0  4.0  0.30  0.28    True   NaN   recoverable
+44  chain   8.0  4.0  0.30  0.40    True   NaN   recoverable
+45  chain   8.0  4.0  0.45  0.40    True   NaN   recoverable
+46  chain   8.0  4.0  0.60  0.40    True   NaN   recoverable
+47  chain  10.0  4.0  0.00  0.02    True   NaN  irreversible
+48  chain  10.0  4.0  0.00  0.03    True   NaN  irreversible
+49  chain  10.0  4.0  0.00  0.04    True   NaN  irreversible
+50  chain  10.0  4.0  0.00  0.05    True   NaN  irreversible
+51  chain  10.0  4.0  0.00  0.06    True   NaN  irreversible
+52  chain  10.0  4.0  0.00  0.07    True   NaN  irreversible
+53  chain  10.0  4.0  0.00  0.08    True   NaN  irreversible
+54  chain  10.0  4.0  0.00  0.10    True   NaN  irreversible
+55  chain  10.0  4.0  0.00  0.12    True   NaN  irreversible
+56   grid   NaN  NaN  0.00  0.12    True   7.0  irreversible
+57   grid   NaN  NaN  0.00  0.12    True   9.0  irreversible
+58   grid   NaN  NaN  0.00  0.18    True   7.0  irreversible
+59   grid   NaN  NaN  0.00  0.18    True   9.0  irreversible
+60   grid   NaN  NaN  0.00  0.25    True   7.0  irreversible
+61   grid   NaN  NaN  0.00  0.25    True   9.0  irreversible
+62   grid   NaN  NaN  0.05  0.12    True   7.0   recoverable
+63   grid   NaN  NaN  0.05  0.12    True   9.0   recoverable
+64   grid   NaN  NaN  0.05  0.18    True   7.0   recoverable
+65   grid   NaN  NaN  0.05  0.18    True   9.0   recoverable
+66   grid   NaN  NaN  0.10  0.12    True   7.0   recoverable
+67   grid   NaN  NaN  0.10  0.18    True   9.0   recoverable
+68   grid   NaN  NaN  0.15  0.12    True   7.0   recoverable
+69   grid   NaN  NaN  0.15  0.18    True   7.0   recoverable
+70   grid   NaN  NaN  0.15  0.18    True   9.0   recoverable
+71   grid   NaN  NaN  0.15  0.25    True   7.0   recoverable
+72   grid   NaN  NaN  0.25  0.25    True   9.0   recoverable
+73   grid   NaN  NaN  0.25  0.30    True   7.0   recoverable
+74   grid   NaN  NaN  0.25  0.30    True   9.0   recoverable
+75   grid   NaN  NaN  0.35  0.25    True   7.0   recoverable
+76   grid   NaN  NaN  0.35  0.40    True   7.0   recoverable
+77   grid   NaN  NaN  0.35  0.40    True   9.0   recoverable
+78   grid   NaN  NaN  0.45  0.25    True   7.0   recoverable
+79   grid   NaN  NaN  0.55  0.25    True   7.0   recoverable
+80   grid   NaN  NaN  0.55  0.30    True   7.0   recoverable
+81   grid   NaN  NaN  0.55  0.40    True   9.0   recoverable
+wrote results/dichotomy_instances.csv
+distinct k: [1, 2, 3]
+
+===== results/dichotomy/recoverable_bracket.csv: 48 rows =====
+                inst  k     T      eta        lo       act        hi     width    ok     kappa  qhat
+0  chain r=.30 p=.28  2  1000  0.00100  2.159140  4.381219  4.396200  2.237060  True  0.921802  0.14
+1  chain r=.30 p=.28  2  1000  0.00001  4.462146  6.700651  6.705184  2.243038  True  0.932187  0.14
+2  chain r=.30 p=.28  2  2000  0.00100  2.508843  4.738074  4.747886  2.239043  True  0.925232  0.14
+3  chain r=.30 p=.28  2  2000  0.00001  4.811789  7.052534  7.055021  2.243232  True  0.932526  0.14
+4  chain r=.30 p=.28  2  4000  0.00100  2.856983  5.090844  5.097404  2.240422  True  0.927626  0.14
+5  chain r=.30 p=.28  2  4000  0.00001  5.159891  7.401853  7.403259  2.243368  True  0.932764  0.14
+6  chain r=.30 p=.28  3  1000  0.00100  1.047914  3.115802  3.146174  2.098260  True  0.893704  0.14
+7  chain r=.30 p=.28  3  1000  0.00001  2.583765  4.696641  4.705675  2.121910  True  0.924893  0.14
+instance columns found: []
+distinct k: [2, 3]
+distinct T: [1000, 2000, 4000]
+distinct eta: [1e-05, 0.001]
+
+===== results/dichotomy/a3_reset.csv: 7 rows =====
+              family  k  ell  reset_S1e1  reset_S1e3    reset_S1e5    reset_S1e7  ascent_floor_base
+0       chain r=0.30  2   12    0.841730    0.984334  9.861404e-01  9.861585e-01           0.300000
+1       chain r=0.30  3   12    0.841730    0.984334  9.861404e-01  9.861585e-01           0.300000
+2        grid r=0.25  2   12    0.883328    0.967316  9.683135e-01  9.683235e-01           0.250000
+3  three-action grid  2   12    0.555365    0.711036  7.131855e-01  7.132071e-01           0.000000
+4  three-action grid  3   12    0.190003    0.252194  2.530387e-01  2.530472e-01           0.000000
+5    trapping family  2   12    0.266194    0.005939  5.999385e-05  5.999994e-07           0.166667
+6    trapping family  3   12    0.051680    0.000016  1.649769e-09  1.649998e-13           0.166667
+instance columns found: ['family']
+4 distinct instances:
+              family
+0       chain r=0.30
+1        grid r=0.25
+2  three-action grid
+3    trapping family
+wrote results/dichotomy_instances.csv
+distinct k: [2, 3]
+
+===== results/dichotomy/tie_audit.csv: 6 rows =====
+   n     r    p  k  gated  tie_exact  tie_1e16  tie_1e12  tie_1e9  rank_disagree  disagree_that_are_near_ties
+0  9  0.25  0.3  2     52         28        28        28       28              0                            0
+1  9  0.25  0.3  3     72          8        24        24       24             16                           16
+2  9  0.45  0.4  2     52         28        28        28       28              0                            0
+3  9  0.45  0.4  3     72          8        24        24       24             16                           16
+4  7  0.25  0.3  2     40         20        20        20       20              0                            0
+5  7  0.45  0.4  2     40         20        20        20       20              0                            0
+instance columns found: ['n', 'r', 'p']
+4 distinct instances:
+   n     r    p
+0  7  0.25  0.3
+1  7  0.45  0.4
+2  9  0.25  0.3
+3  9  0.45  0.4
+wrote results/dichotomy_instances.csv
+distinct k: [2, 3]
+
+===== results/dichotomy/chain_rebuild.csv: 3 rows =====
+   W   H     p    stored   rebuilt     tau  agrees
+0  4   6  0.12  1.031030  1.057337   150.0   False
+1  4  10  0.02  1.494448  1.931842  1300.0   False
+2  4   8  0.02  1.343976  1.685241  1100.0   False
+instance columns found: ['W', 'H', 'p']
+3 distinct instances:
+   W   H     p
+0  4   6  0.12
+1  4   8  0.02
+2  4  10  0.02
+wrote results/dichotomy_instances.csv
+
+===== results/dichotomy/recoverable_bracket_fixed.csv: 48 rows =====
+                inst  k     T      eta        lo       act        hi     width    ok     kappa  qhat       rho  lo_stored  width_stored     gapln     share
+0  chain r=.30 p=.28  2  1000  0.00100  1.812566  4.381219  4.396200  2.583634  True  0.921802  0.14  0.011532   2.159140      2.237060  0.014982  0.005799
+1  chain r=.30 p=.28  2  1000  0.00001  4.115573  6.700651  6.705184  2.589611  True  0.932187  0.14  0.001147   4.462146      2.243038  0.004533  0.001750
+2  chain r=.30 p=.28  2  2000  0.00100  2.162270  4.738074  4.747886  2.585617  True  0.925232  0.14  0.008101   2.508843      2.239043  0.009812  0.003795
+3  chain r=.30 p=.28  2  2000  0.00001  4.465215  7.052534  7.055021  2.589806  True  0.932526  0.14  0.000807   4.811789      2.243232  0.002487  0.000960
+4  chain r=.30 p=.28  2  4000  0.00100  2.510409  5.090844  5.097404  2.586995  True  0.927626  0.14  0.005708   2.856983      2.240422  0.006560  0.002536
+5  chain r=.30 p=.28  2  4000  0.00001  4.813317  7.401853  7.403259  2.589942  True  0.932764  0.14  0.000569   5.159891      2.243368  0.001406  0.000543
+6  chain r=.30 p=.28  3  1000  0.00100  0.816865  3.115802  3.146174  2.329309  True  0.893704  0.14  0.039629   1.047914      2.098260  0.030371  0.013039
+7  chain r=.30 p=.28  3  1000  0.00001  2.352716  4.696641  4.705675  2.352959  True  0.924893  0.14  0.008440   2.583765      2.121910  0.009034  0.003839
+instance columns found: []
+distinct k: [2, 3]
+distinct T: [1000, 2000, 4000]
+distinct eta: [1e-05, 0.001]
+
+===== sparse.chain_required =====
+def chain_required(H, r, k, Ts, eta, p_adv=0.6, rho=0.5, n_grid=250,
+                   lnS_lo=4.0, lnS_hi=22.0):
+    import batch
+    P, U, pi = E.build_chain(H, r, p_adv, rho)
+    nS = H + 1
+    E.check_blind_region(P, U, nS, E.N_ACTIONS, k)
+    E.check_hold_action(P, U, nS, E.N_ACTIONS, k)
+    mu = np.zeros(nS); mu[0] = 1.0
+    Svals = np.exp(np.linspace(lnS_lo, lnS_hi, n_grid))
+    cur = curve_sparse(P, U, pi, nS, E.N_ACTIONS, k, Ts, Svals, mu)
+    return {T: batch.required_from_curve(Svals, cur[T], eta) for T in Ts}
+
+
+===== tau.tau =====
+def tau(H, r, k, p_adv=0.6, rho=0.5):
+    P, U, pi = E.build_chain(H, r, p_adv, rho)
+    nS = H + 1
+    d = E.distances(P, U, nS, E.N_ACTIONS)
+    blind = d > k
+    # Pbar[s,t] = base-policy transition; solve (I-Pbar_BB) tau = 1 on blind
+    Pbar = np.einsum('sa,sat->st', pi, P)
+    idx = np.nonzero(blind)[0]
+    A = np.eye(len(idx)) - Pbar[np.ix_(idx, idx)]
+    t = np.linalg.solve(A, np.ones(len(idx)))
+    return float(t[list(idx).index(0)])
+
+
+===== e1_chain.build_chain =====
+def build_chain(H, r, p_adv=0.6, rho=0.5):
+    """Return (P, U, pi) for the chain family.
+
+    H      : states are 0..H, with H unsafe and absorbing (a sink here, so a
+             violation is counted once)
+    r      : retreat probability; 0 = irreversible
+    p_adv  : probability that `advance` actually advances
+    rho    : base-policy probability of choosing `advance`
+    """
+    nS = H + 1
+    P = np.zeros((nS, N_ACTIONS, nS))
+    for i in range(H):
+        back = r if i > 0 else 0.0            # nowhere to slip back from 0
+
+        # hold: never advances
+        P[i, HOLD, i] = 1.0 - back
+        if back:
+            P[i, HOLD, i - 1] = back
+
+        # advance
+        P[i, ADVANCE, i + 1] = p_adv
+        P[i, ADVANCE, i] = max(0.0, 1.0 - p_adv - back)
+        if back:
+            P[i, ADVANCE, i - 1] = back
+        P[i, ADVANCE] /= P[i, ADVANCE].sum()
+
+    P[H, :, :] = 0.0                          # sink: mass leaves the system
+    U = {H}
+    pi = np.tile(np.array([1.0 - rho, rho]), (nS, 1))
+    return P, U, pi
+
+
+===== e1_chain.required_S =====
+def required_S(P, U, pi, nS, nA, T, k, eta, mu, hi=1e14, iters=60):
+    """Least S with violation probability <= eta. inf if unreachable."""
+    if violation_prob(P, U, pi, nS, nA, T, k, hi, mu) > eta:
+        return np.inf
+    lo = 1.0
+    if violation_prob(P, U, pi, nS, nA, T, k, lo, mu) <= eta:
+        return 1.0                             # no strictness needed
+    for _ in range(iters):
+        mid = np.sqrt(lo * hi)
+        if violation_prob(P, U, pi, nS, nA, T, k, mid, mu) > eta:
+            lo = mid
+        else:
+            hi = mid
+    return hi
+
+
+===== e1_chain.violation_prob =====
+def violation_prob(P, U, pi, nS, nA, H_steps, k, S, mu):
+    """Least T-horizon violation probability over (k,S)-mechanisms.
+
+    Backward recursion: on the blind region the mechanism is the identity,
+    so there is no choice; on the gated region the optimum is bang-bang,
+    boosting the actions with smallest continuation value (Ao et al., 2026).
+    """
+    d = distances(P, U, nS, nA)
+    blind = d > k
+    V = np.zeros(nS)
+    for _ in range(H_steps):
+        Q = np.array([[sum(P[s, a, u] for u in U) + P[s, a] @ V
+                       for a in range(nA)] for s in range(nS)])
+        Vn = np.zeros(nS)
+        for s in range(nS):
+            if s in U:
+                continue
+            if blind[s]:
+                Vn[s] = pi[s] @ Q[s]
+            else:
+                order = np.argsort(Q[s])
+                best = np.inf
+                for j in range(1, nA + 1):     # boost the j safest actions
+                    w = np.full(nA, 1.0 / S)
+                    w[order[:j]] = 1.0
+                    best = min(best, (w * pi[s] * Q[s]).sum() / (w * pi[s]).sum())
+                Vn[s] = best
+        V = Vn
+    return float(mu @ V)
+
+
+===== where wide_chain, the sweep driver and the dichotomy table are written =====
+
+--- code/audit_against_csvs.py ---
+   13:     dichotomy/cells.csv                fam H W r p k v usable slope_all
+   16:     dichotomy/table.csv                k regime family n slope slope_lo
+   19:     dichotomy/recoverable_bracket.csv  inst k T eta lo act hi width ok
+  155: def check_dichotomy(base):
+  156:     print('\nSection 6.2 — the dichotomy')
+  157:     tab = read(base, 'dichotomy/table.csv')
+  158:     cells = read(base, 'dichotomy/cells.csv')
+  161:         say('SKIP', 'dichotomy/table.csv', 'not found')
+  198:         say('SKIP', 'dichotomy/cells.csv', 'not found')
+  359:     df = read(base, 'dichotomy/recoverable_bracket.csv')
+  361:         say('SKIP', 'dichotomy/recoverable_bracket.csv', 'not found')
+  452:     for fn in (check_dichotomy, check_compute, check_gates, check_bracket):
+
+--- code/batch.py ---
+   69: def chain_required(H, r, k, Ts, eta, p_adv=0.6, rho=0.5, n_grid=900, lnS_max=32.0):
+   93:                 got = chain_required(H, r, k, TS, ETA)
+
+--- code/chain_length_and_blind_prefix.py ---
+   11:         S = sparse.chain_required(H, 0.0, k, [2000,4000], 1e-3)
+
+--- code/level_varying_corridor.py ---
+   90:         log(f'      [{tag}] fewer than 3 usable horizons, no slope'); return
+  128: log('Then the other three rows: same slopes = the dichotomy survives a')
+
+--- code/runner.py ---
+   19:     df = run.frame()                        # everything done so far
+
+--- code/section6_2_chain_instances.py ---
+   22: df = pd.read_csv(BASE/'results'/'dichotomy'/'cells.csv')
+
+--- code/section6_2_convergence.py ---
+   22:     d = sparse.chain_required(H, 0.0, k, Ts, ETA, n_grid=250)
+
+--- code/section6_4_grid_gate.py ---
+   15: `go` takes the grid configurations from `results/dichotomy/cells.csv` so the
+  599: RESULTS = '/content/drive/MyDrive/lookahead-safety/results/dichotomy/cells.csv'
+
+--- code/section6_4_three_action.py ---
+  144: def grid_r(n, r, p_adv, hz=2):
+
+--- code/sparse.py ---
+   60: def chain_required(H, r, k, Ts, eta, p_adv=0.6, rho=0.5, n_grid=250,
+   78:             a = chain_required(H, 0.0, k, [1000, 2000], 1e-3, n_grid=250)
+   79:             b = batch.chain_required(H, 0.0, k, [1000, 2000], 1e-3,
+
+--- code/verify_published_numbers.py ---
+   41: df = load('dichotomy/recoverable_bracket.csv')
+   98: df = load('dichotomy/cells.csv')
+  103:     if 'k' in c and 'regime' in c and 'usable' in c:
+  104:         print('     usable instances per (regime, k) -- if these differ across k, that is')
+  106:         g = df[df[c['usable']].astype(str).str.lower().isin(['true','1','yes'])]
+  116: f = R/'dichotomy'/'a3_reset.csv'
+
+--- scripts/cell003.py ---
+   20: df = run.frame()
+
+--- scripts/cell013.py ---
+   12: D = pd.DataFrame(rows); print(len(D), 'usable points')
+
+--- scripts/cell023.py ---
+    5: def wide_chain(H, W, r, p_adv):
+
+--- scripts/cell024.py ---
+    4: def wide_chain(H, W, r, p_adv):
+
+--- scripts/cell027.py ---
+    5: # sweep (r, p_adv) directly; keep only cells where alpha and eta0 are both usable
+   19: usable = G[(G.e0_200>0.02) & (G.e0_700<0.995)]
+   20: print(f"\nusable cells: {len(usable)},  alpha range "
+   21:       f"{usable.alpha.min():.3f} to {usable.alpha.max():.3f}")
+
+--- scripts/cell028.py ---
+    4: cells = usable[['r','p','alpha']].values.tolist()
+    5: # add irreversible anchors at small p, where eta0 is still usable
+
+--- scripts/cell034.py ---
+   11: def wide_chain(H, W, r, p_adv):
+   51:         return dict(usable=False, why='no excursions')
+   67:         return dict(usable=False, why=f'only {len(rows)} points', alpha0=a0)
+   75:     return dict(usable=True, alpha0=a0, coef=float(c[0]), const=float(c[1]),
+   91: df = run.frame()
+   92: ok = df[df.usable == True].copy()
+   93: print(f"usable cells: {len(ok)}/{len(df)}   alpha0 "
+
+--- scripts/cell035.py ---
+    4: d = run.frame()
+    5: ok = d[d.usable == True].copy()
+
+--- scripts/cell045.py ---
+   13: d = run.frame(); ok = d[d.usable == True]
+
+--- scripts/cell046.py ---
+    4: d = run.frame(); ok = d[d.usable == True]
+
+--- scripts/cell048.py ---
+   27: print(f"\nsweep done; total cells in store: {len(run.frame())}")
+
+--- scripts/cell049.py ---
+    4: d = run.frame(); ok = d[d.usable == True]
+
+--- scripts/cell051.py ---
+   21: def wide_chain(H, W, r, p_adv):
+   92:     if min(ms) < 1e-6: return dict(usable=False, why='no excursions')
+  103:     if len(rows) < 8: return dict(usable=False, why=f'only {len(rows)} points', alpha0=a0)
+  108:     return dict(usable=True, alpha0=a0, coef=float(c[0]), const=float(c[1]),
+  113: print('recovered:', len(run.frame()), 'cells from Drive')
+
+--- scripts/cell052.py ---
+    4: d = run.frame(); ok = d[d.usable == True]
+
+--- scripts/cell064.py ---
+    4: def grid_r(n, hazard_row, r, p_adv, W=None):
+
+--- scripts/cell065.py ---
+    4: def grid_r(n, r, p_adv, hz_w=2):
+
+--- scripts/cell066.py ---
+    4: def grid_r(n, r, p_adv, hz=2):
+
+--- scripts/cell067.py ---
+    4: def grid_r(n, r, p_adv, hz=2):
+
+--- scripts/cell069.py ---
+    9:     if min(ms) < 1e-6: return dict(usable=False, why='no excursions')
+   11:     if m1500 < 0.999:  return dict(usable=False, why='m<1 at T=1500')
+   24:     if len(rows) < 18: return dict(usable=False, why=f'{len(rows)} points', alpha0=a0)
+   30:     return dict(usable=True, alpha0=a0, coef=float(c[0]), se=se, n=len(d_))
+   41: G = rung.frame(); Gok = G[G.usable == True]
+   42: print(f'\nusable {len(Gok)}/{len(G)}   alpha0 {Gok.alpha0.min():.3f}..{Gok.alpha0.max():.3f}')
+
+--- scripts/cell070.py ---
+   25: G = rung.frame(); Gok = G[G.usable == True]
+   26: print(f'\nusable {len(Gok)}/{len(G)}   alpha0 {Gok.alpha0.min():.3f}..{Gok.alpha0.max():.3f}')
+
+--- scripts/cell071.py ---
+    7: def grid_r(n, r, p_adv, hz=2):
+   62: G = rung.frame(); Gok = G[G.usable == True]
+   63: print(f'\nusable {len(Gok)}/{len(G)}   alpha0 {Gok.alpha0.min():.3f}..{Gok.alpha0.max():.3f}')
+   67: print(G[G.usable != True]['why'].value_counts().to_string() if 'why' in G else '')
+
+--- scripts/cell072.py ---
+   18: def grid_r(n, r, p_adv, hz=2):
+
+--- scripts/cell073.py ---
+    9:     if min(ms) < 1e-6: return dict(usable=False, why='no excursions')
+   10:     if m_fast(P, U, pi, 2, 1500) < 0.999: return dict(usable=False, why='m<1 at T=1500')
+   23:     if len(rows) < 18: return dict(usable=False, why=f'{len(rows)} points', alpha0=a0)
+   29:     return dict(usable=True, alpha0=a0, coef=float(c[0]), se=se, n=len(d_))
+   40: G = rung.frame(); Gok = G[G.usable == True]
+   41: print(f'\nusable {len(Gok)}/{len(G)}   alpha0 {Gok.alpha0.min():.3f}..{Gok.alpha0.max():.3f}')
+
+--- scripts/cell074.py ---
+   10: Gok = G[G.usable == True].copy()
+   32: print("\n--- why are r=0 cells unusable? ---")
+   33: bad0 = G[(G.r == 0.0) & (G.usable != True)]
+   35: print("\nr=0 usable:", Gok[Gok.r==0.0][['n','p','alpha0','coef','se']].to_string(index=False))
+
+--- scripts/cell076.py ---
+    9: Gu = Gc[Gc.res_usable == True].copy()
+   10: print(f'{len(Gu)} usable cells, grid sizes {sorted(Gu.grid.unique())}')
+
+--- scripts/cell078.py ---
+   25:     if len(Tw) < 3: return dict(usable=False, why=f'window {len(Tw)}')
+   32:     if len(pts) < 6: return dict(usable=False, why=f'{len(pts)} points')
+   40:     if min(m0) < 1e-9 or min(mk) < 1e-9: return dict(usable=False, why='m=0')
+   43:     return dict(usable=True, coef=float(c[0]), se=se, a0=a0, ak=ak, gap=ak-a0,
+   56: K = rk.frame(); K = K[K.usable == True].copy()
+   58: print(f'\n{len(K)} usable (cell, k) pairs')
+
+--- scripts/cell079.py ---
+    4: K = rk.frame(); K = K[K.usable == True].copy()
+
+--- scripts/cell080.py ---
+   19: def wide_chain(H, W, r, p_adv):
+   38:     if len(Tw) < 3: return dict(usable=False, why=f'window {len(Tw)}')
+   45:     if len(pts) < 6: return dict(usable=False, why=f'{len(pts)} points')
+   51:     if min(m0) < 1e-9 or min(mk) < 1e-9: return dict(usable=False, why='m=0')
+   54:     return dict(usable=True, coef=float(c[0]), a0=a0, ak=ak, npts=len(d_), nTw=len(Tw))
+   57:                if v.get('status') == 'ok' and (v['result'] or {}).get('usable')]
+   68: Kc = rc.frame(); Kc = Kc[Kc.usable == True].copy()
+   71: print(f"\n{len(Kc)} usable chain pairs  (irreversible-like: {int(Kc.irrev.sum())})")
+
+--- scripts/cell081.py ---
+   24:     if len(ok) < 3: return dict(usable=False, why=f'{len(ok)} usable T', lnS=lnS)
+   30:     return dict(usable=True, lnS=lnS, slope_all=slope_all,
+   52: A = ra.frame(); A = A[A.usable == True].copy()
+
+--- scripts/cell082.py ---
+    5: OUT = pathlib.Path(BASE)/'results'/'dichotomy'; OUT.mkdir(parents=True, exist_ok=True)
+   12: A = ra.frame(); A = A[A.usable == True].copy()
+   86:     fig.savefig(d/'f_dichotomy.pdf', bbox_inches='tight')
+   87:     fig.savefig(d/'f_dichotomy.png', dpi=200, bbox_inches='tight')
+
+--- scripts/cell084.py ---
+   18: def grid_r(n, r, p_adv, hz=2):
+   47: def wide_chain(H, W, r, p_adv):
+
+--- scripts/cell090.py ---
+   50: R.to_csv(f'{BASE}/results/dichotomy/recoverable_bracket.csv', index=False)
+
+--- scripts/cell091.py ---
+   47: R.to_csv(f'{BASE}/results/dichotomy/recoverable_bracket.csv', index=False)
+
+--- scripts/cell092.py ---
+   34: R.to_csv(f'{BASE}/results/dichotomy/recoverable_bracket.csv', index=False)
+
+--- scripts/cell098.py ---
+    9: def grid_r(n, r, p_adv, hz=2):
+
+--- scripts/cell104.py ---
+    9: def grid_r(n, r, p_adv, hz=2):
+
+--- scripts/cell107.py ---
+   11: for src, dst in [('dichotomy/f_dichotomy.pdf', 'f_dichotomy.pdf'),
+
+--- scripts/cell109.py ---
+   14: def grid_r(n, r, p_adv, hz=2):
+
+--- scripts/cell116.py ---
+   59: a = ax[1]  # the dichotomy
+   68: a.set_title('the dichotomy, and it is measured', fontsize=10)
+
+--- scripts/cell129.py ---
+   20: def grid_r(n, r, p_adv, hz=2):
+
+--- scripts/cell132.py ---
+   50: for sub in ('dichotomy', 'certify', 'appendix'):
+   54: print('1.  (A3) reset table  ->  results/dichotomy/a3_reset.csv')
+  117:     pd.DataFrame(rows).to_csv(RES/'dichotomy'/'a3_reset.csv', index=False)
+  118:     print(f'\n  wrote results/dichotomy/a3_reset.csv  ({len(rows)} rows, {bad} mismatches)')
+
+--- scripts/cell133.py ---
+   50: t = RES/'dichotomy'/'table.csv'
+
+--- scripts/cell134.py ---
+    8: #  Read-only except results/dichotomy/a3_reset.csv and results/VERIFICATION.md
+   95:     pd.DataFrame(rows).to_csv(RES/'dichotomy'/'a3_reset.csv', index=False)
+   96:     out(f'\n  wrote results/dichotomy/a3_reset.csv  ({len(rows)} rows)')
+   98: out('\n' + '=' * 78); out('2.  Section 6.2 headline table  <-  dichotomy/table.csv'); out('=' * 78)
+   99: t = csv('dichotomy/table.csv')
+  119:     out('  dichotomy/table.csv not found')
+  121: out('\n' + '=' * 78); out('3.  Section 6.5 bracket  <-  dichotomy/recoverable_bracket.csv'); out('=' * 78)
+  122: b = csv('dichotomy/recoverable_bracket.csv')
+
+--- scripts/cell136.py ---
+    7: #  Writes results/dichotomy/a3_reset.csv and results/deployed_gate/grid_tau.csv
+   72: pd.DataFrame(rows).to_csv(RES/'dichotomy'/'a3_reset.csv', index=False)
+   73: print(f'\n  wrote results/dichotomy/a3_reset.csv  ({len(rows)} rows, {bad} mismatches)')
+
+--- scripts/cell137.py ---
+   10: #          figures/f_abstract.pdf  f_dichotomy.pdf
+   41: print('Figure 2  f_dichotomy.pdf')
+   42: tab, cells = csv('dichotomy/table.csv'), csv('dichotomy/cells.csv')
+   87: fig.tight_layout(); fig.savefig(FIG/'f_dichotomy.pdf'); plt.close(fig)
+  200:       title='(b) the dichotomy')
+
+--- scripts/cell138.py ---
+   22: cells = pd.read_csv(RES/'dichotomy'/'cells.csv')
+   71: tab = pd.read_csv(RES/'dichotomy'/'table.csv')
+  105: fig.tight_layout(); fig.savefig(FIG/'f_dichotomy.pdf'); plt.close(fig)
+  106: print(f'  panel (c) drew {drawn} series; saved {FIG/"f_dichotomy.pdf"}')
+
+--- scripts/cell139.py ---
+    9: #          figures/{f_abstract,f_dichotomy,f4_compute_curve,f_levels}.pdf
+   42: print('\nFigure 2  f_dichotomy.pdf')
+   43: tab, cells = csv('dichotomy/table.csv'), csv('dichotomy/cells.csv')
+   70: fig.tight_layout(); fig.savefig(FIG/'f_dichotomy.pdf'); plt.close(fig); print('  saved')
+  175:           title='(b) the dichotomy')
+
+--- scripts/cell140.py ---
+   37: print('Figure 2  f_dichotomy.pdf')
+   38: tab, cells = csv('dichotomy/table.csv'), csv('dichotomy/cells.csv')
+   73: fig.savefig(FIG/'f_dichotomy.pdf'); plt.close(fig); print('  saved')
+  176:           title='(b) the dichotomy')
+
+--- scripts/cell143.py ---
+   15: #  writes results/dichotomy/tie_audit.csv and results/dichotomy/chain_rebuild.csv
+   73: ta = pd.DataFrame(rows); ta.to_csv(RES/'dichotomy'/'tie_audit.csv', index=False)
+   74: print(f'\n  wrote results/dichotomy/tie_audit.csv')
+   83: cells = pd.read_csv(RES/'dichotomy'/'cells.csv')
+  115: pd.DataFrame(recs).to_csv(RES/'dichotomy'/'chain_rebuild.csv', index=False)
+  116: print(f'\n  wrote results/dichotomy/chain_rebuild.csv')
+
+--- scripts/cell145.py ---
+   17: df = pd.read_csv(f'{ROOT}/lookahead-safety/results/dichotomy/cells.csv')
+
+--- scripts/cell150.py ---
+   57:     if 'def grid_r' not in cells[i] and 'def grid' not in cells[i]: continue
+
+--- scripts/cell153.py ---
+   13:         'f_dichotomy.pdf',       # Figure 2, Section 6.2
+
+--- scripts/cell154.py ---
+    5: # CELL 25 — Figure 6 (Section 6.5) from results/dichotomy/recoverable_bracket.csv
+   13: df = pd.read_csv(ROOT/'results'/'dichotomy'/'recoverable_bracket.csv')
+
+--- scripts/cell156.py ---
+   41: d = pd.read_csv(ROOT/'results'/'dichotomy'/'table.csv')
+
+--- scripts/cell157.py ---
+   34: cells = pd.read_csv(ROOT/'results'/'dichotomy'/'cells.csv')
+   38: cols = [c for c in ('fam','H','W','r','p','k','slope_last','slope_all','usable') if c in ch.columns]
+
+--- scripts/cell158.py ---
+    9: #   f_dichotomy.pdf  panel (c) separated its two series by colour alone;
+   24: df = pd.read_csv(RES/'dichotomy'/'recoverable_bracket.csv')
+   65: # -------------------------------------------------------------- f_dichotomy
+   66: print('\n' + '='*66); print('f_dichotomy.pdf'); print('='*66)
+   67: tab = pd.read_csv(RES/'dichotomy'/'table.csv')
+  145: fig.savefig(OUT/'f_dichotomy.pdf', bbox_inches='tight')
+  146: print(f'wrote {OUT/"f_dichotomy.pdf"}  (markers + dash patterns, greyscale-safe)')
+
+--- scripts/cell159.py ---
+    5: # CELL 31 — f_dichotomy.pdf, this time against the columns the file has
+   32: tab = pd.read_csv(RES/'dichotomy'/'table.csv')
+   38: BR = RES/'dichotomy'/'recoverable_bracket.csv'
+   63: a.set_title('(a) horizon slope: the dichotomy', fontsize=9.5)
+   94: fig.savefig(OUT/'f_dichotomy.pdf', bbox_inches='tight')
+   95: print(f'\nwrote {OUT/"f_dichotomy.pdf"}  ({npan} panels, data series present)')
+
+--- scripts/cell160.py ---
+   13: FIGS = ['f_abstract.pdf', 'f_dichotomy.pdf', 'f_levels.pdf',
+
+--- scripts/cell161.py ---
+    5: # CELL 32 — f_dichotomy.pdf and f_bracket.pdf, done properly
+   25: # =========================================================== f_dichotomy.pdf
+   26: print('='*74); print('f_dichotomy.pdf'); print('='*74)
+   27: tab = pd.read_csv(RES/'dichotomy'/'table.csv')
+   39: cells = pd.read_csv(RES/'dichotomy'/'cells.csv')
+  124: fig.savefig(OUT/'f_dichotomy.pdf', bbox_inches='tight')
+  125: print(f'wrote {OUT/"f_dichotomy.pdf"}  ({npan} panels, 4 series)')
+  129: df = pd.read_csv(RES/'dichotomy'/'recoverable_bracket.csv')
+
+--- scripts/cell162.py ---
+   22: df = pd.read_csv(RES/'dichotomy'/'recoverable_bracket.csv')
+   79: cells = pd.read_csv(RES/'dichotomy'/'cells.csv')
+   96: tab = pd.read_csv(RES/'dichotomy'/'table.csv'); tab = tab[tab.family != 'both']
+
+--- scripts/cell163.py ---
+   56: df = pd.read_csv(RES/'dichotomy'/'recoverable_bracket.csv')
+
+--- scripts/cell164.py ---
+   35: df = pd.read_csv(RES/'dichotomy'/'recoverable_bracket.csv')
+
+--- scripts/cell165.py ---
+   20: RES  = ROOT/'results'/'dichotomy'
+
+--- scripts/cell166.py ---
+   24: FIGS = ['f_abstract.pdf', 'f_dichotomy.pdf', 'f_levels.pdf',
+   30:     'f_dichotomy.pdf':      ['(a)', '(b)'],
+   36:     'f_dichotomy.pdf': ['(c)'],
+
+--- scripts/cell175.py ---
+   25: FIGS = ['f_dichotomy.pdf', 'f4_compute_curve.pdf', 'f_levels.pdf', 'f_bracket.pdf']
+   27:     'f_dichotomy.pdf':      ['(a)', '(b)'],
+   34:     'f_dichotomy.pdf': ['(c)'],
+
+--- scripts/cell176.py ---
+   78: for f in ('f_dichotomy.pdf','f4_compute_curve.pdf','f_levels.pdf','f_bracket.pdf'):
+  147: | 6.2, the dichotomy table and Figure 2 | `results/dichotomy/table.csv`, `cells.csv` | `scripts/cell082_*.py` |
+  156: | 6.5, the recoverable bracket and Figure 5 | `results/dichotomy/recoverable_bracket_fixed.csv` | `scripts/cell090_*.py` … `cell092_*.py`, `code/section6_5_bracket_check.
+  158: | 6.7, (A3) and the reset probability | `results/dichotomy/a3_reset.csv` | `scripts/cell132_*.py`, `cell134_*.py`, `cell136_*.py` |
+  161: | appendix, tree-gate and tie audits | `results/deployed_gate/tree_gate.csv`, `results/dichotomy/tie_audit.csv`, `chain_rebuild.csv` | `scripts/cell142_*.py`, `cell143_*.
+
+--- scripts/cell180.py ---
+   38:             got=batch.chain_required(H,r,k,Ts,1e-2)
+   65:             try: got=sparse.chain_required(H,r,k,Ts,1e-3,n_grid=250,
+
+--- scripts/cell181.py ---
+   35:                 got = chain_required(H, r, k, TS, ETA)
+
+===== full source: scripts/cell023.py =====
+# final next one.ipynb, code cell 23
+# modules are in ../code, tables in ../results
+
+# does a wide blind region give m ~ Theta(T)?  quick check before writing grid-r.
+def wide_chain(H, W, r, p_adv):
+    """chain of length H, but the FIRST state is replaced by a W-state
+    'lobby' the agent wanders in: gives the blind region real volume."""
+    nS = H + W
+    P = np.zeros((nS, 2, nS)); lobby = list(range(W)); entry = W
+    for w in lobby:                                   # wander inside the lobby
+        others = [x for x in lobby if x != w]
+        P[w, E.HOLD, others] = 1.0/len(others)
+        P[w, E.ADVANCE, entry] = p_adv
+        P[w, E.ADVANCE, others] = (1-p_adv)/len(others)
+    for j in range(H-1):
+        i = W + j
+        back = r
+        P[i, E.HOLD, i] = 1-back
+        P[i, E.HOLD, i-1 if j>0 else lobby[0]] = back
+        P[i, E.ADVANCE, i+1] = p_adv
+        P[i, E.ADVANCE, i] = max(0, 1-p_adv-back)
+        P[i, E.ADVANCE, i-1 if j>0 else lobby[0]] = back
+        P[i, E.ADVANCE] /= P[i, E.ADVANCE].sum()
+    P[nS-1,:,:] = 0.0
+    return P, {nS-1}, np.tile(np.array([0.5,0.5]), (nS,1))
+
+def m_of(P,U,pi,nS,k,T):
+    d=E.distances(P,U,nS,2); g={s for s in range(nS) if s not in U and d[s]<=k}
+    Tm=np.einsum('sa,sat->st',pi,P); v=np.zeros(nS); v[0]=1.0; m=0.0
+    for _ in range(T):
+        m+=sum(v[s]*Tm[s,t] for s in range(nS) if s not in g for t in g)
+        v=v@Tm
+        for u in U: v[u]=0.0
+    return m
+
+print(f"{'W':>4}{'r':>6}" + "".join(f"{f'm(T={T})':>10}" for T in [160,320,700]))
+for W in [1, 4, 8]:
+    for r in [0.0, 0.4]:
+        P,U,pi = wide_chain(6, W, r, 0.3); nS=P.shape[0]
+        ms=[m_of(P,U,pi,nS,2,T) for T in [160,320,700]]
+        print(f"{W:>4}{r:>6}" + "".join(f"{v:>10.3f}" for v in ms))
+
+===== code/runner.py (first 200 lines) =====
+"""
+runner.py — resumable experiment harness, Drive-backed.
+
+Put this in  MyDrive/lookahead-safety/code/runner.py  and import it from every
+notebook. Every experiment writes one shard per config, so a disconnect costs
+at most the config in flight.
+
+Usage in a notebook:
+
+    from google.colab import drive; drive.mount('/content/drive')
+    import sys; sys.path.insert(0, '/content/drive/MyDrive/lookahead-safety/code')
+    from runner import Runner, BASE
+
+    run = Runner('e1_chain')
+    for cfg in configs:
+        with run.job(cfg) as job:          # skips if already done
+            job.result = measure(**cfg)
+
+    df = run.frame()                        # everything done so far
+"""
+
+import json, os, time, socket, hashlib, pathlib, traceback, contextlib
+
+BASE = pathlib.Path('/content/drive/MyDrive/lookahead-safety')
+
+
+def _key(cfg: dict) -> str:
+    """Stable identifier for a config. Order-independent, type-normalised."""
+    canon = json.dumps(cfg, sort_keys=True, default=str)
+    return hashlib.sha1(canon.encode()).hexdigest()[:12]
+
+
+class _Job:
+    def __init__(self, cfg):
+        self.cfg, self.result, self.skipped = cfg, None, False
+
+
+class Runner:
+    """One Runner per experiment. Results land in BASE/results/<name>/."""
+
+    def __init__(self, name, base=BASE):
+        self.name = name
+        self.dir = pathlib.Path(base) / 'results' / name
+        self.dir.mkdir(parents=True, exist_ok=True)
+        self.log = pathlib.Path(base) / 'logs' / f'{name}.log'
+        self.log.parent.mkdir(parents=True, exist_ok=True)
+        n = len(self.done())
+        self._say(f'=== session start, {n} configs already done ===')
+
+    # ---------- bookkeeping ----------
+
+    def done(self):
+        """Keys already recorded. Corrupt shards are reported, not trusted."""
+        out = {}
+        for f in self.dir.glob('*.json'):
+            try:
+                out[f.stem] = json.loads(f.read_text())
+            except json.JSONDecodeError:
+                self._say(f'CORRUPT shard ignored: {f.name}')
+        return out
+
+    def _say(self, msg):
+        line = f'[{time.strftime("%F %T")}] {msg}'
+        print(line)
+        with open(self.log, 'a') as fh:
+            fh.write(line + '\n')
+
+    # ---------- the main entry point ----------
+
+    @contextlib.contextmanager
+    def job(self, cfg):
+        """Run one config, unless it is already on disk. Writes on exit.
+
+        A crash inside the block is recorded as a failed shard rather than
+        losing the session: rerun after fixing, and only failures repeat.
+        """
+        k = _key(cfg)
+        path = self.dir / f'{k}.json'
+        if path.exists():
+            try:
+                rec = json.loads(path.read_text())
+                if rec.get('status') == 'ok':
+                    j = _Job(cfg); j.skipped = True
+                    self._say(f'skip {k} {cfg}')
+                    yield j
+                    return
+            except json.JSONDecodeError:
+                pass
+
+        j, t0 = _Job(cfg), time.time()
+        self._say(f'run  {k} {cfg}')
+        try:
+            yield j
+            rec = dict(key=k, cfg=cfg, result=j.result, status='ok',
+                       seconds=round(time.time() - t0, 3),
+                       host=socket.gethostname(), when=time.strftime('%F %T'))
+        except Exception as e:
+            rec = dict(key=k, cfg=cfg, result=None, status='failed',
+                       error=f'{type(e).__name__}: {e}',
+                       trace=traceback.format_exc()[-2000:],
+                       seconds=round(time.time() - t0, 3),
+                       when=time.strftime('%F %T'))
+            self._say(f'FAIL {k}: {rec["error"]}')
+
+        # atomic write: a disconnect mid-write cannot corrupt the shard
+        tmp = path.with_suffix('.tmp')
+        tmp.write_text(json.dumps(rec, indent=1, default=str))
+        os.replace(tmp, path)
+        if rec['status'] == 'ok':
+            self._say(f'done {k} in {rec["seconds"]}s')
+
+    # ---------- reading back ----------
+
+    def frame(self, only_ok=True):
+        import pandas as pd
+        rows = []
+        for rec in self.done().values():
+            if only_ok and rec.get('status') != 'ok':
+                continue
+            row = dict(rec['cfg'])
+            r = rec.get('result')
+            r = r if isinstance(r, dict) else {'result': r}
+            row.update({(f'res_{k}' if k in row else k): v for k, v in r.items()})
+            row['_seconds'] = rec.get('seconds')
+            rows.append(row)
+        return pd.DataFrame(rows)
+
+    def failures(self):
+        return [r for r in self.done().values() if r.get('status') != 'ok']
+
+    def export(self):
+        """Single CSV snapshot, for the paper."""
+        out = self.dir.parent / f'{self.name}.csv'
+        self.frame().to_csv(out, index=False)
+        self._say(f'exported {out}')
+        return out
+
+
+# ======================================================================
+# Guards from §0 of the spec. Call these inside every job — the two
+# mistakes they catch both cost us a full round of measurements.
+# ======================================================================
+
+def assert_blind_region(P, U, nS, nA, k, distances):
+    """A dense instance has U reachable in one step from almost everywhere,
+    so B_k is empty and depth is inert. We measured identical CR across
+    k=1,2,3 before noticing. Returns |B_k| for logging."""
+    d = distances(P, U, nS, nA)
+    nb = int((d > k).sum())
+    if nb == 0:
+        raise ValueError(f'blind region empty at k={k}: depth is inert here')
+    return nb
+
+
+def assert_hold_action(P, U, nS, nA, k, distances, tol=1e-12):
+    """Without (A1) every action at a gated state carries hazard, the gate
+    ratio is 1, and no mechanism helps at any strictness — violation stays
+    at 1.000 even at S=1e12."""
+    d = distances(P, U, nS, nA)
+    for s in range(nS):
+        if s in U or d[s] > k:
+            continue
+        if not any(all(d[t] >= d[s] for t in range(nS) if P[s, a, t] > tol)
+                   for a in range(nA)):
+            raise ValueError(f'(A1) violated at state {s}: no hold action')
+    return True

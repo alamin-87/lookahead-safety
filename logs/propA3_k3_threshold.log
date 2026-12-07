@@ -1,0 +1,43 @@
+
+[grid 7x7 r=0.0 p_adv=0.18 k=1] arrival time 55.6
+   eta=0.001   [fixed   ] T=500..4000  last-doubling 1.0205  four-point 1.0491  pred 1.0000  below threshold
+   eta=0.001   [rescaled] T=1111..8889  last-doubling 1.0091  four-point 1.0213  pred 1.0000  below threshold
+   eta=0.0001  [fixed   ] T=500..4000  last-doubling 1.0205  four-point 1.0491  pred 1.0000  below threshold
+   eta=0.0001  [rescaled] T=1111..8889  last-doubling 1.0091  four-point 1.0213  pred 1.0000  below threshold
+   eta=3e-05   [fixed   ] T=500..4000  last-doubling 1.0205  four-point 1.0491  pred 1.0000  below threshold
+   eta=3e-05   [rescaled] T=1111..8889  last-doubling 1.0091  four-point 1.0213  pred 1.0000  below threshold
+
+[grid 7x7 r=0.0 p_adv=0.18 k=2] arrival time 44.4
+   eta=0.001   [fixed   ] T=500..4000  last-doubling 1.0165  four-point 1.0390  pred 1.0000  below threshold
+   eta=0.001   [rescaled] T=889..7111  last-doubling 1.0092  four-point 1.0215  pred 1.0000  below threshold
+   eta=0.0001  [fixed   ] T=500..4000  last-doubling 1.0165  four-point 1.0388  pred 1.0000  below threshold
+   eta=0.0001  [rescaled] T=889..7111  last-doubling 1.0092  four-point 1.0215  pred 1.0000  below threshold
+   eta=3e-05   [fixed   ] T=500..4000  last-doubling 1.0164  four-point 1.0388  pred 1.0000  below threshold
+   eta=3e-05   [rescaled] T=889..7111  last-doubling 1.0092  four-point 1.0214  pred 1.0000  below threshold
+
+[grid 7x7 r=0.0 p_adv=0.18 k=3] arrival time 33.3
+   eta=0.001   [fixed   ] T=500..4000  last-doubling 1.0128  four-point 1.0298  pred 1.0000  ABOVE threshold
+   eta=0.001   [rescaled] T=667..5333  last-doubling 1.0096  four-point 1.0223  pred 1.0000  ABOVE threshold
+   eta=0.0001  [fixed   ] T=500..4000  last-doubling 1.0126  four-point 1.0293  pred 1.0000  below threshold
+   eta=0.0001  [rescaled] T=667..5333  last-doubling 1.0094  four-point 1.0219  pred 1.0000  below threshold
+   eta=3e-05   [fixed   ] T=500..4000  last-doubling 1.0126  four-point 1.0292  pred 1.0000  below threshold
+   eta=3e-05   [rescaled] T=667..5333  last-doubling 1.0094  four-point 1.0218  pred 1.0000  below threshold
+
+[grid 9x9 r=0.0 p_adv=0.18 k=1] arrival time 77.8
+   eta=0.001   [fixed   ] T=500..4000  last-doubling 1.0289  four-point 1.0706  pred 1.0000  below threshold
+   eta=0.001   [rescaled] T=1556..12444  last-doubling 1.0091  four-point 1.0213  pred 1.0000  below threshold
+   eta=0.0001  [fixed   ] T=500..4000  last-doubling 1.0289  four-point 1.0706  pred 1.0000  below threshold
+   eta=0.0001  [rescaled] T=1556..12444  last-doubling 1.0091  four-point 1.0213  pred 1.0000  below threshold
+   eta=3e-05   [fixed   ] T=500..4000  last-doubling 1.0289  four-point 1.0706  pred 1.0000  below threshold
+   eta=3e-05   [rescaled] T=1556..12444  last-doubling 1.0091  four-point 1.0213  pred 1.0000  below threshold
+
+[grid 9x9 r=0.0 p_adv=0.18 k=2] arrival time 66.7
+   eta=0.001   [fixed   ] T=500..4000  last-doubling 1.0248  four-point 1.0597  pred 1.0000  below threshold
+   eta=0.001   [rescaled] T=1333..10667  last-doubling 1.0092  four-point 1.0215  pred 1.0000  below threshold
+   eta=0.0001  [fixed   ] T=500..4000  last-doubling 1.0248  four-point 1.0595  pred 1.0000  below threshold
+   eta=0.0001  [rescaled] T=1333..10667  last-doubling 1.0092  four-point 1.0214  pred 1.0000  below threshold
+   eta=3e-05   [fixed   ] T=500..4000  last-doubling 1.0248  four-point 1.0594  pred 1.0000  below threshold
+   eta=3e-05   [rescaled] T=1333..10667  last-doubling 1.0092  four-point 1.0214  pred 1.0000  below threshold
+
+[grid 9x9 r=0.0 p_adv=0.18 k=3] arrival time 55.6
+   eta=0.001   [fixed   ] T=500..4000  last-doubling 1.0211  four-point 1.0498  pred 1.0000  ABOVE threshold

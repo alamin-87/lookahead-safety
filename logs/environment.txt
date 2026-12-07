@@ -1,0 +1,16 @@
+recorded: 2026-11-17T16:49:44.298522Z
+os: Linux-6.6.159+-x86_64-with-glibc2.39
+os-release: Ubuntu 24.04.5 LTS
+cpu model: Intel(R) Xeon(R) CPU @ 2.20GHz
+cpu cores (logical): 2
+cache: L1d cache: 32 KiB (1 instance);L1i cache: 32 KiB (1 instance);L2 cache: 256 KiB (1 instance);L3 cache: 55 MiB (1 instance)
+ram total: 12Gi
+gpu: none
+python: 3.13.18
+numpy: 2.4.6
+scipy: 1.16.3
+pandas: 2.2.3
+matplotlib: 3.10.0
+networkx: 3.7
+problog: not installed
+pysdd: not installed

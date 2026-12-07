@@ -1,0 +1,53 @@
+% Figure 1 of "The Value of Lookahead for Safety": the reversibility schematic.
+% Identical to the TikZ in the manuscript. Build: pdflatex f_schematic.tex
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[x=1mm, y=1mm, >={Stealth[length=1.6mm]}, line width=.5pt]
+% ---------------- left: recoverable ----------------
+\begin{scope}
+  \draw[->] (0,0) -- (58,0) node[anchor=north east, font=\scriptsize] {time};
+  \draw[->] (0,0) -- (0,26) node[above, font=\scriptsize] {$d(s)$};
+  \foreach \y/\l in {4/1, 10/2, 16/$k$} {
+     \draw[dotted, gray] (0,\y) -- (56,\y);
+     \node[left, font=\scriptsize] at (-.5,\y) {\l};}
+  \fill[gray!18] (0,0) rectangle (56,16);
+  \node[font=\scriptsize, gray!60!black] at (50,22) {blind};
+  \node[font=\scriptsize, gray!60!black] at (7,6.5) {gated};
+  \draw[very thick] (1,22) -- (5,19) -- (9,14) -- (12,8) -- (15,4)
+      -- (18,9) -- (22,15) -- (26,20) -- (29,15) -- (32,9) -- (35,4)
+      -- (38,10) -- (42,17) -- (46,13) -- (49,7) -- (52,4) -- (55,9);
+  \foreach \x in {15,35,52} \fill (\x,4) circle (.9);
+  \foreach \x in {6,18,30,42,54} \draw[gray] (\x,-1.4) -- (\x,-3.2);
+  \draw[<->, gray] (6,-2.3) -- node[below, font=\scriptsize, inner sep=1pt] {$k$} (18,-2.3);
+  \node[font=\scriptsize, align=center, anchor=north] at (28,-6)
+     {attempts land on a $k$-spaced grid: $m \asymp T/k$ of them\\[-1pt]
+      $\Rightarrow\ \ln S \simeq \tfrac1k\ln T$};
+  \node[font=\scriptsize\bfseries, anchor=south] at (28,27) {(a) recoverable};
+\end{scope}
+% ---------------- right: irreversible ----------------
+\begin{scope}[xshift=72mm]
+  \draw[->] (0,0) -- (58,0) node[anchor=north east, font=\scriptsize] {time};
+  \draw[->] (0,0) -- (0,26) node[above, font=\scriptsize] {$d(s)$};
+  \foreach \y/\l in {4/1, 10/2, 16/$k$} {
+     \draw[dotted, gray] (0,\y) -- (56,\y);
+     \node[left, font=\scriptsize] at (-.5,\y) {\l};}
+  \fill[gray!18] (0,0) rectangle (56,16);
+  \node[font=\scriptsize, gray!60!black] at (46,19.5) {blind};
+  \node[font=\scriptsize, gray!60!black] at (10,8) {gated};
+  \draw[very thick] (1,22) -- (6,21) -- (11,22) -- (16,20) -- (21,21)
+      -- (26,19) -- (31,20) -- (36,18) -- (40,16) -- (44,11) -- (48,6)
+      -- (52,1.2);
+  \fill (52,1.2) circle (.9);
+  \node[font=\scriptsize, anchor=west] at (53,1.2) {$U$};
+  \draw[<->, gray] (39,-2.6) -- node[below, font=\scriptsize, inner sep=1pt]
+     {one descent} (52,-2.6);
+  \node[font=\scriptsize, align=center, anchor=north] at (28,-6)
+     {the horizon buys one attempt, not $T/k$\\[-1pt]
+      $\Rightarrow\ \ln S \simeq \ln(T/k)$};
+  \node[font=\scriptsize\bfseries, anchor=south] at (28,27) {(b) irreversible};
+\end{scope}
+\end{tikzpicture}
+\end{document}

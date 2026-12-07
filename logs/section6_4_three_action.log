@@ -1,0 +1,15 @@
+$ /usr/bin/python3 section6_4_three_action.py
+# from code/, timed out at 900s, 900.1s
+
+The Section 6.1 grid with three actions (hold, advance, leap).
+Horizon slope of ln S over T=1000 to 2000, eta=0.001.
+
+instance                k  optimal  bang-bang  normalised  unnormalised  theory
+-------------------------------------------------------------------------------
+7x7, r=0.25, p=0.3      2    0.508      0.507       0.771         0.801   0.500
+  7x7, r=0.25, k=3: skipped, blind region empty at k=3: depth is inert here
+7x7, r=0.45, p=0.4      2    0.507      0.507       0.679         0.877   0.500
+  7x7, r=0.45, k=3: skipped, blind region empty at k=3: depth is inert here
+9x9, r=0.25, p=0.3      2    0.510      0.509       0.772         0.802   0.500
+
+--- timed out, output above is partial ---

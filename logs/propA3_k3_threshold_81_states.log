@@ -1,0 +1,27 @@
+resuming with 0 calls already saved
+
+[grid 7x7 r=0.0 p_adv=0.18 k=3] arrival time 33.3
+
+[grid 9x9 r=0.0 p_adv=0.18 k=3] arrival time 55.6   (Sat Nov 14 12:02:09 2026)
+      eta=0.001 fixed T=500: S=419.086  (51s)
+      eta=0.001 fixed T=1000: S=890.883  (95s)
+      eta=0.001 fixed T=2000: S=1835.34  (133s)
+      eta=0.001 fixed T=4000: S=3724.65  (221s)
+   eta=0.001   [fixed   ] T=500..4000  last-doubling 1.0211  four-point 1.0498  pred 1.0000  ABOVE threshold
+      eta=0.001 rescaled T=1111: S=995.694  (61s)
+      eta=0.001 rescaled T=2222: S=2045.04  (123s)
+      eta=0.001 rescaled T=4444: S=4144.09  (251s)
+      eta=0.001 rescaled T=8889: S=8343.3  (499s)
+   eta=0.001   [rescaled] T=1111..8889  last-doubling 1.0094  four-point 1.0219  pred 1.0000  ABOVE threshold
+      eta=0.0001 fixed T=500: S=927.822  (28s)
+      eta=0.0001 fixed T=1000: S=1970.89  (57s)
+      eta=0.0001 fixed T=2000: S=4059.03  (111s)
+      eta=0.0001 fixed T=4000: S=8236.23  (224s)
+   eta=0.0001  [fixed   ] T=500..4000  last-doubling 1.0208  four-point 1.0492  pred 1.0000  below threshold
+      eta=0.0001 rescaled T=1111: S=2202.62  (63s)
+      eta=0.0001 rescaled T=2222: S=4522.67  (125s)
+      eta=0.0001 rescaled T=4444: S=9163.61  (250s)
+      eta=0.0001 rescaled T=8889: S=18448  (499s)
+   eta=0.0001  [rescaled] T=1111..8889  last-doubling 1.0093  four-point 1.0217  pred 1.0000  below threshold
+longest single required_S call: 499s
+saved /content/drive/MyDrive/lookahead-safety-repo/results/k3_discharge_81.csv

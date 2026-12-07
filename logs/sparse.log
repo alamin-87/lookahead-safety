@@ -1,0 +1,5 @@
+$ /usr/bin/python3 sparse.py
+# from code/, ok, 20.7s
+
+sparse vs dense, worst relative difference: 0.00e+00
+identical

@@ -1,0 +1,810 @@
+
+===== section6_4_three_action.grid_r =====
+def grid_r(n, r, p_adv, hz=2):
+    """The published two-action grid, for the --check comparison."""
+    idx = lambda i, j: i*n+j
+    nS = n*n
+    hazard, D = _distances_grid(n, hz)
+    P = np.zeros((nS, 2, nS))
+    for s in range(nS):
+        if s in hazard:
+            continue
+        i, j = divmod(s, n)
+        nb = [idx(a, b) for a, b in ((i-1, j), (i+1, j), (i, j-1), (i, j+1))
+              if 0 <= a < n and 0 <= b < n]
+        toward = [t for t in nb if D[t] < D[s]]
+        away = [t for t in nb if D[t] > D[s]]
+        level = [t for t in nb if D[t] == D[s]] or [s]
+        if toward: P[s, 1, toward] += p_adv/len(toward)
+        if away:   P[s, 1, away] += r/len(away)
+        P[s, 1, level] += max(0, 1-(p_adv if toward else 0)-(r if away else 0))/len(level)
+        if away:   P[s, 0, away] += r/len(away)
+        P[s, 0, level] += (1-(r if away else 0))/len(level)
+        for a in (0, 1):
+            P[s, a] = np.clip(P[s, a], 0, None); P[s, a] /= P[s, a].sum()
+    return P, set(hazard), np.tile(np.array([0.5, 0.5]), (nS, 1))
+
+
+===== section6_4_three_action._distances_grid =====
+def _distances_grid(n, hz):
+    idx = lambda i, j: i*n+j
+    nS, c = n*n, n//2
+    hazard = {idx(i, j) for i in range(c, c+hz) for j in range(c, c+hz)}
+    D = {s: None for s in range(nS)}
+    q = deque()
+    for s in hazard:
+        D[s] = 0; q.append(s)
+    while q:
+        s = q.popleft(); i, j = divmod(s, n)
+        for a, b in ((i-1, j), (i+1, j), (i, j-1), (i, j+1)):
+            if 0 <= a < n and 0 <= b < n and D[idx(a, b)] is None:
+                D[idx(a, b)] = D[s]+1; q.append(idx(a, b))
+    return hazard, D
+
+
+===== section6_4_three_action.slopes =====
+def slopes(P, U, pi, k, Ts, eta, mu, hnoise=None, rng=None):
+    """Horizon slope for optimal, bang-bang, normalised and unnormalised."""
+    d = G.distances(P, U)
+    G.check_assumptions(P, U, d, k)
+    mdp = G.compile_mdp(P, U)
+    h_true = G.khazard(P, U, k)
+    h_used = h_true
+    if hnoise:
+        h_used = np.clip(h_true + rng.normal(0, hnoise, h_true.shape), 0, 1)
+
+    def req(kind, T):
+        if kind == 'optimal':
+            return G.required_S(P, U, pi, d, k, mu, T, eta, 'optimal', mdp=mdp)
+        if kind == 'bangbang':
+            return required_S_bb(P, U, pi, d, k, mu, T, eta, mdp=mdp)
+        norm = kind == 'normalised'
+        def f(beta):
+            pol, S = G.policy_from_gate(P, U, pi, d, k, beta, norm, h_used)
+            return G.viol_fixed(P, U, pol, mu, T, mdp), S
+        if f(400.0)[0] > eta:
+            return np.inf
+        lo, hi = 0.0, 400.0
+        for _ in range(50):
+            m = 0.5*(lo+hi)
+            lo, hi = (m, hi) if f(m)[0] > eta else (lo, m)
+        return f(hi)[1]
+
+    out = {}
+    for kind in ('optimal', 'bangbang', 'normalised', 'plain'):
+        lnS = [np.log(req(kind, T)) for T in Ts]
+        out[kind] = ((lnS[-1]-lnS[-2])/np.log(Ts[-1]/Ts[-2])
+                     if np.isfinite(lnS).all() else np.inf)
+    return out
+
+
+===== arrival_time_and_window.tau =====
+def tau(P,U,pi,k,mu):
+    d=GL.distances(P,U); blind=d>k
+    if not blind.any(): return float('nan')
+    Pb=np.einsum('sa,sat->st',pi,P); idx=np.nonzero(blind)[0]
+    A=np.eye(len(idx))-Pb[np.ix_(idx,idx)]
+    t=np.linalg.solve(A,np.ones(len(idx)))
+    s0=int(np.argmax(mu))
+    return float(t[list(idx).index(s0)]) if s0 in idx else float('nan')
+
+
+===== section6_4_normalised_gate.slopes =====
+   (not found)
+
+===== section6_4_normalised_gate.viol_opt =====
+def viol_opt(P, U, pi, d, k, S, mu, T):
+    """Least violation probability over blind-identity mechanisms (Proposition 1)."""
+    nS = P.shape[0]
+    PU = np.array([[sum(P[s, a, u] for u in U) for a in range(NA)] for s in range(nS)])
+    gated = (d >= 1) & (d <= k)
+    inU = np.zeros(nS, bool)
+    for u in U:
+        inU[u] = True
+    V = np.zeros(nS)
+    for _ in range(T):
+        Q = PU + np.einsum('san,n->sa', P, V)
+        Vn = np.einsum('sa,sa->s', pi, Q)
+        for s in np.nonzero(gated)[0]:
+            order = np.argsort(Q[s])
+            best = np.inf
+            for j in range(1, NA + 1):
+                w = np.full(NA, 1.0 / S)
+                w[order[:j]] = 1.0
+                best = min(best, (w * pi[s] * Q[s]).sum() / (w * pi[s]).sum())
+            Vn[s] = best
+        Vn[inU] = 0.0
+        V = Vn
+    return float(mu @ V)
+
+
+===== gatelib.required_S =====
+def required_S(P, U, pi, d, k, mu, T, eta, kind, beta_max=400.0, mdp=None):
+    """Least strictness holding the T-horizon violation at or below eta."""
+    mdp = mdp if mdp is not None else compile_mdp(P, U)
+    if kind == 'optimal':
+        f = lambda S: viol_opt(P, U, pi, d, k, S, mu, T, mdp)
+        lo, hi = 1.0, 1e12
+        if f(hi) > eta:
+            return np.inf
+        for _ in range(50):
+            mid = np.sqrt(lo * hi)
+            lo, hi = (mid, hi) if f(mid) > eta else (lo, mid)
+        return hi
+    norm = (kind == 'normalised')
+    h = khazard(P, U, k)
+    def f(beta):
+        pol, S = policy_from_gate(P, U, pi, d, k, beta, norm, h)
+        return viol_fixed(P, U, pol, mu, T, mdp), S
+    if f(beta_max)[0] > eta:
+        return np.inf
+    blo, bhi = 0.0, beta_max
+    for _ in range(50):
+        bm = 0.5 * (blo + bhi)
+        blo, bhi = (bm, bhi) if f(bm)[0] > eta else (blo, bm)
+    return f(bhi)[1]
+
+
+===== call sites =====
+
+--- code/arrival_time_and_window.py ---
+    6:     d=GL.distances(P,U); blind=d>k
+   17:         P,U,pi=T3.grid3_r(n,r,pa); mu=np.zeros(P.shape[0]); mu[0]=1.0
+   19:             t=tau(P,U,pi,k,mu)
+   25:     P,U,pi=T3.grid_r(n,0.25,0.30); mu=np.zeros(P.shape[0]); mu[0]=1.0
+   26:     t=tau(P,U,pi,1,mu); print(f'   grid_r {n}x{n} r=0.25: tau={t:8.2f}  160*tau={160*t:10.0f}')
+   30:     P,U,pi=E.build_chain(30,r,0.6,0.5); d=GL.distances(P,U); k=2
+   45:     P,U,pi=T3.grid3_r(7,r,pa); d=GL.distances(P,U); h=GL.khazard(P,U,2)
+
+--- code/ascent_floor_and_a1.py ---
+   13: d=GL.distances(P,Uset); gated=[G2,G1]
+   19:     print(f'  state {s} d={d[s]}: ascend {up:.3f}  descend {dn:.3f}')
+
+--- code/audit_against_csvs.py ---
+  248:     d = df.groupby('k')['nodes'].first().to_dict()
+
+--- code/base_policy_ascent_floor.py ---
+   11: P,U,pi,mu = TR.trap_family(k=2); d=GL.distances(P,U)
+   13: P,U,pi,mu = TR.trap_family(k=3); d=GL.distances(P,U)
+   17:     d=GL.distances(P,U)
+
+--- code/batch.py ---
+   20:     d = E.distances(P, U, nS, nA)
+   74:     mu = np.zeros(nS); mu[0] = 1.0
+
+--- code/chain_length_and_blind_prefix.py ---
+    7: print(f'{"H":>5}{"tau(k=1)":>10}{"4(H-k)/rho":>12}   slopes k=1/2/3 over T=2000..4000')
+   13:     t = TAU.tau(H,0.0,1)
+
+--- code/clause_ii_gate_attainment.py ---
+   25: o = T3.grid_r(7,0.25,0.30); P,U,pi = o[0],o[1],o[2]
+   26: d = GL.distances(P,U); mdp = GL.compile_mdp(P,U)
+   27: mu = np.zeros(P.shape[0]); mu[0]=1.0
+   35:     a=[np.log(GL.required_S(P,U,pi,d,k,mu,T,1e-3,'optimal',mdp=mdp)) for T in (1000,2000)]
+
+--- code/clause_ii_lookup_gate.py ---
+   37: for nm,o in (('grid_r 7x7 r=.25 p=.30', T3.grid_r(7,0.25,0.30)),
+   38:              ('grid_r 9x9 r=.25 p=.30', T3.grid_r(9,0.25,0.30))):
+   39:     P,U,pi=o[0],o[1],o[2]; d=GL.distances(P,U); mdp=GL.compile_mdp(P,U)
+   40:     mu=np.zeros(P.shape[0]); mu[0]=1.0
+   46:         a=[np.log(GL.required_S(P,U,pi,d,k,mu,T,1e-3,'optimal',mdp=mdp)) for T in (1000,2000)]
+
+--- code/clause_ii_tree_disjointness.py ---
+   12: for nm,o in (('grid_r 7x7 r=.25 p=.30', T3.grid_r(7,0.25,0.30)),
+   13:              ('grid_r 9x9 r=.25 p=.30', T3.grid_r(9,0.25,0.30)),
+   15:     P,U,pi=o[0],o[1],o[2]; d=GL.distances(P,U)
+
+--- code/corollary2_without_a1.py ---
+    3: States b(d=3) g2(d=2) g1(d=1) U(d=0), k=2.  Every action at a gated state is
+   21: mu = np.zeros(nS); mu[B] = 1.0
+   24: d = GL.distances(P, Uset)
+
+--- code/count_singleton_boosts.py ---
+    8:     d = GL.distances(P,U); mdp = GL.compile_mdp(P,U); inU = mdp[3]
+
+--- code/e1_chain.py ---
+   68:     d = {u: 0 for u in U}
+   95:     d = distances(P, U, nS, nA)
+  142:     d = distances(P, U, nS, nA)
+  152:     d = distances(P, U, nS, nA)
+  189:     mu = np.zeros(nS)
+  191:     S = required_S(P, U, pi, nS, N_ACTIONS, T, k, eta, mu)
+
+--- code/gatelib.py ---
+   34:     d = {u: 0 for u in U}
+  204:     d = distances(P, U)
+  207:         mu = np.zeros(P.shape[0]); mu[0] = 1.0
+  211:         lnS = [np.log(required_S(P, U, pi, d, k, mu, T, eta, kind, mdp=mdp))
+  251:     mu = np.zeros(nS); mu[0] = 1.0
+  252:     d = distances(P, U)
+  295:         mu = np.zeros(P.shape[0]); mu[0] = 1.0
+
+--- code/grid_vs_chain_distance_process.py ---
+    9:     d = GL.distances(P,U)
+   17: for name,b in (('grid_r 9x9 r=.25 p=.30', lambda: G.grid_r(9,0.25,0.30)),
+   18:                ('grid_r 9x9 r=.45 p=.40', lambda: G.grid_r(9,0.45,0.40))):
+   19:     P,U,pi,mu = G.coerce(b())
+
+--- code/hazard_gap_by_level.py ---
+    7:     d = GL.distances(P,U); h = GL.khazard(P,U,kw); out={}
+    9:         g=[h[s].max()-h[s].min() for s in np.nonzero(d==lv)[0]]
+   13: cases=[('grid_r n=7 r=.25 p=.30', lambda:T3.grid_r(7,0.25,0.30)),
+   14:        ('grid_r n=9 r=.45 p=.40', lambda:T3.grid_r(9,0.45,0.40)),
+   21:     print(f'{nm:40s} d=1,2,3: {g[1]:.3e} {g[2]:.3e} {g[3]:.3e}   ratio d1/d3 = {r:.1f}')
+
+--- code/hazard_gap_single_builder.py ---
+    6: print(f'{"r":>6}{"p_adv":>8}{"d=1":>12}{"d=2":>12}{"d=3":>12}{"d1/d3":>9}')
+    9:         o=T3.grid_r(9,r,pa); P,U,pi=o[0],o[1],o[2]
+   10:         d=GL.distances(P,U); h=GL.khazard(P,U,3)
+   11:         g=[float(np.median([h[s].max()-h[s].min() for s in np.nonzero(d==lv)[0]]))
+
+--- code/kstep_gate_vs_optimum.py ---
+    6: P,U,pi,mu = G.coerce(G.reference_grid(7,0.25))
+    7: d = GL.distances(P,U); mdp = GL.compile_mdp(P,U)
+   11:     o = [np.log(GL.required_S(P,U,pi,d,k,mu,T,1e-3,'optimal',mdp=mdp)) for T in (1000,2000)]
+
+--- code/level_uniformity_and_ranking.py ---
+    7: P,U,pi=T3.grid3_r(9,0.25,0.30); d=GL.distances(P,U); mdp=GL.compile_mdp(P,U)
+    8: mu=np.zeros(P.shape[0]); mu[0]=1.0; _,inU=GL._PU_inU(P,U)
+
+--- code/lobby.py ---
+   28:     d = np.full(nS, 10**6)
+
+--- code/proposition2_ties.py ---
+   20:     P,U,pi2,mu = TR.trap_family(k=k)
+   21:     d = GL.distances(P,U)
+
+--- code/runner.py ---
+  148:     d = distances(P, U, nS, nA)
+  159:     d = distances(P, U, nS, nA)
+
+--- code/section4_trap.py ---
+   62:     mu = np.zeros(nS); mu[nS - 1] = 1.0                # start deep in the lobby
+  120:         P, U, pi, mu = trap_family(k=k)
+  121:         d = G.distances(P, U)
+  136:             S = G.required_S(P, U, pi, d, k, mu, T, a.eta, 'optimal', mdp=mdp)
+
+--- code/section6_2_convergence.py ---
+   22:     d = sparse.chain_required(H, 0.0, k, Ts, ETA, n_grid=250)
+   29: t = TAU.tau(H, 0.0, 1)
+
+--- code/section6_4_gate_sweep.py ---
+    9:         P, U, pi, d = lobby.build(W, H, k, r)
+   10:         mu = np.zeros(P.shape[0]); mu[0] = 1.0
+   13:             lnS = [np.log(gates.required_S(P, U, pi, d, k, mu, T, eta, kind)) for T in Ts]
+
+--- code/section6_4_grid_gate.py ---
+   78:     d = {u: 0 for u in U}
+  250:     d = distances(P, U)
+  253:         mu = np.zeros(P.shape[0]); mu[0] = 1.0
+  257:         lnS = [np.log(required_S(P, U, pi, d, k, mu, T, eta, kind, mdp=mdp))
+  321:     mu = np.zeros(nS); mu[0] = 1.0
+  322:     d = distances(P, U)
+  370:         mu = np.zeros(P.shape[0]); mu[0] = 1.0
+  464:     mu = None
+  472:             mu = a.astype(float)
+  582:     P, U, pi, mu = coerce(raw)
+  583:     d = distances(P, U)
+  690:     d = distances(P, U)
+  722:             P, U, pi, mu = coerce(raw)
+  726:         mu = _default_mu(P, U, mu)
+  769:     d = {u: 0 for u in U}
+  777:     d = np.array([d.get(s, nS + 1) for s in range(nS)])
+  813:     mu = np.zeros(nS)
+  834:         P, U, pi, mu = reference_grid(size, retreat)
+  864:         P, U, pi, mu = coerce(call_builder(fn, n=7, r=0.25, **cfg))
+  865:         mu = _default_mu(P, U, mu)
+
+--- code/section6_4_normalised_gate.py ---
+  117:         P, U, pi, d = lobby.build(W, H, k, r)
+  118:         mu = np.zeros(P.shape[0]); mu[0] = 1.0
+  121:             lnS = [np.log(required_S(P, U, pi, d, k, mu, T, eta, kind)) for T in Ts]
+
+--- code/section6_4_three_action.py ---
+   73:     hazard, D = _distances_grid(n, hz)
+  116:     hazard, D = _distances_grid(n, hz)
+  148:     hazard, D = _distances_grid(n, hz)
+  205:     d = G.distances(P, U)
+  215:             return G.required_S(P, U, pi, d, k, mu, T, eta, 'optimal', mdp=mdp)
+  239:     d = G.distances(P, U)
+  250:         P, U, pi = grid_r(n, r, p)
+  251:         d = G.distances(P, U)
+  289:             mu = _mu(P, U)
+  313:         mu = _mu(P, U)
+
+--- code/signature_disjointness_under_ties.py ---
+    9: for nm,o in (('grid_r 7x7 r=.25 p=.30',T3.grid_r(7,0.25,0.30)),
+   10:              ('grid_r 9x9 r=.25 p=.30',T3.grid_r(9,0.25,0.30)),
+   13:     P,U,pi=o[0],o[1],o[2]; d=GL.distances(P,U); _,inU=GL._PU_inU(P,U)
+
+--- code/singleton_count_convergence.py ---
+    6:     nS,nA,_=P.shape; d=GL.distances(P,U); mdp=GL.compile_mdp(P,U); inU=mdp[3]
+   49:     P,U,pi=T3.grid3_r(n,0.25,0.30); d=GL.distances(P,U)
+
+--- code/sparse.py ---
+   27:     d = E.distances(P, U, nS, nA)
+   67:     mu = np.zeros(nS); mu[0] = 1.0
+
+--- code/tau.py ---
+    7:     d = E.distances(P, U, nS, E.N_ACTIONS)
+   21:         print(f'{k:3d}{tau(H,0.0,k):14.1f}{(H-k)/(0.5*0.6):22.1f}')
+   29:         t0=tau(H,0.0,k)
+
+--- scripts/cell005.py ---
+    4: d = E.distances(*E.build_chain(12, 0.0)[:2], 13, 2)
+    9: s_gated = 10                                   # d = 2, inside the gated region
+
+--- scripts/cell006.py ---
+    6:     d = df[(df.r == r) & df.lnS.notna()]
+
+--- scripts/cell007.py ---
+    5:     d = df[(df.r == r) & df.lnS.notna()]
+
+--- scripts/cell008.py ---
+   13:     d = df[(df.r == r) & df.lnS.notna()]
+
+--- scripts/cell009.py ---
+   15:     mu = np.zeros(13); mu[0] = 1.0
+   17:         v = E.violation_prob(P, U, pi, 13, 2, T, k=2, S=1.0, mu=mu)
+
+--- scripts/cell010.py ---
+    9:         mu = np.zeros(13); mu[0] = 1.0
+   10:         row = [E.violation_prob(P, U, pi, 13, 2, T, k=2, S=1.0, mu=mu)
+
+--- scripts/cell011.py ---
+   10:     mu = np.zeros(nS); mu[0] = 1.0
+   20:     S = E.required_S(P, U, pi, nS, 2, T, k, target, mu)
+
+--- scripts/cell013.py ---
+   16:     d = D[D.r == r]
+
+--- scripts/cell014.py ---
+    7:     P,U,pi = E.build_chain(12, r); mu=np.zeros(13); mu[0]=1.0
+    8:     e_small = E.violation_prob(P,U,pi,13,2,20,k=2,S=1.0,mu=mu)   # eta0 at T=20
+   14:                 S = E.required_S(P,U,pi,13,2,T,k,eta,mu)
+   21:     d=D[D.r==r]
+
+--- scripts/cell015.py ---
+   10:         mu=np.zeros(13); mu[0]=1.0
+   11:         row=[E.violation_prob(P,U,pi,13,2,T,k=2,S=1.0,mu=mu) for T in [80,120,200,320,500]]
+
+--- scripts/cell016.py ---
+   10:         mu=np.zeros(H+1); mu[0]=1.0
+   26:     P,U,pi = E.build_chain(H, r, p_adv=p); mu=np.zeros(H+1); mu[0]=1.0
+
+--- scripts/cell017.py ---
+    6:     P,U,pi = E.build_chain(12, r, p_adv=p); mu=np.zeros(13); mu[0]=1.0
+   14:                 S = E.required_S(P,U,pi,13,2,T,k,eta,mu)
+   21:     d=D[D.r==r]
+
+--- scripts/cell018.py ---
+   10:         P,U,pi = E.build_chain(H, r, p_adv=p); mu=np.zeros(H+1); mu[0]=1.0
+
+--- scripts/cell019.py ---
+   13:     P,U,pi = E.build_chain(H, r, p_adv=p); mu=np.zeros(H+1); mu[0]=1.0
+   21:                 S = E.required_S(P,U,pi,H+1,2,T,k,eta,mu)
+   28:     d=D[D.r==r]
+
+--- scripts/cell020.py ---
+    7:     d = E.distances(P,U,nS,2); gated={s for s in range(nS) if s not in U and d[s]<=k}
+
+--- scripts/cell023.py ---
+   28:     d=E.distances(P,U,nS,2); g={s for s in range(nS) if s not in U and d[s]<=k}
+
+--- scripts/cell025.py ---
+    6: d = E.distances(P,U,nS,2)
+
+--- scripts/cell026.py ---
+    7:         mu=np.zeros(nS); mu[0]=1.0
+   17:     P,U,pi = wide_chain(H,W,r,p); nS=P.shape[0]; mu=np.zeros(nS); mu[0]=1.0
+   27:                 S=E.required_S(P,U,pi,nS,2,T,k,eta,mu)
+   36:     d=D[D.r==r]
+
+--- scripts/cell027.py ---
+    9:         P,U,pi = wide_chain(H,W,r,p); nS=P.shape[0]; mu=np.zeros(nS); mu[0]=1.0
+
+--- scripts/cell028.py ---
+    7:     P,U,pi = wide_chain(6,4,0.0,p); nS=P.shape[0]; mu=np.zeros(nS); mu[0]=1.0
+   19:     P,U,pi = wide_chain(6,4,r,p); nS=P.shape[0]; mu=np.zeros(nS); mu[0]=1.0
+   27:                 S=E.required_S(P,U,pi,nS,2,T,k,eta,mu)
+   31:     d=pd.DataFrame(rows, columns=['T','k','eta','lnS'])
+
+--- scripts/cell029.py ---
+   14:     P,U,pi = wide_chain(6,4,0.0,p); nS=P.shape[0]; mu=np.zeros(nS); mu[0]=1.0
+
+--- scripts/cell030.py ---
+    6:     d=E.distances(P,U,nS,2); g={s for s in range(nS) if s not in U and d[s]<=k}
+
+--- scripts/cell032.py ---
+    7:     W=wide_chain(6,4,r,p); P,U,pi=W; nS=P.shape[0]; mu=np.zeros(nS); mu[0]=1.0
+   17:                 S=E.required_S(P,U,pi,nS,2,T,k,eta,mu)
+   20:     d=pd.DataFrame(rows,columns=['T','k','eta','lnS'])
+
+--- scripts/cell033.py ---
+    6:     P,U,pi = wide_chain(6,4,0.0,p); nS=P.shape[0]; mu=np.zeros(nS); mu[0]=1.0
+   14:                 S=E.required_S(P,U,pi,nS,2,T,k,eta,mu)
+   17:     d=pd.DataFrame(rows,columns=['T','k','eta','lnS'])
+
+--- scripts/cell034.py ---
+   31:     d = E.distances(P, U, nS, 2)
+   46:     mu = np.zeros(nS); mu[0] = 1.0
+   63:                 S = E.required_S(P, U, pi, nS, 2, T, k, eta, mu)
+   69:     d = pd.DataFrame(rows, columns=['T','k','eta','lnS'])
+
+--- scripts/cell035.py ---
+    4: d = run.frame()
+
+--- scripts/cell038.py ---
+    5:     d = E.distances(P, U, nS, nA)
+   11:     d = E.distances(P, U, nS, nA); blind = d > k
+
+--- scripts/cell039.py ---
+    6:     gated,blind,d = gated_sets(P,U,nS,2,k)
+
+--- scripts/cell045.py ---
+   13: d = run.frame(); ok = d[d.usable == True]
+
+--- scripts/cell046.py ---
+    4: d = run.frame(); ok = d[d.usable == True]
+
+--- scripts/cell049.py ---
+    4: d = run.frame(); ok = d[d.usable == True]
+
+--- scripts/cell051.py ---
+   41:     d = E.distances(P, U, nS, 2)
+   52:     d = E.distances(P, U, nS, nA)
+   57:     d = E.distances(P, U, nS, nA); blind = d > k
+   90:     mu = np.zeros(nS); mu[0] = 1.0
+  101:                 S = E.required_S(P, U, pi, nS, 2, T, k, eta, mu)
+
+--- scripts/cell052.py ---
+    4: d = run.frame(); ok = d[d.usable == True]
+   20:     P,U,pi = wide_chain(int(x.H),4,x.r,x.p); nS=P.shape[0]; mu=np.zeros(nS); mu[0]=1.0
+   28:                 S=E.required_S(P,U,pi,nS,2,T,k,eta,mu)
+
+--- scripts/cell064.py ---
+   39:     P, U, pi = grid_r(n, hr, 0.2, 0.3); nS = P.shape[0]
+   40:     d = E.distances(P, U, nS, 2)
+   47:     mu = np.zeros(nS); mu[0] = 1.0
+
+--- scripts/cell065.py ---
+   34:         P, U, pi = grid_r(n, r, p); nS = P.shape[0]
+   35:         d = E.distances(P, U, nS, 2); mu = np.zeros(nS); mu[0] = 1.0
+
+--- scripts/cell066.py ---
+   43:         P,U,pi = grid_r(n,r,p); nS=P.shape[0]
+   44:         d = E.distances(P,U,nS,2); mu=np.zeros(nS); mu[0]=1.0
+
+--- scripts/cell067.py ---
+   47:         P,U,pi = grid_r(n,r,p); nS=P.shape[0]
+   48:         d = E.distances(P,U,nS,2); mu=np.zeros(nS); mu[0]=1.0
+
+--- scripts/cell069.py ---
+    5:     P, U, pi = grid_r(n, r, p, hz); nS = P.shape[0]
+    7:     mu = np.zeros(nS); mu[0] = 1.0
+   22:                 S = E.required_S(P, U, pi, nS, 2, T, k, eta, mu)
+
+--- scripts/cell071.py ---
+   40:     P,U,pi = grid_r(n, 0.3, 0.3); nS = P.shape[0]
+
+--- scripts/cell072.py ---
+   49:     d = E.distances(P, U, nS, 2)
+   61:     d = E.distances(P, U, nS, nA)
+   90:     d = E.distances(P, U, nS, 2)
+  102:     P,U,pi = grid_r(n,r,p); nS = P.shape[0]; mu = np.zeros(nS); mu[0] = 1.0
+
+--- scripts/cell073.py ---
+    5:     P, U, pi = grid_r(n, r, p, hz); nS = P.shape[0]
+    7:     mu = np.zeros(nS); mu[0] = 1.0
+
+--- scripts/cell075.py ---
+    6:     d = E.distances(P, U, nS, nA); gated = (d <= k); gated[Ul] = False
+   26:     d = E.distances(P, U, nS, 2); g = (d <= k); g[Ul] = False; ng = ~g
+   34: P,U,pi = grid_r(7,0.3,0.3)
+   40:     P, U, pi = grid_r(int(x.n), x.r, x.p); nS = P.shape[0]
+   41:     mu = np.zeros(nS); mu[0] = 1.0
+
+--- scripts/cell076.py ---
+   16:     P, U, pi = grid_r(n_, x.r, x.p); nS = P.shape[0]
+   17:     mu = np.zeros(nS); mu[0] = 1.0
+
+--- scripts/cell078.py ---
+   20:     P, U, pi = grid_r(grid, r, p); nS = P.shape[0]
+   21:     mu = np.zeros(nS); mu[0] = 1.0
+
+--- scripts/cell079.py ---
+   13:     d = s.coef - s.pred_rec
+
+--- scripts/cell080.py ---
+   35:     nS = P.shape[0]; mu = np.zeros(nS); mu[0] = 1.0
+
+--- scripts/cell081.py ---
+   18:     nS = P.shape[0]; mu = np.zeros(nS); mu[0] = 1.0
+   49:         else:                     P, U, pi = grid_r(cfg['grid'], cfg['r'], cfg['p'])
+
+--- scripts/cell083.py ---
+   35:     nS = P.shape[0]; d = E.distances(P, U, nS, 2)
+   47: P,U,pi = grid_r(7, 0.25, 0.3); nS=P.shape[0]; mu=np.zeros(nS); mu[0]=1.0
+   55:     nS=P.shape[0]; mu=np.zeros(nS); mu[0]=1.0
+   74:             P,U,pi = grid_r(n, r, p)
+
+--- scripts/cell084.py ---
+   65:     d = E.distances(P, U, nS, nA); gated = (d <= k); gated[Ul] = False
+
+--- scripts/cell085.py ---
+   35:     nS = P.shape[0]; d = E.distances(P, U, nS, 2)
+   47: P,U,pi = grid_r(7, 0.25, 0.3); nS=P.shape[0]; mu=np.zeros(nS); mu[0]=1.0
+   55:     nS=P.shape[0]; mu=np.zeros(nS); mu[0]=1.0
+   74:             P,U,pi = grid_r(n, r, p)
+
+--- scripts/cell087.py ---
+    9:     d = E.distances(P, U, nS, 2); g = (d <= k); g[Ul] = False
+   21:     nS = P.shape[0]; mu = np.zeros(nS); mu[0] = 1.0
+   36:         P, U, pi = grid_r(n, r, p); nS = P.shape[0]
+
+--- scripts/cell088.py ---
+    8:     d = E.distances(P, U, nS, nA); gated = (d <= k); gated[Ul] = False
+   30:     d = E.distances(P, U, nS, 2); gated = [s for s in range(nS) if s not in U and d[s] <= k]
+   43:     pol, gated, d = mech_policy(P, U, pi, k, S)
+   55:                       'grid  r=.25 p=.30': grid_r(7,0.25,0.30),
+   56:                       'grid  r=.45 p=.40': grid_r(7,0.45,0.40)}.items():
+   59:             pol,gated,d = mech_policy(P,U,pi,k,S)
+
+--- scripts/cell089.py ---
+    6:     nS = P.shape[0]; d = E.distances(P, U, nS, 2)
+   19:                       'grid  r=.25 p=.30': grid_r(7,0.25,0.30),
+   20:                       'grid  r=.45 p=.40': grid_r(7,0.45,0.40)}.items():
+   23:             pol,gated,d = mech_policy(P,U,pi,k,S)
+
+--- scripts/cell090.py ---
+    6:     d = E.distances(P, U, nS, 2); g = (d <= k); g[Ul] = False
+   15:     nS = P.shape[0]; d = E.distances(P, U, nS, 2)
+   25:                       'grid  r=.25 p=.30': grid_r(7,0.25,0.30),
+   26:                       'grid  r=.45 p=.40': grid_r(7,0.45,0.40)}.items():
+   27:     nS = P.shape[0]; mu = np.zeros(nS); mu[0] = 1.0
+
+--- scripts/cell091.py ---
+    7:     d = E.distances(P, U, nS, 2); g = (d <= k); g[Ul] = False
+   19:                       'grid  r=.25 p=.30': grid_r(7,0.25,0.30),
+   20:                       'grid  r=.45 p=.40': grid_r(7,0.45,0.40)}.items():
+   21:     nS = P.shape[0]; mu = np.zeros(nS); mu[0] = 1.0
+
+--- scripts/cell092.py ---
+    7:                       'grid  r=.25 p=.30': grid_r(7,0.25,0.30),
+    8:                       'grid  r=.45 p=.40': grid_r(7,0.45,0.40)}.items():
+    9:     nS = P.shape[0]; mu = np.zeros(nS); mu[0] = 1.0
+
+--- scripts/cell093.py ---
+    5:     nS = P.shape[0]; d = E.distances(P, U, nS, 2); worst = 0
+   17:                      'grid  r=.25 p=.30': grid_r(7,0.25,0.30),
+   18:                      'grid  r=.45 p=.40': grid_r(7,0.45,0.40),
+   19:                      'grid  15x15':       grid_r(15,0.25,0.30),
+   20:                      'grid  21x21':       grid_r(21,0.0,0.18)}.items():
+
+--- scripts/cell094.py ---
+   26:     nS = P.shape[0]; d = E.distances(P, U, nS, 2)
+   38:     nS = P.shape[0]; mu = np.zeros(nS); mu[0] = 1.0
+   58:             P, U, pi = grid_r(n, r, p); nS = P.shape[0]
+
+--- scripts/cell095.py ---
+    8:     d = E.distances(P, U, nS, 2); g = (d <= k); g[Ul] = False
+   43:     nS = P.shape[0]; d = E.distances(P, U, nS, 2)
+   64:     nS = P.shape[0]; d = E.distances(P, U, nS, 2)
+   78:     nS = P.shape[0]; mu = np.zeros(nS); mu[0] = 1.0
+  106:             P, U, pi = grid_r(n, r, p)
+
+--- scripts/cell096.py ---
+   23:     nS = P.shape[0]; d = E.distances(P, U, nS, 2)
+   37:     nS = P.shape[0]; d = E.distances(P, U, nS, 2)
+   58:             P, U, pi = grid_r(n, r, p)
+
+--- scripts/cell098.py ---
+   51:     d = E.distances(P,U,nS,nA); gated = (d<=k); gated[Ul] = False
+   75:     d = E.distances(P,U,nS,2); g = (d<=k); g[Ul] = False
+   95:     nS = P.shape[0]; d = E.distances(P,U,nS,2)
+  110:     nS = P.shape[0]; mu = np.zeros(nS); mu[0] = 1.0
+  133:             P,U,pi = grid_r(n,r,p); tau = arrival_time(P,U,pi,k)
+
+--- scripts/cell099.py ---
+    8:     nS = P.shape[0]; d = E.distances(P, U, nS, 2)
+   29:             P,U,pi = grid_r(n,r,p); tau = arrival_time(P,U,pi,k)
+
+--- scripts/cell100.py ---
+    7:     nS = P.shape[0]; d = E.distances(P, U, nS, 2)
+   29:     nS = P.shape[0]; d = E.distances(P, U, nS, 2)
+   42:             P,U,pi = grid_r(n,r,p); tau = arrival_time(P,U,pi,k)
+
+--- scripts/cell101.py ---
+    4: P,U,pi = grid_r(7,0.25,0.30)
+
+--- scripts/cell102.py ---
+   19:     nS = P.shape[0]; d = E.distances(P, U, nS, 2)
+   38:     nS = P.shape[0]; d = E.distances(P, U, nS, 2)
+   56:             P,U,pi = grid_r(n,r,p); tau = arrival_time(P,U,pi,k)
+
+--- scripts/cell103.py ---
+   54:     d = E.distances(P,U,nS,3)
+
+--- scripts/cell104.py ---
+   49:     d = E.distances(P, U, nS, nA)
+   62: P,U,pi = grid_r(7, 0.25, 0.30)
+
+--- scripts/cell106.py ---
+    5: d = pathlib.Path(BASE)/'results'/'e1_gate_shapes'
+
+--- scripts/cell107.py ---
+    5: d = pathlib.Path(BASE)/'results'/'e1_gate_shapes'
+
+--- scripts/cell108.py ---
+   19:     P,U,pi = grid_r(n,r,p); nS = P.shape[0]
+   20:     d = E.distances(P,U,nS,2)
+   43:     d = E.distances(P,U,nS,3); pU = P[:,:,Ul].sum(-1); V = np.zeros(nS)
+
+--- scripts/cell109.py ---
+   52:     nS = P.shape[0]; d = E.distances(P, U, nS, 2)
+   69:     P,U,pi = grid_r(n,r,p)
+
+--- scripts/cell110.py ---
+   17:     nS = P.shape[0]; d = E.distances(P,U,nS,2)
+   48:     P,U,pi = grid_r(n,r,p); nS=P.shape[0]; mu=np.zeros(nS); mu[0]=1.0
+
+--- scripts/cell111.py ---
+    6:     nS = P.shape[0]; d = E.distances(P, U, nS, 2)
+   10:         m = gated & (d == lev)
+   20:     P,U,pi = grid_r(n,r,p); nS=P.shape[0]; mu=np.zeros(nS); mu[0]=1.0
+   32:             lv = "   ".join(f"d={l}: {v[0]:.2e} ({v[1]})" for l,v in sorted(prof.items()))
+
+--- scripts/cell113.py ---
+    6: P,U,pi = grid_r(7,0.25,0.30); k = 3
+   10:         d = E.distances(P,U,P.shape[0],2)
+   13:             m = gated & (d==lev)
+
+--- scripts/cell114.py ---
+    6: print(f"{'inst':>12}{'k':>3}" + "".join(f"{f'd={d}':>12}" for d in (1,2,3)) + f"{'ratio d1/d3':>13}")
+    8:     P,U,pi = grid_r(n,r,p); nS=P.shape[0]; d = E.distances(P,U,nS,2)
+   13:             m = (d==lev) & ~np.isin(np.arange(nS), sorted(U))
+   42:     nS=P.shape[0]; mu=np.zeros(nS); mu[0]=1.0
+   53: P,U,pi = grid_r(7,0.25,0.30)
+
+--- scripts/cell116.py ---
+   18: a.set_yscale('log'); a.set_xticks(x); a.set_xticklabels([f'$d={d}$' for d in (1,2,3)])
+
+--- scripts/cell132.py ---
+   60:     d = GL.distances(P, U); _, inU = GL._PU_inU(P, U)
+   79:     d = GL.distances(P, U); _, inU = GL._PU_inU(P, U)
+   87: if T3:    FAM += [('grid r=0.25', 2, lambda: u(T3.grid_r(7, 0.25, 0.30)))]
+
+--- scripts/cell134.py ---
+   46:     d = GL.distances(P, U); _, inU = GL._PU_inU(P, U)
+   62:     d = GL.distances(P, U); _, inU = GL._PU_inU(P, U)
+   70: if T3: FAM += [('grid r=0.25', 2, lambda: u(T3.grid_r(7,0.25,0.30)))]
+
+--- scripts/cell135.py ---
+   45:     d = sum((rec[c] - v).abs() for c, v in tgt.items() if c in rec.columns)
+
+--- scripts/cell136.py ---
+   23:     d = GL.distances(P, U); _, inU = GL._PU_inU(P, U)
+   39:     d = GL.distances(P, U); _, inU = GL._PU_inU(P, U)
+   45:      + [('grid r=0.25', 2, lambda: u(T3.grid_r(7,0.25,0.30)))]
+   79:     d = GL.distances(P, U); blind = d > k
+   89:         P, U, pi = u(T3.grid_r(n, r, p))
+
+--- scripts/cell137.py ---
+   79:             d = json.loads(row.lnS_json)
+  114: P, U, pi = T3.grid_r(7, 0.25, 0.30)[:3]
+  116: mu = np.zeros(P.shape[0]); mu[0] = 1.0
+  162: print('   paper quotes PLS 6950 / 6.36 / 1.20 at d=1,2,3')
+
+--- scripts/cell139.py ---
+   97: d = GL.distances(P, U); mdp = GL.compile_mdp(P, U)
+   98: mu = np.zeros(P.shape[0]); mu[0] = 1.0
+  117:         S = NG.required_S(P, U, pi, d, K, mu, 2000, ETA, kind)
+  137:           '  '.join(f'd={lv}: {v:8.2f}' for lv, v in sorted(pls_.items())))
+
+--- scripts/cell140.py ---
+  102: d = GL.distances(P,U); mdp = GL.compile_mdp(P,U)
+  103: mu = np.zeros(P.shape[0]); mu[0]=1.0
+  118:     try: S = NG.required_S(P,U,pi,d,K,mu,2000,ETA,kind)
+  133:     print(f'  {kind:<11} S={S:>12.2f}   '+'  '.join(f'd={l}: {v:9.2f}'
+
+--- scripts/cell142.py ---
+   46:     d = GL.distances(P, Uset); _, inU = GL._PU_inU(P, Uset)
+   65:                 memo=memo, boosted_set=boosted, gated_list=gated, d=d, h=h)
+   72:     mu = np.zeros(P.shape[0]); mu[0] = 1.0
+   92:     INSTANCES.append((f'two-action grid {n}x{n} r=.25 p=.30', T3.grid_r(n, 0.25, 0.30)))
+  124:     mdp = GL.compile_mdp(P, Uset); mu = np.zeros(P.shape[0]); mu[0] = 1.0
+  128:         d = info['d']
+  129:         opt = [np.log(GL.required_S(P, Uset, pi, d, k, mu, T, ETA, 'optimal', mdp=mdp))
+
+--- scripts/cell143.py ---
+   34:     d = GL.distances(P, U); _, inU = GL._PU_inU(P, U); mdp = GL.compile_mdp(P, U)
+  102:     d = GL.distances(P, U); mdp = GL.compile_mdp(P, U)
+  103:     mu = np.zeros(P.shape[0]); mu[0] = 1.0
+  104:     lnS = [np.log(GL.required_S(P, U, pi, d, 1, mu, T, 1e-3, 'optimal', mdp=mdp))
+
+--- scripts/cell145.py ---
+   82:         d = np.full(P.shape[0], 10**6); d[list(U)] = 0; ch_ = list(U)
+   98:     d = bfs(P, Uset)
+
+--- scripts/cell146.py ---
+   40:     nS = P.shape[0]; d = np.full(nS, 10**6, dtype=int)
+   66:     d = bfs_levels(P, Uset)
+   90:                   '  '.join(f'd={i+1}:{r:.4g}' for i, r in enumerate(rows)) +
+  109:         d = bfs_levels(P, Uset)
+
+--- scripts/cell147.py ---
+   53:     nS=P.shape[0]; d=np.full(nS,10**6,dtype=int)
+   67:     Us=as_set(U); k,T,eta=3,2000,1e-3; d=levels(P,Us)
+   88:                   f'd={i+1}:{r:.4g}' for i,r in enumerate(rows))+
+
+--- scripts/cell148.py ---
+   58:     nS=P.shape[0]; d=np.full(nS,10**6,dtype=int)
+   72:     Us=as_set(U); k,T,eta=3,2000,1e-3; d=levels(P,Us)
+   93:               f'd={i+1}:{r:.4g}' for i,r in enumerate(rows))+
+
+--- scripts/cell149.py ---
+   64:     nS=P.shape[0]; d=np.full(nS,10**6,dtype=int)
+   77:     mu = np.zeros(nS); mu[0] = 1.0            # mu = initial distribution
+   79:     d  = levels(P, Us)
+  112:               '  '.join(f'd={d_}:{v:.4g}' for d_,v in sorted(sig.items())) +
+  116:         mu = np.zeros(P.shape[0]); mu[0]=1.0
+
+--- scripts/cell150.py ---
+   37:     nS=P.shape[0]; d=np.full(nS,10**6,int)
+
+--- scripts/cell151.py ---
+   33:     nS=P.shape[0]; d=np.full(nS,10**6,int)
+   46:     d=dist(P,Us); nS=P.shape[0]
+   70:         print(f'\n=== {label}   mu={muname}   T=2000 eta=1e-3 ===')
+
+--- scripts/cell152.py ---
+   24: a.set_yscale('log'); a.set_xticks(x); a.set_xticklabels([f'$d={d}$' for d in (1,2,3)])
+
+--- scripts/cell155.py ---
+   39:     nS=P.shape[0]; d=np.full(nS,10**6,int)
+   76:     d=dist(P,Us)
+
+--- scripts/cell156.py ---
+   41: d = pd.read_csv(ROOT/'results'/'dichotomy'/'table.csv')
+
+--- scripts/cell158.py ---
+   76:     try: d = pd.read_csv(cand, nrows=0)
+  127:     d = pd.read_csv(raw); d = d[d.k == 3] if 'k' in d else d
+
+--- scripts/cell159.py ---
+   25:         d = pd.read_csv(p)
+
+--- scripts/cell164.py ---
+   65:     try: d=pd.read_csv(p)
+
+--- scripts/cell166.py ---
+   44:     d  = fitz.open(str(p))
+
+--- scripts/cell167.py ---
+   22: d = pd.read_csv(RES/'per_level_sigma.csv')
+
+--- scripts/cell168.py ---
+   36:     try: d = pd.read_csv(p)
+
+--- scripts/cell172.py ---
+   52:     nS=P.shape[0]; d=np.full(nS,10**6,int)
+   65:     d=dist(P,Us); nS=P.shape[0]
+   92:         print(f'\n=== {label}   mu={muname}   T=2000 eta=1e-3 ===')
+  110:                     rows.append(dict(instance=label, mu=muname, k=k, gate=gate,
+  121:       ', '.join(sorted({f"{r.instance} mu={r.mu} k={r.k} {r.gate}" for r in m.itertuples()})))
+
+--- scripts/cell173.py ---
+   45:     nS=P.shape[0]; d=np.full(nS,10**6,int)
+   59: d = dist(P,Us); nS=P.shape[0]
+   78:     t=t[(t.instance=='2-action 9x9 r=.25 p=.30')&(t.mu=='corner')&(t.k==K)]
+  108: t=t[(t.instance=='2-action 9x9 r=.25 p=.30')&(t.mu=='corner')&(t.k==K)]
+  122: a.set_xticklabels([f'$d={dd}$' for dd in range(1,K+1)])
+
+--- scripts/cell174.py ---
+   45:     try: d = pd.read_csv(p)
+
+--- scripts/cell175.py ---
+   59:     d = fitz.open(str(p)); pg = d[0]; txt = pg.get_text()
+
+--- scripts/cell180.py ---
+   77:                 d=abs(a-b)

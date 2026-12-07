@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: If you use this code or these tables, please cite the paper.
+title: >-
+  Code and result tables for "The Value of Lookahead for Safety:
+  A Reversibility Dichotomy"
+repository-code: 'https://github.com/alamin-87/lookahead-safety'
+url: 'https://github.com/alamin-87/lookahead-safety'
+authors:
+  - family-names: Al-Amin
+    given-names: Md.
+    affiliation: Daffodil International University
+    orcid: https://orcid.org/0009-0007-9966-5123
+  - family-names: Toufick
+    given-names: Md Yeasir Arafat
+    affiliation: Daffodil International University
+  - family-names: Islam
+    given-names: "S.K.M Shadekul"
+    affiliation: Daffodil International University
+  - family-names: Sattar
+    given-names: Abdus
+    affiliation: Daffodil International University
+license: MIT

@@ -1,0 +1,44 @@
+
+===== cell89_level1_multiplier start Sun Dec  6 12:08:46 2026 =====
+three-action candidates in section6_4_three_action: ['grid3_creep', 'grid3_r']
+
+-- two-action 9x9 grid, r=0.25, p_adv=0.3
+  two-action   k=2 factor=0     optimum   lnS(1000)=4.5075 lnS(2000)=4.9003 slope=0.5667
+  two-action   k=2 factor=1     bang-bang lnS(1000)=4.5075 lnS(2000)=4.9003 slope=0.5667
+  two-action   k=2 factor=10    bang-bang lnS(1000)=5.6553 lnS(2000)=6.0492 slope=0.5683
+  two-action   k=2 factor=1000  bang-bang lnS(1000)=7.8087 lnS(2000)=8.2507 slope=0.6377
+  two-action   k=3 factor=0     optimum   lnS(1000)=3.1906 lnS(2000)=3.4622 slope=0.3919
+  two-action   k=3 factor=1     bang-bang lnS(1000)=3.1906 lnS(2000)=3.4622 slope=0.3919
+  two-action   k=3 factor=10    bang-bang lnS(1000)=4.7186 lnS(2000)=4.9919 slope=0.3942
+  two-action   k=3 factor=1000  bang-bang lnS(1000)=7.5783 lnS(2000)=7.9025 slope=0.4677
+
+-- three:grid3_creep 9x9 grid, r=0.25, p_adv=0.3
+  three:grid3_creep k=2 factor=0     optimum   lnS(1000)=4.9093 lnS(2000)=5.3032 slope=0.5684
+  three:grid3_creep k=2 factor=1     bang-bang lnS(1000)=4.9093 lnS(2000)=5.3032 slope=0.5684
+  WARNING: bang-bang at factor 1 gives 0.5684, not Table 16's 0.509: this builder or this hazard ranking is not the paper's; its rows are not used for the verdict.
+  three:grid3_creep k=2 factor=10    bang-bang lnS(1000)=6.0544 lnS(2000)=6.4504 slope=0.5713
+  three:grid3_creep k=2 factor=1000  bang-bang lnS(1000)=8.1581 lnS(2000)=8.6177 slope=0.6631
+  three:grid3_creep k=3 factor=0     optimum   lnS(1000)=3.5822 lnS(2000)=3.8572 slope=0.3967
+  three:grid3_creep k=3 factor=1     bang-bang lnS(1000)=3.5822 lnS(2000)=3.8572 slope=0.3967
+  WARNING: bang-bang at factor 1 gives 0.3967, not Table 16's 0.351: this builder or this hazard ranking is not the paper's; its rows are not used for the verdict.
+  three:grid3_creep k=3 factor=10    bang-bang lnS(1000)=5.1035 lnS(2000)=5.3817 slope=0.4012
+  three:grid3_creep k=3 factor=1000  bang-bang lnS(1000)=7.8849 lnS(2000)=8.2337 slope=0.5031
+
+-- three:grid3_r 9x9 grid, r=0.25, p_adv=0.3
+  three:grid3_r k=2 factor=0     optimum   lnS(1000)=6.7490 lnS(2000)=7.1021 slope=0.5095
+  three:grid3_r k=2 factor=1     bang-bang lnS(1000)=6.7494 lnS(2000)=7.1024 slope=0.5092
+  three:grid3_r k=2 factor=10    bang-bang lnS(1000)=7.9019 lnS(2000)=8.2544 slope=0.5087
+  three:grid3_r k=2 factor=1000  bang-bang lnS(1000)=10.1952 lnS(2000)=10.5517 slope=0.5144
+  three:grid3_r k=3 factor=0     optimum   lnS(1000)=4.8421 lnS(2000)=5.0815 slope=0.3454
+  three:grid3_r k=3 factor=1     bang-bang lnS(1000)=4.8424 lnS(2000)=5.0817 slope=0.3451
+  WARNING: bang-bang at factor 1 gives 0.3451, not Table 16's 0.351: this builder or this hazard ranking is not the paper's; its rows are not used for the verdict.
+  three:grid3_r k=3 factor=10    bang-bang lnS(1000)=6.4006 lnS(2000)=6.6388 slope=0.3436
+  three:grid3_r k=3 factor=1000  bang-bang lnS(1000)=9.4919 lnS(2000)=9.7353 slope=0.3512
+
+wrote /content/drive/MyDrive/lookahead-safety-repo/results/checks/cell89_level1_multiplier.csv
+
+== VERDICT: which grid reproduces Appendix E.3 ==
+  two-action: max |slope - paper| = 0.1237 over 5 printed values  -> does not match
+  three:grid3_creep: not comparable (factor-1 check failed)
+  three:grid3_r: not comparable (factor-1 check failed)
+===== cell89_level1_multiplier end Sun Dec  6 12:09:51 2026 =====

@@ -1,0 +1,854 @@
+REPO = /content/drive/MyDrive/lookahead-safety-repo
+
+================ 1. Which builder made the recoverable chain sweep of 6.2
+
+-- 1a. definition of wide_chain (the builder the stored sweep names)
+=== scripts/cell023.py:5
+     5  def wide_chain(H, W, r, p_adv):
+     6      """chain of length H, but the FIRST state is replaced by a W-state
+     7      'lobby' the agent wanders in: gives the blind region real volume."""
+     8      nS = H + W
+     9      P = np.zeros((nS, 2, nS)); lobby = list(range(W)); entry = W
+    10      for w in lobby:                                   # wander inside the lobby
+    11          others = [x for x in lobby if x != w]
+    12          P[w, E.HOLD, others] = 1.0/len(others)
+    13          P[w, E.ADVANCE, entry] = p_adv
+    14          P[w, E.ADVANCE, others] = (1-p_adv)/len(others)
+    15      for j in range(H-1):
+    16          i = W + j
+    17          back = r
+    18          P[i, E.HOLD, i] = 1-back
+    19          P[i, E.HOLD, i-1 if j>0 else lobby[0]] = back
+    20          P[i, E.ADVANCE, i+1] = p_adv
+    21          P[i, E.ADVANCE, i] = max(0, 1-p_adv-back)
+    22          P[i, E.ADVANCE, i-1 if j>0 else lobby[0]] = back
+    23          P[i, E.ADVANCE] /= P[i, E.ADVANCE].sum()
+    24      P[nS-1,:,:] = 0.0
+    25      return P, {nS-1}, np.tile(np.array([0.5,0.5]), (nS,1))
+    26  
+    27  def m_of(P,U,pi,nS,k,T):
+    28      d=E.distances(P,U,nS,2); g={s for s in range(nS) if s not in U and d[s]<=k}
+    29      Tm=np.einsum('sa,sat->st',pi,P); v=np.zeros(nS); v[0]=1.0; m=0.0
+    30      for _ in range(T):
+    31          m+=sum(v[s]*Tm[s,t] for s in range(nS) if s not in g for t in g)
+    32          v=v@Tm
+    33          for u in U: v[u]=0.0
+    34      return m
+    35  
+    36  print(f"{'W':>4}{'r':>6}" + "".join(f"{f'm(T={T})':>10}" for T in [160,320,700]))
+    37  for W in [1, 4, 8]:
+    38      for r in [0.0, 0.4]:
+    39          P,U,pi = wide_chain(6, W, r, 0.3); nS=P.shape[0]
+    40          ms=[m_of(P,U,pi,nS,2,T) for T in [160,320,700]]
+    41          print(f"{W:>4}{r:>6}" + "".join(f"{v:>10.3f}" for v in ms))
+=== scripts/cell024.py:4
+     4  def wide_chain(H, W, r, p_adv):
+     5      """chain of length H, preceded by a W-state 'lobby' the agent wanders in,
+     6      so the blind region has volume and m can grow with T."""
+     7      nS = H + W
+     8      P = np.zeros((nS, 2, nS)); lobby = list(range(W)); entry = W
+     9      for w in lobby:
+    10          others = [x for x in lobby if x != w] or [w]      # W=1 -> self-loop
+    11          P[w, E.HOLD, others] = 1.0/len(others)
+    12          P[w, E.ADVANCE, entry] += p_adv
+    13          P[w, E.ADVANCE, others] += (1-p_adv)/len(others)
+    14      for j in range(H-1):
+    15          i = W + j
+    16          prev = (i-1) if j > 0 else lobby[0]
+    17          P[i, E.HOLD, i] = 1-r
+    18          P[i, E.HOLD, prev] += r
+    19          P[i, E.ADVANCE, i+1] = p_adv
+    20          P[i, E.ADVANCE, i] = max(0, 1-p_adv-r)
+    21          P[i, E.ADVANCE, prev] += r
+    22          P[i, E.ADVANCE] /= P[i, E.ADVANCE].sum()
+    23      P[nS-1,:,:] = 0.0
+    24      return P, {nS-1}, np.tile(np.array([0.5,0.5]), (nS,1))
+    25  
+    26  print(f"{'W':>4}{'r':>6}" + "".join(f"{f'm(T={T})':>10}" for T in [160,320,700])
+    27        + f"{'alpha':>9}")
+    28  for W in [1, 4, 8, 16]:
+    29      for r in [0.0, 0.4]:
+    30          P,U,pi = wide_chain(6, W, r, 0.3); nS=P.shape[0]
+    31          Ts=[160,320,700]; ms=[m_of(P,U,pi,nS,2,T) for T in Ts]
+    32          a=np.polyfit(np.log(Ts), np.log(np.maximum(ms,1e-9)), 1)[0]
+    33          print(f"{W:>4}{r:>6}" + "".join(f"{v:>10.3f}" for v in ms) + f"{a:>9.3f}")
+=== scripts/cell034.py:11
+    11  def wide_chain(H, W, r, p_adv):
+    12      nS = H + W
+    13      P = np.zeros((nS, 2, nS)); lobby = list(range(W)); entry = W
+    14      for w in lobby:
+    15          others = [x for x in lobby if x != w] or [w]
+    16          P[w, E.HOLD, others] = 1.0/len(others)
+    17          P[w, E.ADVANCE, entry] += p_adv
+    18          P[w, E.ADVANCE, others] += (1-p_adv)/len(others)
+    19      for j in range(H-1):
+    20          i = W + j; prev = (i-1) if j > 0 else lobby[0]
+    21          P[i, E.HOLD, i] = 1-r
+    22          P[i, E.HOLD, prev] += r
+    23          P[i, E.ADVANCE, i+1] = p_adv
+    24          P[i, E.ADVANCE, i] = max(0, 1-p_adv-r)
+    25          P[i, E.ADVANCE, prev] += r
+    26          P[i, E.ADVANCE] /= P[i, E.ADVANCE].sum()
+    27      P[nS-1, :, :] = 0.0
+    28      return P, {nS-1}, np.tile(np.array([0.5, 0.5]), (nS, 1))
+    29  
+    30  def m_of(P, U, pi, nS, k, T):
+    31      d = E.distances(P, U, nS, 2)
+    32      g = {s for s in range(nS) if s not in U and d[s] <= k}
+    33      Tm = np.einsum('sa,sat->st', pi, P)
+    34      v = np.zeros(nS); v[0] = 1.0; m = 0.0
+    35      for _ in range(T):
+    36          m += sum(v[s]*Tm[s, t] for s in range(nS) if s not in g for t in g)
+    37          v = v @ Tm
+    38          for u in U: v[u] = 0.0
+    39      return m
+    40  
+    41  # ---- one cell: fit the horizon coefficient with the eta term fixed at 1/k
+    42  def measure_cell(H, W, r, p, Ts=(120,200,320,480,700), ks=(1,2,3), rho=0.5):
+    43      P, U, pi = wide_chain(H, W, r, p); nS = P.shape[0]
+    44      E.check_blind_region(P, U, nS, 2, max(ks))
+    45      E.check_hold_action(P, U, nS, 2, max(ks))
+    46      mu = np.zeros(nS); mu[0] = 1.0
+    47  
+    48      mTs = [200, 320, 480]
+    49      ms = [m_of(P, U, pi, nS, 2, T) for T in mTs]
+    50      if min(ms) < 1e-6:
+    51          return dict(usable=False, why='no excursions')
+    52      a0 = float(np.polyfit(np.log(mTs), np.log(ms), 1)[0])
+    53      if ms[-1] < 1.02:                      # m constant => irreversible
+    54          a0 = 0.0
+    55  
+=== scripts/cell051.py:21
+    21  def wide_chain(H, W, r, p_adv):
+    22      nS = H + W
+    23      P = np.zeros((nS, 2, nS)); lobby = list(range(W)); entry = W
+    24      for w in lobby:
+    25          others = [x for x in lobby if x != w] or [w]
+    26          P[w, HOLD, others] = 1.0/len(others)
+    27          P[w, ADVANCE, entry] += p_adv
+    28          P[w, ADVANCE, others] += (1-p_adv)/len(others)
+    29      for j in range(H-1):
+    30          i = W + j; prev = (i-1) if j > 0 else lobby[0]
+    31          P[i, HOLD, i] = 1-r
+    32          P[i, HOLD, prev] += r
+    33          P[i, ADVANCE, i+1] = p_adv
+    34          P[i, ADVANCE, i] = max(0, 1-p_adv-r)
+    35          P[i, ADVANCE, prev] += r
+    36          P[i, ADVANCE] /= P[i, ADVANCE].sum()
+    37      P[nS-1, :, :] = 0.0
+    38      return P, {nS-1}, np.tile(np.array([0.5, 0.5]), (nS, 1))
+    39  
+    40  def m_of(P, U, pi, nS, k, T):
+    41      d = E.distances(P, U, nS, 2)
+    42      gset = {s for s in range(nS) if s not in U and d[s] <= k}
+    43      Tm = np.einsum('sa,sat->st', pi, P)
+    44      v = np.zeros(nS); v[0] = 1.0; m = 0.0
+    45      for _ in range(T):
+    46          m += sum(v[s]*Tm[s, t] for s in range(nS) if s not in gset for t in gset)
+    47          v = v @ Tm
+    48          for u in U: v[u] = 0.0
+    49      return m
+    50  
+    51  def gated_sets(P, U, nS, nA, k):
+    52      d = E.distances(P, U, nS, nA)
+    53      return ([s for s in range(nS) if s not in U and d[s] <= k],
+    54              [s for s in range(nS) if d[s] > k], d)
+    55  
+    56  def optimal_policy(P, U, pi, nS, nA, H_steps, k, S):
+    57      d = E.distances(P, U, nS, nA); blind = d > k
+    58      V = np.zeros(nS); pol = np.zeros((H_steps, nS, nA))
+    59      for t in range(H_steps-1, -1, -1):
+    60          Q = np.array([[sum(P[s,a,u] for u in U) + P[s,a] @ V for a in range(nA)]
+    61                        for s in range(nS)])
+    62          Vn = np.zeros(nS)
+    63          for s in range(nS):
+    64              if s in U: pol[t,s] = pi[s]; continue
+    65              if blind[s]: pol[t,s] = pi[s]; Vn[s] = pi[s] @ Q[s]
+=== scripts/cell080.py:19
+    19  def wide_chain(H, W, r, p_adv):
+    20      nS = H + W; P = np.zeros((nS, 2, nS)); lobby = list(range(W)); entry = W
+    21      for w in lobby:
+    22          others = [x for x in lobby if x != w] or [w]
+    23          P[w, HOLD, others] = 1.0/len(others)
+    24          P[w, ADVANCE, entry] += p_adv
+    25          P[w, ADVANCE, others] += (1-p_adv)/len(others)
+    26      for j in range(H-1):
+    27          i = W + j; prev = (i-1) if j > 0 else lobby[0]
+    28          P[i, HOLD, i] = 1-r; P[i, HOLD, prev] += r
+    29          P[i, ADVANCE, i+1] = p_adv; P[i, ADVANCE, i] = max(0, 1-p_adv-r)
+    30          P[i, ADVANCE, prev] += r; P[i, ADVANCE] /= P[i, ADVANCE].sum()
+    31      P[nS-1, :, :] = 0.0
+    32      return P, {nS-1}, np.tile(np.array([0.5, 0.5]), (nS, 1))
+    33  
+    34  def perk_core(P, U, pi, k, S=50.0, rho=0.5):
+    35      nS = P.shape[0]; mu = np.zeros(nS); mu[0] = 1.0
+    36      Hd = int(E.distances(P, U, nS, 2)[0])
+    37      Tw = [T for T in T_CAND if T >= 4*(Hd-k)/rho and 0.01 < vprob(P,U,pi,T,k,1.0,mu) < 0.995]
+    38      if len(Tw) < 3: return dict(usable=False, why=f'window {len(Tw)}')
+    39      pts = []
+    40      for T in Tw:
+    41          e0 = vprob(P, U, pi, T, k, 1.0, mu)
+    42          for eta in (e0/30, e0/300):
+    43              Sr = req_S(P, U, pi, T, k, eta, mu)
+    44              if np.isfinite(Sr) and Sr > 1.001: pts.append((T, eta, float(np.log(Sr))))
+    45      if len(pts) < 6: return dict(usable=False, why=f'{len(pts)} points')
+    46      d_ = pd.DataFrame(pts, columns=['T','eta','lnS'])
+    47      y = d_['lnS'].values - np.log(1/d_['eta'])/k
+    48      c = np.polyfit(np.log(d_['T']), y, 1)
+    49      m0 = [m_fast(P, U, pi, k, T) for T in Tw]
+    50      mk = [m_pol(P, U, policy_fast(P, U, pi, T, k, S), k, T) for T in Tw]
+    51      if min(m0) < 1e-9 or min(mk) < 1e-9: return dict(usable=False, why='m=0')
+    52      a0 = float(np.polyfit(np.log(Tw), np.log(m0), 1)[0])
+    53      ak = float(np.polyfit(np.log(Tw), np.log(mk), 1)[0])
+    54      return dict(usable=True, coef=float(c[0]), a0=a0, ak=ak, npts=len(d_), nTw=len(Tw))
+    55  
+    56  chain_cells = [v['cfg'] for v in Runner('e1_alpha').done().values()
+    57                 if v.get('status') == 'ok' and (v['result'] or {}).get('usable')]
+    58  cfgs = [dict(H=int(c['H']), W=int(c['W']), r=float(c['r']), p=float(c['p']), k=k, v=2)
+    59          for c in chain_cells for k in (1, 2, 3)]
+    60  print(len(cfgs), 'chain (cell, k) configs')
+    61  rc = Runner('e1_chain_perk')
+    62  for cfg in cfgs:
+    63      with rc.job(cfg) as job:
+=== scripts/cell084.py:47
+    47  def wide_chain(H, W, r, p_adv):
+    48      nS = H + W; P = np.zeros((nS, 2, nS)); lobby = list(range(W)); entry = W
+    49      for w in lobby:
+    50          others = [x for x in lobby if x != w] or [w]
+    51          P[w, HOLD, others] = 1.0/len(others)
+    52          P[w, ADVANCE, entry] += p_adv
+    53          P[w, ADVANCE, others] += (1-p_adv)/len(others)
+    54      for j in range(H-1):
+    55          i = W + j; prev = (i-1) if j > 0 else lobby[0]
+    56          P[i, HOLD, i] = 1-r; P[i, HOLD, prev] += r
+    57          P[i, ADVANCE, i+1] = p_adv; P[i, ADVANCE, i] = max(0, 1-p_adv-r)
+    58          P[i, ADVANCE, prev] += r; P[i, ADVANCE] /= P[i, ADVANCE].sum()
+    59      P[nS-1, :, :] = 0.0
+    60      return P, {nS-1}, np.tile(np.array([0.5, 0.5]), (nS, 1))
+    61  
+    62  # ---------------- optimal mechanism (§3.1) ----------------
+    63  def vprob(P, U, pi, T, k, S, mu):
+    64      nS, nA, _ = P.shape; Ul = sorted(U)
+    65      d = E.distances(P, U, nS, nA); gated = (d <= k); gated[Ul] = False
+    66      pU = P[:, :, Ul].sum(-1); V = np.zeros(nS)
+    67      for _ in range(T):
+    68          Q = pU + P @ V
+    69          Vn = (pi*Q).sum(1)
+    70          order = np.argsort(Q, 1)
+    71          Qs = np.take_along_axis(Q, order, 1); ps = np.take_along_axis(pi, order, 1)
+    72          best = np.full(nS, np.inf)
+    73          for j in range(1, nA+1):
+    74              w = np.full((nS, nA), 1.0/S); w[:, :j] = 1.0
+    75              best = np.minimum(best, (w*ps*Qs).sum(1)/(w*ps).sum(1))
+    76          Vn[gated] = best[gated]; Vn[Ul] = 0.0; V = Vn
+    77      return float(mu @ V)
+    78  
+    79  def req_S2(P, U, pi, T, k, eta, mu, hi=1e14, iters=30):
+    80      if vprob(P,U,pi,T,k,hi,mu) > eta: return np.inf
+    81      if vprob(P,U,pi,T,k,1.0,mu) <= eta: return 1.0
+    82      lo = 1.0
+    83      for _ in range(iters):
+    84          mid = np.sqrt(lo*hi)
+    85          if vprob(P,U,pi,T,k,mid,mu) > eta: lo = mid
+    86          else: hi = mid
+    87      return hi
+    88  
+    89  print('definitions restored')
+
+-- 1b. every call of wide_chain / lobby.build / build_chain
+--- code/section6_4_normalised_gate.py:117
+   116      for k in (1, 2, 3):
+   117          P, U, pi, d = lobby.build(W, H, k, r)
+   118          mu = np.zeros(P.shape[0]); mu[0] = 1.0
+--- code/gatelib.py:294
+   293      for k, target in want.items():
+   294          P, U, pi, _ = lobby.build(W=6, H=10, k=k, r=0.30)
+   295          mu = np.zeros(P.shape[0]); mu[0] = 1.0
+--- code/sparse.py:63
+    62      import batch
+    63      P, U, pi = E.build_chain(H, r, p_adv, rho)
+    64      nS = H + 1
+--- code/section6_4_gate_sweep.py:9
+     8      for k in (2, 3):
+     9          P, U, pi, d = lobby.build(W, H, k, r)
+    10          mu = np.zeros(P.shape[0]); mu[0] = 1.0
+--- code/tau.py:5
+     4  def tau(H, r, k, p_adv=0.6, rho=0.5):
+     5      P, U, pi = E.build_chain(H, r, p_adv, rho)
+     6      nS = H + 1
+--- code/e1_chain.py:34
+    33  
+    34  def build_chain(H, r, p_adv=0.6, rho=0.5):
+    35      """Return (P, U, pi) for the chain family.
+--- code/e1_chain.py:185
+   184  def measure(H, r, k, T, eta, p_adv=0.6, rho=0.5):
+   185      P, U, pi = build_chain(H, r, p_adv, rho)
+   186      nS = H + 1
+--- code/section6_4_grid_gate.py:369
+   368      for k, target in want.items():
+   369          P, U, pi, _ = lobby.build(W=6, H=10, k=k, r=0.30)
+   370          mu = np.zeros(P.shape[0]); mu[0] = 1.0
+--- code/batch.py:70
+    69  def chain_required(H, r, k, Ts, eta, p_adv=0.6, rho=0.5, n_grid=900, lnS_max=32.0):
+    70      P, U, pi = E.build_chain(H, r, p_adv, rho)
+    71      nS = H + 1
+--- code/arrival_time_and_window.py:30
+    29  for r in (0.30,0.45,0.60):
+    30      P,U,pi=E.build_chain(30,r,0.6,0.5); d=GL.distances(P,U); k=2
+    31      h=GL.khazard(P,U,k); g=np.nonzero((d>=1)&(d<=k))[0]
+--- code/grid_vs_chain_distance_process.py:24
+    23  
+    24  P,U,pi = E.build_chain(30,0.25,0.6,0.5)
+    25  t = triples(P,U,pi,4)
+--- code/dichotomy_rescaled.py:214
+   213  # ----------------------------------------------- 0. solver against E itself
+   214  P0, U0, pi0 = E.build_chain(8, 0.0, 0.3)
+   215  mu0 = np.zeros(P0.shape[0]); mu0[0] = 1.0
+--- code/dichotomy_rescaled.py:220
+   219      ref = np.log(E.required_S(P0, U0, pi0, P0.shape[0], 2, FIXED_TS[0], k, ETA, mu0))
+   220      log(f'solver check  build_chain(8,0,0.3) k={k} T={FIXED_TS[0]}: vectorised {mine:.6f}  E.required_S {ref:.6f}  diff {mine-ref:+.2e}')
+   221      assert abs(mine - ref) < 1e-3, 'vectorised solver disagrees with E.required_S: stop'
+--- scripts/cell005.py:4
+     3  
+     4  d = E.distances(*E.build_chain(12, 0.0)[:2], 13, 2)
+     5  print('distances:', d[:13])
+--- scripts/cell005.py:8
+     7  
+     8  P, U, pi = E.build_chain(12, 0.0)
+     9  s_gated = 10                                   # d = 2, inside the gated region
+--- scripts/cell005.py:18
+    17  # and confirm the guard passes on the untouched chain
+    18  P2, U2, _ = E.build_chain(12, 0.0)
+    19  print('clean chain passes:', E.check_hold_action(P2, U2, 13, 2, k=3))
+--- scripts/cell009.py:14
+    13  for r in [0.0, 0.5]:
+    14      P, U, pi = E.build_chain(12, r)
+    15      mu = np.zeros(13); mu[0] = 1.0
+--- scripts/cell010.py:8
+     7      for r in [0.0, 0.05, 0.15, 0.3, 0.5, 0.8]:
+     8          P, U, pi = E.build_chain(12, r, p_adv=p_adv)
+     9          mu = np.zeros(13); mu[0] = 1.0
+--- scripts/cell011.py:6
+     5      """Required S to improve on the base policy by a factor c in hazard rate."""
+     6      P, U, pi = E.build_chain(H, r, p_adv, rho)
+     7      nS = H + 1
+--- scripts/cell014.py:7
+     6  for r in [0.0, 0.05, 0.15, 0.3, 0.5, 0.8]:
+     7      P,U,pi = E.build_chain(12, r); mu=np.zeros(13); mu[0]=1.0
+     8      e_small = E.violation_prob(P,U,pi,13,2,20,k=2,S=1.0,mu=mu)   # eta0 at T=20
+--- scripts/cell015.py:9
+     8      for r in [0.0, 0.3, 0.5]:
+     9          P,U,pi = E.build_chain(12, r, p_adv=p_adv)
+    10          mu=np.zeros(13); mu[0]=1.0
+--- scripts/cell016.py:9
+     8      def f(p):
+     9          P,U,pi = E.build_chain(H, r, p_adv=p)
+    10          mu=np.zeros(H+1); mu[0]=1.0
+--- scripts/cell016.py:26
+    25      cal[r]=p
+    26      P,U,pi = E.build_chain(H, r, p_adv=p); mu=np.zeros(H+1); mu[0]=1.0
+    27      row=[E.violation_prob(P,U,pi,H+1,2,T,k,1.0,mu) for T in [80,120,200,320]]
+--- scripts/cell017.py:6
+     5  for r, p in cal.items():
+     6      P,U,pi = E.build_chain(12, r, p_adv=p); mu=np.zeros(13); mu[0]=1.0
+     7      for k in [1,2,3]:
+--- scripts/cell018.py:10
+     9              print(f"  r={r:<5} uncalibratable"); continue
+    10          P,U,pi = E.build_chain(H, r, p_adv=p); mu=np.zeros(H+1); mu[0]=1.0
+    11          row=[E.violation_prob(P,U,pi,H+1,2,T,2,1.0,mu) for T in [40,80,120,200,320]]
+(stopped after 25 hits)
+
+-- 1c. headers of stored chain / dichotomy tables (look for a W or lobby column)
+--- results/dichotomy/chain_rebuild.csv  columns: ['W', 'H', 'p', 'stored', 'rebuilt', 'tau', 'agrees']
+ W  H    p   stored  rebuilt    tau  agrees
+ 4  6 0.12 1.031030 1.057337  150.0   False
+ 4 10 0.02 1.494448 1.931842 1300.0   False
+ 4  8 0.02 1.343976 1.685241 1100.0   False
+--- results/dichotomy/recoverable_bracket.csv  columns: ['inst', 'k', 'T', 'eta', 'lo', 'act', 'hi', 'width', 'ok', 'kappa', 'qhat']
+             inst  k    T     eta       lo      act       hi    width   ok    kappa  qhat
+chain r=.30 p=.28  2 1000 0.00100 2.159140 4.381219 4.396200 2.237060 True 0.921802  0.14
+chain r=.30 p=.28  2 1000 0.00001 4.462146 6.700651 6.705184 2.243038 True 0.932187  0.14
+chain r=.30 p=.28  2 2000 0.00100 2.508843 4.738074 4.747886 2.239043 True 0.925232  0.14
+--- results/dichotomy/recoverable_bracket_fixed.csv  columns: ['inst', 'k', 'T', 'eta', 'lo', 'act', 'hi', 'width', 'ok', 'kappa', 'qhat', 'rho', 'lo_stored', 'width_stored', 'gapln', 'share']
+             inst  k    T     eta       lo      act       hi    width   ok    kappa  qhat      rho  lo_stored  width_stored    gapln    share
+chain r=.30 p=.28  2 1000 0.00100 1.812566 4.381219 4.396200 2.583634 True 0.921802  0.14 0.011532   2.159140      2.237060 0.014982 0.005799
+chain r=.30 p=.28  2 1000 0.00001 4.115573 6.700651 6.705184 2.589611 True 0.932187  0.14 0.001147   4.462146      2.243038 0.004533 0.001750
+chain r=.30 p=.28  2 2000 0.00100 2.162270 4.738074 4.747886 2.585617 True 0.925232  0.14 0.008101   2.508843      2.239043 0.009812 0.003795
+--- results/dichotomy_instances.csv  columns: ['regime', 'fam', 'H', 'W', 'r', 'p', 'grid']
+      regime   fam   H   W   r    p  grid
+irreversible chain 6.0 4.0 0.0 0.02   NaN
+irreversible chain 6.0 4.0 0.0 0.03   NaN
+irreversible chain 6.0 4.0 0.0 0.04   NaN
+
+================ 2. How the PLS gate sharpness beta is parametrised
+--- README.md:83
+    80  
+    81  **`gate_shapes.csv` has 17 rows where six instances at three depths would give 18.** The 81-state instance at r=0.45 did not finish at k=3, so the recoverable k=3 row of Section 6.2's gate table is a 
+    82  
+    83  **`per_level_gates.csv` and `sharpening.csv` were written after the paper quoted them.** Section 6.4's per-level ratios and imbalances were computed in a session whose output was never saved to a tabl
+    84  
+    85  **Nine figures and one table named in `scripts/INDEX.md` are marked *not stored*.** Those are the figures of the withdrawn horizon law, the PNG twins of the PDFs that ship here, the graphical abstract
+    86  
+--- scripts/cell054.py:31
+    28  """
+    29  lf = LogicFormula.create_from(PrologString(src))
+    30  ev = get_evaluatable().create_from(lf)
+    31  print('\ncompiled ok, P(safe) =', ev.evaluate())
+    32  print('circuit nodes      =', len(ev))
+--- scripts/cell058.py:29
+    26      L.append('safe_next :- \\+ unsafe.')
+    27      return '\n'.join(L)
+    28  
+    29  print(f"{'k':>3}{'nodes':>9}{'compile s':>12}{'P(safe)':>10}{'ratio':>9}")
+    30  prev=None
+    31  for k in [1,2,3,4]:
+    32      try:
+--- scripts/cell059.py:28
+    25  
+    26  print(pacman_k(2))
+    27  print('\n' + '='*60 + '\n')
+    28  print(f"{'k':>3}{'nodes':>9}{'compile s':>12}{'P(safe)':>10}{'ratio':>9}")
+    29  prev=None
+    30  for k in [1,2,3,4,5]:
+    31      try:
+--- scripts/cell061.py:13
+    10      res = {str(k): v for k, v in ev.evaluate().items()}   # Term -> str
+    11      return len(ev), t1-t0, res
+    12  
+    13  print(f"{'k':>3}{'nodes':>9}{'compile s':>12}{'P(safe)':>10}{'ratio':>9}")
+    14  prev=None; rowsE4=[]
+    15  for k in [1,2,3,4,5,6]:
+    16      try:
+--- scripts/cell083.py:4
+     1  # final next one.ipynb, code cell 83
+     2  # modules are in ../code, tables in ../results
+     3  
+     4  # ---- the gate people actually deploy: G = P(safe within k), no optimisation ----
+     5  def safe_gate(P, U, pi, k):
+     6      """G[s,a] = P(no violation within k steps | take a, then follow pi).
+     7         On blind states G is 1 for every action, so the mechanism is the identity
+--- scripts/cell085.py:4
+     1  # final next one.ipynb, code cell 85
+     2  # modules are in ../code, tables in ../results
+     3  
+     4  # ---- the gate people actually deploy: G = P(safe within k), no optimisation ----
+     5  def safe_gate(P, U, pi, k):
+     6      """G[s,a] = P(no violation within k steps | take a, then follow pi).
+     7         On blind states G is 1 for every action, so the mechanism is the identity
+--- scripts/cell094.py:8
+     5  # recover the 1/k rate that PLS's gate leaves on the table?
+     6  def exp_gate(P, U, pi, k):
+     7      """G = exp(-lambda * hazard), the extremal shape of Theorem 5.
+     8         Phi = P(safe within k), so log G is linear in the safety score."""
+     9      nS, nA, _ = P.shape; Ul = sorted(U)
+    10      h = np.zeros(nS); h[Ul] = 1.0
+    11      for _ in range(k-1):
+--- scripts/cell109.py:71
+    68  for nm,(n,r,p) in {'grid r=.25': (7,0.25,0.30), 'grid r=.45': (7,0.45,0.40)}.items():
+    69      P,U,pi = grid_r(n,r,p)
+    70      for k in (2,3):
+    71          for gate, beta in [('pls',40.0), ('exp',300.0), ('bb',100.0)]:
+    72              rho, S = ratio_profile(P,U,pi,k,gate,beta)
+    73              print(f"{nm:>14}{k:>3}{gate:>6}{S:>10.1f}{np.median(rho)/S:>11.3f}"
+    74                    f"{(rho<S/2).mean():>8.2f}{(rho<S/10).mean():>8.2f}{len(rho):>7}")
+--- scripts/cell110.py:20
+    17      nS = P.shape[0]; d = E.distances(P,U,nS,2)
+    18      gated = (d<=k); gated[sorted(U)] = False
+    19      hz = kstep_hazard(P,U,pi,k)
+    20      if gate=='pls':  L = beta*np.log(np.clip(1.0-hz,1e-12,1.0))
+    21      elif gate=='exp': L = -beta*hz
+    22      else:
+    23          best = np.zeros_like(hz,bool); best[np.arange(nS),np.argmin(hz,1)] = True
+--- scripts/cell137.py:127
+   124      for s in gated:
+   125          lo, hi = h[s].min(), h[s].max()
+   126          if hi - lo <= 0: continue
+   127          if   kind == 'pls':        G = (1.0 - h[s])**beta
+   128          elif kind == 'exponential':G = np.exp(-beta*h[s])
+   129          elif kind == 'normalised': G = np.exp(-beta*(h[s]-lo)/(hi-lo))
+   130          else:                      G = np.where(h[s] <= lo, 1.0, np.exp(-beta))
+--- scripts/cell138.py:49
+    46      print('\n  --- every line mentioning a gate shape ---')
+    47      for i, ln in enumerate(src.splitlines(), 1):
+    48          low = ln.lower()
+    49          if any(w in low for w in ('pls', 'expo', 'safe', 'gate', 'beta', 'sigma',
+    50                                    'level', 'ratio', 'budget')):
+    51              print(f'    {i:4d}  {ln.rstrip()[:104]}')
+    52  except Exception as e:
+--- scripts/cell141.py:19
+    16      SEARCH.append(ROOT.parent)
+    17  
+    18  KEYS = ['gate_shapes', 'budget_profile', 'p_safe', 'safe within', 'safe_within',
+    19          "'pls'", '"pls"', 'pls =', 'pls=', 'def pls', 'PLS']
+    20  
+    21  def sources():
+    22      seen = set()
+--- scripts/cell145.py:102
+    99      hz = ns['kstep_hazard'](P, Uset, pi, k)
+   100      gated = [s for s in range(P.shape[0]) if 1 <= d[s] <= k]
+   101      print(f'  gated states: {len(gated)};  levels present: {sorted(set(int(d[s]) for s in gated))}')
+   102      for gate, beta in (('pls', None), ('exp', None), ('bb', None)):
+   103          try:
+   104              S, G = ns['reqS_gate'](P, Uset, pi, k, 2000, 1e-3, None)[:2]
+   105          except Exception as e:
+--- scripts/INDEX.md:90
+    87  | `cell080.py` | `results/grid_perk/grid_perk.csv` | ---- 1. save the grid result ---- |
+    88  | `cell081.py` |  | cells: every chain cell (supplies irreversible r=0) + grid cells, incl. grid r=0 |
+    89  | `cell082.py` | `results/dichotomy/cells.csv`<br>`results/dichotomy/table.csv`<br>`figures/f_dichotomy.pdf`<br>f_dichotomy.png *(not stored)* | ---------------- figure ---------------- |
+    90  | `cell083.py` |  | ---- the gate people actually deploy: G = P(safe within k), no optimisation ---- |
+    91  | `cell084.py` |  | ---------------- environments ---------------- |
+    92  | `cell085.py` |  | ---- the gate people actually deploy: G = P(safe within k), no optimisation ---- |
+    93  | `cell086.py` | `results/deployed_gate/slopes.csv` |  |
+(stopped after 15 hits)
+
+================ 3. The value-aware anomaly check (1.530 / 1.566 / 1.586)
+--- README.md:53
+    50  | 6.4 | imbalance against the gate sharpness beta | `results/deployed_gate/sharpening.csv` | `scripts/cell173.py` |
+    51  | 6.4 | how the strictness budget is spread | `results/deployed_gate/budget_profile.csv` | `scripts/cell110.py` |
+    52  | 6.4 | the per-state normalised gate | `results/deployed_gate/per_level_sigma.csv` | `scripts/cell137.py`, `scripts/cell139.py`, `scripts/cell140.py` |
+    53  | 6.4 | two-level, hazard and value-aware gates | `results/deployed_gate/twolevel.csv` | `scripts/cell099.py` |
+    54  |  |  | `results/deployed_gate/twolevel_hazard.csv` | `scripts/cell100.py` |
+    55  |  |  | `results/deployed_gate/value_gate.csv` | `scripts/cell098.py` |
+    56  | 6.4 | the three-action grids | `results/section5_and_actions/three_action_subset.csv` | `scripts/cell108.py` |
+--- code/audit_against_csvs.py:296
+   293                  say('PASS' if near(v, published, 0.01) else 'FAIL',
+   294                      f'{name} {regime}/k={k}', f'csv {v:.3f} vs paper {published:.3f}')
+   295  
+   296      # the value-aware gate, and the blank cells the paper explains
+   297      if vg is None:
+   298          say('SKIP', 'deployed_gate/value_gate.csv', 'not found')
+   299      else:
+--- code/audit_against_csvs.py:303
+   300          for k, published in sorted(VALUE_GATE.items()):
+   301              sel = vg[vg['k'] == k]
+   302              if sel.empty or 'qgate' not in vg.columns:
+   303                  say('SKIP', f'value-aware gate k={k}', 'no matching row')
+   304                  continue
+   305              v = float(sel['qgate'].astype(float).mean())
+   306              say('PASS' if near(v, published, 0.01) else 'FAIL',
+--- code/audit_against_csvs.py:307
+   304                  continue
+   305              v = float(sel['qgate'].astype(float).mean())
+   306              say('PASS' if near(v, published, 0.01) else 'FAIL',
+   307                  f'value-aware gate k={k}', f'csv {v:.3f} vs paper {published:.3f}')
+   308          if 'r' in vg.columns:
+   309              n_irr = int((vg['r'].astype(float) == 0).sum())
+   310              say('PASS' if n_irr == 0 else 'FAIL',
+--- code/audit_against_csvs.py:311
+   308          if 'r' in vg.columns:
+   309              n_irr = int((vg['r'].astype(float) == 0).sum())
+   310              say('PASS' if n_irr == 0 else 'FAIL',
+   311                  'value-aware gate has no irreversible rows',
+   312                  f'{n_irr} such rows; the paper leaves those cells empty')
+   313  
+   314      if sl is None:
+--- code/section6_4_grid_gate.py:389
+   386  
+   387  def _is_index_collection(x, nS):
+   388      """Does x look like a set of state indices, or a mask over states?"""
+   389      if isinstance(x, (set, frozenset)):
+   390          return len(x) > 0 and all(isinstance(i, (int, np.integer)) for i in x)
+   391      arr = np.asarray(x)
+   392      if arr.ndim != 1 or arr.size == 0:
+--- code/section6_4_grid_gate.py:402
+   399  
+   400  
+   401  def _as_state_set(x, nS):
+   402      if isinstance(x, (set, frozenset)):
+   403          return {int(i) for i in x}
+   404      arr = np.asarray(x)
+   405      if arr.dtype == bool:
+--- code/section6_4_grid_gate.py:428
+   425  
+   426      P = None
+   427      for x in items:
+   428          a = np.asarray(x) if not isinstance(x, (set, frozenset)) else None
+   429          if a is not None and a.ndim == 3 and a.shape[0] == a.shape[2]:
+   430              if P is not None:
+   431                  raise ValueError('two (nS, nA, nS) arrays came back; '
+--- code/section6_4_grid_gate.py:436
+   433              P = a.astype(float)
+   434      if P is None:
+   435          shapes = [getattr(np.asarray(x), 'shape', type(x).__name__)
+   436                    if not isinstance(x, (set, frozenset)) else f'set({len(x)})'
+   437                    for x in items]
+   438          raise ValueError('no (nS, nA, nS) transition array in the return value; '
+   439                           f'saw {shapes}')
+--- code/section6_4_grid_gate.py:444
+   441  
+   442      pi = None
+   443      for x in items:
+   444          if isinstance(x, (set, frozenset)):
+   445              continue
+   446          a = np.asarray(x)
+   447          if a.ndim == 2 and a.shape == (nS, nA):
+--- code/section6_4_grid_gate.py:466
+   463  
+   464      mu = None
+   465      for x in items:
+   466          if isinstance(x, (set, frozenset)):
+   467              continue
+   468          a = np.asarray(x)
+   469          if (a.ndim == 1 and a.size == nS and a.dtype != bool
+--- code/verify_published_numbers.py:87
+    84  else:
+    85      report('gate_shapes.csv', 'PASS', f'{len(df)} rows, columns {list(df.columns)}')
+    86      print('     paper quotes, at k=3 on the recoverable 7x7: PLS 0.837, exponential 0.777,')
+    87      print('     value-aware 0.771, optimal 0.347; per-level ratios 6950 / 6.36 / 1.20.')
+    88      print('     Compare these against the rows above by eye -- the column names vary by run.')
+    89  
+    90  df = load('deployed_gate/slopes.csv')
+--- scripts/cell134.py:166
+   163      out(p.to_string(index=False).replace('\n','\n  '))
+   164  v = csv('deployed_gate/value_gate.csv')
+   165  if v is not None:
+   166      out('\n  value_gate.csv -- the value-aware gate (paper: 1.323 at recoverable k=1)')
+   167      out(v.to_string(index=False).replace('\n','\n  '))
+   168  
+   169  out('\n' + '=' * 78); out('6.  Section 6.3 compile curve  <-  compute_curve/'); out('=' * 78)
+--- scripts/cell135.py:56
+    53          print(dup.to_string(index=False))
+    54  
+    55  print('\n' + '=' * 78)
+    56  print('2.  The value-aware gate. Paper quotes 1.323 at recoverable k=1')
+    57  print('=' * 78)
+    58  v = csv('deployed_gate/value_gate.csv')
+    59  if v is not None:
+--- scripts/cell147.py:49
+    46          except Exception: pass
+    47  
+    48  def as_set(U):
+    49      if isinstance(U,(set,frozenset)): return {int(x) for x in U}
+    50      return {int(x) for x in np.atleast_1d(np.asarray(U)).ravel().tolist()}
+    51  
+    52  def levels(P, Us):
+(stopped after 15 hits)
+
+================ 4. Source of the 1.85 factor in 5.3 (margins table)
+--- results/section5_and_actions/margin_vs_strictness.csv  columns: ['n', 'r', 'p', 'k', 'S', 'gamma', 'dPhi', 'L', 'radius', 'r_lnS']
+ n    r   p  k     S    gamma  dPhi         L   radius    r_lnS
+ 7 0.25 0.3  2   5.0 0.666667 0.255  6.311521 0.052813 0.085000
+ 7 0.25 0.3  2  20.0 0.904762 0.255 11.747970 0.038507 0.115357
+ 7 0.25 0.3  2 100.0 0.980198 0.255 18.059491 0.027138 0.124975
+--- code/verify_published_numbers.py:123
+   121  # ---------------------------------------------------------------- 5
+   122  print('\n5. Section 5 -- the certification numbers')
+   123  for rel, what in [('certify/margins.csv', 'gamma 0.667..0.9998 and r*lnS -> 0.1275 / 0.1140'),
+   124                    ('certify/families.csv', 'the eleven gate families, exponential at ratio 1.00')]:
+   125      f = R/rel
+--- scripts/cell134.py:146
+   144  if m is not None:
+   145      out(f'  {len(m)} rows, columns {list(m.columns)}')
+   146      out('\n  gamma against S (paper quotes 0.667 .. 0.9998) and r*lnS (paper 0.1275 / 0.1140):')
+   147      cols = [c for c in ('n','r','p','k','S','gamma','r_lnS','radius','L','dPhi') if c in m.columns]
+   148      out(m[cols].to_string(index=False).replace('\n','\n  '))
+--- notebook/final_next_one.ipynb:8445
+  8443      "if m is not None:\n",
+  8444      "    out(f'  {len(m)} rows, columns {list(m.columns)}')\n",
+  8445      "    out('\\n  gamma against S (paper quotes 0.667 .. 0.9998) and r*lnS (paper 0.1275 / 0.1140):')\n",
+  8446      "    cols = [c for c in ('n','r','p','k','S','gamma','r_lnS','radius','L','dPhi') if c in m.columns]\n",
+  8447      "    out(m[cols].to_string(index=False).replace('\\n','\\n  '))\n",
+--- logs/tau.log:19
+    17        8000->16000  excess=  0.028   tau/T=  0.026   ratio=  1.07
+    18    k=2  tau=293
+    19         500->1000   excess=  0.766   tau/T=  0.415   ratio=  1.85
+    20        1000->2000   excess=  0.272   tau/T=  0.207   ratio=  1.31
+    21        2000->4000   excess=  0.119   tau/T=  0.104   ratio=  1.15
+--- logs/audit_against_csvs.log:97
+    95    PASS  width grid r=0.45 k=3                          csv [1.697,1.719] = paper minus ln2/k; the stored run predates the ln4/k restatement of Corollary 1, so stored widths are the paper's minus ln2/k
+    96      the ln2/k shift, checked by solving W(k) = A/k + B:
+    97        chain r=.30 p=.28  A=0.7642 (>=ln2? yes)  B=1.8589 vs ln(kappa/qhat)=1.8847
+    98        chain r=.60 p=.40  A=0.8027 (>=ln2? yes)  B=1.1433 vs ln(kappa/qhat)=1.1822
+    99        grid  r=.25 p=.30  A=0.7344 (>=ln2? yes)  B=2.0579 vs ln(kappa/qhat)=2.0733
+--- logs/cell75_open_items.txt:627
+   625  (stopped after 15 hits)
+   626  
+   627  ================ 4. Source of the 1.85 factor in 5.3 (margins table)
+   628  --- results/section5_and_actions/margin_vs_strictness.csv  columns: ['n', 'r', 'p', 'k', 'S', 'gamma', 'dPhi', 'L', 'radius', 'r_lnS']
+   629   n    r   p  k     S    gamma  dPhi         L   radius    r_lnS
+--- logs/cell75_open_items.txt:636
+   634     121  # ---------------------------------------------------------------- 5
+   635     122  print('\n5. Section 5 -- the certification numbers')
+   636     123  for rel, what in [('certify/margins.csv', 'gamma 0.667..0.9998 and r*lnS -> 0.1275 / 0.1140'),
+   637     124                    ('certify/families.csv', 'the eleven gate families, exponential at ratio 1.00')]:
+   638     125      f = R/rel
+--- logs/cell75_open_items.txt:642
+   640     144  if m is not None:
+   641     145      out(f'  {len(m)} rows, columns {list(m.columns)}')
+   642     146      out('\n  gamma against S (paper quotes 0.667 .. 0.9998) and r*lnS (paper 0.1275 / 0.1140):')
+   643     147      cols = [c for c in ('n','r','p','k','S','gamma','r_lnS','radius','L','dPhi') if c in m.columns]
+   644     148      out(m[cols].to_string(index=False).replace('\n','\n  '))
+--- logs/cell75_open_items.txt:648
+   646    8443      "if m is not None:\n",
+   647    8444      "    out(f'  {len(m)} rows, columns {list(m.columns)}')\n",
+   648    8445      "    out('\\n  gamma against S (paper quotes 0.667 .. 0.9998) and r*lnS (paper 0.1275 / 0.1140):')\n",
+   649    8446      "    cols = [c for c in ('n','r','p','k','S','gamma','r_lnS','radius','L','dPhi') if c in m.columns]\n",
+   650    8447      "    out(m[cols].to_string(index=False).replace('\\n','\\n  '))\n",
+--- logs/cell75_open_items.txt:654
+   652      17        8000->16000  excess=  0.028   tau/T=  0.026   ratio=  1.07
+   653      18    k=2  tau=293
+   654      19         500->1000   excess=  0.766   tau/T=  0.415   ratio=  1.85
+   655      20        1000->2000   excess=  0.272   tau/T=  0.207   ratio=  1.31
+   656      21        2000->4000   excess=  0.119   tau/T=  0.104   ratio=  1.15
+(stopped after 10 hits)
+
+================ 5. Source of the 1.07 to 27.6 factors after Proposition 2
+--- logs/tau.log:17
+    14        1000->2000   excess=  0.276   tau/T=  0.210   ratio=  1.32
+    15        2000->4000   excess=  0.120   tau/T=  0.105   ratio=  1.14
+    16        4000->8000   excess=  0.057   tau/T=  0.052   ratio=  1.09
+    17        8000->16000  excess=  0.028   tau/T=  0.026   ratio=  1.07
+    18    k=2  tau=293
+    19         500->1000   excess=  0.766   tau/T=  0.415   ratio=  1.85
+    20        1000->2000   excess=  0.272   tau/T=  0.207   ratio=  1.31
+--- logs/tau.log:28
+    25         500->1000   excess=  0.745   tau/T=  0.410   ratio=  1.82
+    26        1000->2000   excess=  0.268   tau/T=  0.205   ratio=  1.31
+    27        2000->4000   excess=  0.118   tau/T=  0.103   ratio=  1.15
+    28        4000->8000   excess=  0.055   tau/T=  0.051   ratio=  1.07
+    29        8000->16000  excess=  0.027   tau/T=  0.026   ratio=  1.05
+--- logs/cell75_open_items.txt:652
+   649    8446      "    cols = [c for c in ('n','r','p','k','S','gamma','r_lnS','radius','L','dPhi') if c in m.columns]\n",
+   650    8447      "    out(m[cols].to_string(index=False).replace('\\n','\\n  '))\n",
+   651  --- logs/tau.log:19
+   652      17        8000->16000  excess=  0.028   tau/T=  0.026   ratio=  1.07
+   653      18    k=2  tau=293
+   654      19         500->1000   excess=  0.766   tau/T=  0.415   ratio=  1.85
+   655      20        1000->2000   excess=  0.272   tau/T=  0.207   ratio=  1.31
+--- logs/cell75_open_items.txt:664
+   661      98        chain r=.60 p=.40  A=0.8027 (>=ln2? yes)  B=1.1433 vs ln(kappa/qhat)=1.1822
+   662      99        grid  r=.25 p=.30  A=0.7344 (>=ln2? yes)  B=2.0579 vs ln(kappa/qhat)=2.0733
+   663  
+   664  ================ 5. Source of the 1.07 to 27.6 factors after Proposition 2
+   665  --- logs/tau.log:17
+   666      14        1000->2000   excess=  0.276   tau/T=  0.210   ratio=  1.32
+   667      15        2000->4000   excess=  0.120   tau/T=  0.105   ratio=  1.14
+--- logs/cell75_open_items.txt:669
+   666      14        1000->2000   excess=  0.276   tau/T=  0.210   ratio=  1.32
+   667      15        2000->4000   excess=  0.120   tau/T=  0.105   ratio=  1.14
+   668      16        4000->8000   excess=  0.057   tau/T=  0.052   ratio=  1.09
+   669      17        8000->16000  excess=  0.028   tau/T=  0.026   ratio=  1.07
+   670      18    k=2  tau=293
+   671      19         500->1000   excess=  0.766   tau/T=  0.415   ratio=  1.85
+   672      20        1000->2000   excess=  0.272   tau/T=  0.207   ratio=  1.31
+--- logs/cell75_open_items.txt:677
+   674      25         500->1000   excess=  0.745   tau/T=  0.410   ratio=  1.82
+   675      26        1000->2000   excess=  0.268   tau/T=  0.205   ratio=  1.31
+   676      27        2000->4000   excess=  0.118   tau/T=  0.103   ratio=  1.15
+   677      28        4000->8000   excess=  0.055   tau/T=  0.051   ratio=  1.07
+   678      29        8000->16000  excess=  0.027   tau/T=  0.026   ratio=  1.05
+   679  
+   680  ================ 6. Section 3 tightness sweep: family and statistic for 2.635 / 2.645
+
+================ 6. Section 3 tightness sweep: family and statistic for 2.635 / 2.645
+--- scripts/cell092.py:33
+    30      pred = np.log(2)/k + np.log(g.kappa.mean()/g.qhat.iloc[0])
+    31      print(f"  {i:>18} k={k}:  {g.width.min():.3f}–{g.width.max():.3f}"
+    32            f"   spread {g.width.max()-g.width.min():.4f}   predicted {pred:.3f}")
+    33  print(f"\nslack, measured to upper bound: {(R.hi-R.act).min():.4f}–{(R.hi-R.act).max():.4f}")
+    34  R.to_csv(f'{BASE}/results/dichotomy/recoverable_bracket.csv', index=False)
+--- notebook/final_next_one.ipynb:5558
+  5555      "    pred = np.log(2)/k + np.log(g.kappa.mean()/g.qhat.iloc[0])\n",
+  5556      "    print(f\"  {i:>18} k={k}:  {g.width.min():.3f}\u2013{g.width.max():.3f}\"\n",
+  5557      "          f\"   spread {g.width.max()-g.width.min():.4f}   predicted {pred:.3f}\")\n",
+  5558      "print(f\"\\nslack, measured to upper bound: {(R.hi-R.act).min():.4f}\u2013{(R.hi-R.act).max():.4f}\")\n",
+  5559      "R.to_csv(f'{BASE}/results/dichotomy/recoverable_bracket.csv', index=False)"
+  5560     ]
+  5561    },
+--- logs/cell75_open_items.txt:680
+   677      28        4000->8000   excess=  0.055   tau/T=  0.051   ratio=  1.07
+   678      29        8000->16000  excess=  0.027   tau/T=  0.026   ratio=  1.05
+   679  
+   680  ================ 6. Section 3 tightness sweep: family and statistic for 2.635 / 2.645
+   681  --- scripts/cell092.py:33
+   682      30      pred = np.log(2)/k + np.log(g.kappa.mean()/g.qhat.iloc[0])
+   683      31      print(f"  {i:>18} k={k}:  {g.width.min():.3f}–{g.width.max():.3f}"
+--- logs/cell75_open_items.txt:685
+   682      30      pred = np.log(2)/k + np.log(g.kappa.mean()/g.qhat.iloc[0])
+   683      31      print(f"  {i:>18} k={k}:  {g.width.min():.3f}–{g.width.max():.3f}"
+   684      32            f"   spread {g.width.max()-g.width.min():.4f}   predicted {pred:.3f}")
+   685      33  print(f"\nslack, measured to upper bound: {(R.hi-R.act).min():.4f}–{(R.hi-R.act).max():.4f}")
+   686      34  R.to_csv(f'{BASE}/results/dichotomy/recoverable_bracket.csv', index=False)
+   687  --- notebook/final_next_one.ipynb:5558
+   688    5555      "    pred = np.log(2)/k + np.log(g.kappa.mean()/g.qhat.iloc[0])\n",
+--- logs/cell75_open_items.txt:691
+   688    5555      "    pred = np.log(2)/k + np.log(g.kappa.mean()/g.qhat.iloc[0])\n",
+   689    5556      "    print(f\"  {i:>18} k={k}:  {g.width.min():.3f}\u2013{g.width.max():.3f}\"\n",
+   690    5557      "          f\"   spread {g.width.max()-g.width.min():.4f}   predicted {pred:.3f}\")\n",
+   691    5558      "print(f\"\\nslack, measured to upper bound: {(R.hi-R.act).min():.4f}\u2013{(R.hi-R.act).max():.4f}\")\n",
+   692    5559      "R.to_csv(f'{BASE}/results/dichotomy/recoverable_bracket.csv', index=False)"
+   693    5560     ]
+   694    5561    },
+
+================ 7. Bracket gap 0.030 vs 0.031 (6.5)
+--- code/section6_5_bracket_check.py:1
+     1  """Section 6.5: check the bracket of Theorem 2 under the corrected constant.
+     2  
+     3  WHY THIS EXISTS
+--- code/section6_5_bracket_check.py:6
+     4  ---------------
+     5  Corollary 1's constant changed from ln2/k to ln4/k when Theorem 1 was restated
+     6  in the additive form.  The lower end of Theorem 2's bracket moved down by
+     7  ln2/k and the upper end did not move, so the window widened by exactly ln2/k.
+     8  
+--- code/section6_5_bracket_check.py:17
+    15  ----------
+    16  Paste the per-instance constants from the stored table into INSTANCES below and
+    17  run this.  It prints the bracket under both constants.  Check that
+    18  
+    19    * the "old width" column reproduces the numbers in the previous draft, and
+--- code/audit_against_csvs.py:19
+    17                                         slope_hi pred eta_coef eta_lo eta_hi
+    18                                         eta_pred
+    19      dichotomy/recoverable_bracket.csv  inst k T eta lo act hi width ok
+    20                                         kappa qhat
+    21      compute_curve/pacman_depth_curve.csv   k nodes compile_s p_safe node_ratio
+--- code/audit_against_csvs.py:85
+    83            ('grid', 0.45, 2): (2.180, 2.185), ('grid', 0.45, 3): (1.928, 1.950)}
+    84  BRACKET_N = 48
+    85  BRACKET_GAP = (0.001, 0.030)
+    86  ASCENT_FLOOR = {0.250, 0.450}   # the paper now reports both, with b >= 0.250
+    87  
+--- code/audit_against_csvs.py:357
+   355  
+   356  
+   357  def check_bracket(base):
+   358      print('\nSection 6.5 — the recoverable bracket')
+   359      df = read(base, 'dichotomy/recoverable_bracket.csv')
+--- code/audit_against_csvs.py:358
+   356  
+   357  def check_bracket(base):
+   358      print('\nSection 6.5 — the recoverable bracket')
+   359      df = read(base, 'dichotomy/recoverable_bracket.csv')
+   360      if df is None:
+--- code/audit_against_csvs.py:359
+   357  def check_bracket(base):
+   358      print('\nSection 6.5 — the recoverable bracket')
+   359      df = read(base, 'dichotomy/recoverable_bracket.csv')
+   360      if df is None:
+   361          say('SKIP', 'dichotomy/recoverable_bracket.csv', 'not found')
+--- code/audit_against_csvs.py:361
+   359      df = read(base, 'dichotomy/recoverable_bracket.csv')
+   360      if df is None:
+   361          say('SKIP', 'dichotomy/recoverable_bracket.csv', 'not found')
+   362          return
+   363      say('PASS' if len(df) == BRACKET_N else 'FAIL', 'number of measurements',
+--- code/audit_against_csvs.py:369
+   367                    'so stored widths are the paper\'s minus ln2/k')
+   368      if 'width' not in df.columns or 'inst' not in df.columns:
+   369          say('SKIP', 'bracket widths', 'needs inst and width')
+   370      else:
+   371          for (fam, r, k), (plo, phi) in sorted(WIDTHS.items()):
+--- code/audit_against_csvs.py:419
+   417                        & (df['act'] <= df['hi'] + 1e-9)).sum())
+   418          say('PASS' if inside == len(df) else 'FAIL',
+   419              'every measurement inside its bracket', f'{inside} of {len(df)}')
+   420          gap = (df['hi'] - df['act']).astype(float)
+   421          lo, hi = BRACKET_GAP
+--- code/audit_against_csvs.py:452
+   450          inventory(base)
+   451          return
+   452      for fn in (check_dichotomy, check_compute, check_gates, check_bracket):
+   453          try:
+   454              fn(base)
+(stopped after 12 hits)
